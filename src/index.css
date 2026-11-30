@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-serif: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFFDF9;
+    color: #231812;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans);
+}
+
+/* 1. Light paper grain */
+.bg-grain-light {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* 2. Jaipur geometric lattice for Story section */
+.bg-jaipur-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23C95B2B' stroke-width='0.8' stroke-opacity='0.14'/%3E%3Ccircle cx='30' cy='30' r='6' fill='none' stroke='%231F5F4A' stroke-width='0.8' stroke-opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* 3. Saffron spice diamond dots for Signature Dishes */
+.bg-spice-diamonds {
+  background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='22' cy='22' r='2.2' fill='%23C95B2B' fill-opacity='0.15'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23D9822B' fill-opacity='0.18'/%3E%3Ccircle cx='44' cy='0' r='1.5' fill='%23D9822B' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='44' r='1.5' fill='%23D9822B' fill-opacity='0.18'/%3E%3Ccircle cx='44' cy='44' r='1.5' fill='%23D9822B' fill-opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* 4. Botanical grid for Experience section */
+.bg-botanical-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(31, 95, 74, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 95, 74, 0.08) 1px, transparent 1px);
+}
+
+/* 5. Diagonal terrazzo & stripe for Chef's Special */
+.bg-terrazzo-light {
+  background-image:
+    repeating-linear-gradient(-45deg,
+      rgba(201, 91, 43, 0.06) 0px,
+      rgba(201, 91, 43, 0.06) 1px,
+      transparent 1px,
+      transparent 22px),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='15,10 22,14 18,21' fill='%23C95B2B' fill-opacity='0.1'/%3E%3Cpolygon points='58,45 66,49 60,56' fill='%231F5F4A' fill-opacity='0.1'/%3E%3Ccircle cx='40' cy='18' r='2.5' fill='%23E5A93B' fill-opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* 6. Fluted marble columns for Ambience Gallery */
+.bg-fluted-light {
+  background-image: repeating-linear-gradient(90deg,
+      rgba(36, 86, 130, 0.055) 0px,
+      rgba(36, 86, 130, 0.055) 1px,
+      transparent 1px,
+      transparent 38px);
+}
+
+/* 7. Concentric champagne arcs for Testimonials */
+.bg-concentric-arcs {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='24' fill='none' stroke='%23B84A7A' stroke-width='0.7' stroke-opacity='0.12'/%3E%3Ccircle cx='60' cy='60' r='48' fill='none' stroke='%23C95B2B' stroke-width='0.7' stroke-opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* 8. Moroccan star-tile pattern for Banquet & Rooftop section */
+.bg-moroccan-stars {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 4L39 25L60 32L39 39L32 60L25 39L4 32L25 25Z' fill='none' stroke='%237C4DFF' stroke-width='0.8' stroke-opacity='0.13'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E5A93B' fill-opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* 9. Aqua wave pattern for Janta Fridge & Media section */
+.bg-aqua-waves {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q 20 5, 40 20 T 80 20' fill='none' stroke='%230D9488' stroke-width='1' stroke-opacity='0.14'/%3E%3Cpath d='M0 32 Q 20 17, 40 32 T 80 32' fill='none' stroke='%23C95B2B' stroke-width='0.7' stroke-opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* Brighten & enrich food/interior imagery for sunlit look */
+.img-vibrant {
+  filter: brightness(1.08) saturate(1.14) contrast(1.02);
+}
+
+/* Scroll-triggered reveal animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-up-delay-1 {
+  opacity: 0;
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+.animate-hero-up-delay-2 {
+  opacity: 0;
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+/* Continuous ambient background movement animations */
+@keyframes bgPatternDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 120px 120px;
+  }
+}
+
+@keyframes bgWaveSlide {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 160px 0px;
+  }
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(48px, -38px, 0) scale(1.14);
+  }
+}
+
+@keyframes floatOrbReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-48px, 34px, 0) scale(1.12);
+  }
+}
+
+@keyframes sparkleRise {
+  0% {
+    transform: translate3d(0, 40px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(18px, -110px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-bg-drift {
+  animation: bgPatternDrift 12s linear infinite;
+  will-change: background-position;
+}
+
+.animate-bg-wave {
+  animation: bgWaveSlide 10s linear infinite;
+  will-change: background-position;
+}
+
+.animate-float-orb {
+  animation: floatOrb 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-orb-reverse {
+  animation: floatOrbReverse 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spin-gentle {
+  animation: spinGentle 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-sparkle-rise {
+  animation: sparkleRise 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Restaurant-vibe background animations: rising aroma steam & floating culinary motifs */
+@keyframes steamRise {
+  0% {
+    transform: translate3d(0, 18px, 0) scaleY(0.95);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(8px, -48px, 0) scaleY(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes culinaryFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) rotate(6deg);
+  }
+}
+
+@keyframes culinarySway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(-16px, 16px, 0) rotate(5deg);
+  }
+}
+
+.animate-steam-rise {
+  animation: steamRise 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-culinary-float {
+  animation: culinaryFloat 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-culinary-sway {
+  animation: culinarySway 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Kinetic image movement: Up-and-Down & Left-to-Right */
+@keyframes imageFloatUD {
+  0%, 100% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes imageGlideLR {
+  0%, 100% {
+    transform: translate3d(-14px, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, 0, 0);
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-image-ud {
+  animation: imageFloatUD 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-image-ud-slow {
+  animation: imageFloatUD 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-image-lr {
+  animation: imageGlideLR 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 36s linear infinite;
+  will-change: transform;
+}
+
+/* Morphing organic liquid blobs & flowing SVG ribbons */
+@keyframes blobMorph {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: translate3d(24px, -18px, 0) rotate(12deg);
+  }
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -180;
+  }
+}
+
+.animate-blob-morph {
+  animation: blobMorph 14s ease-in-out infinite;
+  will-change: border-radius, transform;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 18s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bg-drift,
+  .animate-bg-wave,
+  .animate-float-orb,
+  .animate-float-orb-reverse,
+  .animate-spin-gentle,
+  .animate-ken-burns,
+  .animate-steam-rise,
+  .animate-culinary-float,
+  .animate-culinary-sway,
+  .animate-sparkle-rise,
+  .animate-image-ud,
+  .animate-image-ud-slow,
+  .animate-image-lr,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Custom light scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9B89C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C95B2B;
+}
