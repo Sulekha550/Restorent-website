@@ -7,6 +7,7 @@ import Preloader from './components/motion/Preloader';
 import ScrollProgress from './components/motion/ScrollProgress';
 import CustomCursor from './components/motion/CustomCursor';
 import FoodClickBurst from './components/motion/FoodClickBurst';
+import FloatingDishesOverlay from './components/motion/FloatingDishesOverlay';
 import HomePage from './pages/HomePage';
 import { BRAND_INFO } from './data/restaurantData';
 
@@ -36,6 +37,7 @@ export default function App() {
       <ScrollProgress />
       <CustomCursor />
       <FoodClickBurst />
+      <FloatingDishesOverlay />
 
       <div className="min-h-screen bg-[#FFFDF9] text-[#231812] flex flex-col">
         <Navbar />

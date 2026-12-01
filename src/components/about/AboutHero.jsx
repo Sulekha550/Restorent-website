@@ -102,12 +102,14 @@ export default function AboutHero() {
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
         className="pointer-events-none hidden sm:block absolute bottom-28 right-[18%] w-12 h-12 rounded-full border border-dashed border-[#C95B2B]/60 shadow-[0_0_20px_rgba(201,91,43,0.3)] z-10"
       />
-      {/* Cinematic Background with Parallax & Slow Zoom */}
+      {/* Cinematic Background with Up-Down & Left-Right Drift + Scroll Parallax */}
       <div ref={bgRef} className="absolute inset-0 w-full h-full will-change-transform">
-        <img
+        <motion.img
           src="/images/hero-interior.jpg"
           alt="Rangrezza Luxury Dining Interior"
-          className="w-full h-full object-cover object-center scale-105"
+          animate={{ scale: [1.05, 1.11, 1.05], y: [-14, 14, -14], x: [-10, 10, -10] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-full h-full object-cover object-center"
           loading="eager"
           decoding="async"
         />

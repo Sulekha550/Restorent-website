@@ -5,24 +5,34 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SPACES = [
+  {
+    num: '01',
+    title: 'Sculpted Travertine Niches',
+    note: 'Hand-carved backlit alcoves casting warm amber shadows.',
+    image: '/images/gal-interiors-2.jpg',
+  },
+  {
+    num: '02',
+    title: 'Intimate Lounge',
+    note: 'Plush velvet seating framed by curved bamboo canopies.',
+    image: '/images/gal-interiors-3.jpg',
+  },
+  {
+    num: '03',
+    title: 'Ambient Evenings',
+    note: 'Soft golden lighting tuned for unhurried conversation.',
+    image: '/images/gal-interiors-4.jpg',
+  },
+];
+
 export default function AboutHospitality() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to('.hosp-parallax-slow', {
-        y: -45,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      gsap.to('.hosp-parallax-fast', {
-        y: 35,
+      gsap.to('.hosp-arch-img', {
+        scale: 1.08,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -39,111 +49,95 @@ export default function AboutHospitality() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 md:py-36 bg-[#F4ECE1] text-[#1B120E] overflow-hidden"
+      className="relative py-28 md:py-36 bg-[#163A2E] text-[#FAF5EC] overflow-hidden"
     >
-      <div className="absolute inset-0 bg-fluted-light opacity-70 pointer-events-none" />
+      {/* Subtle Architectural Radial Glow */}
+      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle,rgba(229,169,59,0.14),transparent_68%)] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
+        {/* Editorial Header */}
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto mb-20"
         >
-          <span className="text-xs uppercase tracking-[0.3em] text-[#C95B2B] font-semibold">
+          <span className="text-xs uppercase tracking-[0.32em] text-[#E5A93B] font-semibold">
             Section 03 · The Art of Hospitality
           </span>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl mt-3 leading-[1.05]">
             Spaces Crafted for{' '}
-            <span className="italic text-[#163A2E] font-normal">Unhurried Warmth</span>
+            <span className="italic text-[#E5A93B] font-normal">Unhurried Warmth</span>
           </h2>
-          <p className="mt-5 text-[#1B120E]/75 text-base leading-relaxed">
-            Backlit travertine niches, curved bamboo canopies, and attentive service that feels
-            effortlessly personal.
-          </p>
         </motion.div>
 
-        {/* Asymmetric Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          {/* Tall Left Anchor */}
+        {/* Unique Sculptural Archway + Diagonal Floating Cascade */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left: Grand Architectural Archway Frame */}
           <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ clipPath: 'inset(18% 0% 0% 0% round 999px 999px 24px 24px)', opacity: 0 }}
+            whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 999px 999px 24px 24px)', opacity: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-5 hosp-parallax-slow group"
+            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 relative"
           >
-            <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border border-[#1B120E]/10">
+            <div className="relative aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-[#E5A93B]/35 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
               <img
-                src="/images/rangrezza-niches-real.jpg"
-                alt="Backlit Travertine Dining Niches"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                src="/images/gal-interiors-1.jpg"
+                alt="Rangrezza Grand Dining Room"
+                className="hosp-arch-img w-full h-full object-cover"
                 loading="lazy"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1B120E]/85 via-transparent to-transparent" />
+              <div className="absolute bottom-7 left-8 right-8">
+                <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B]">
+                  The Grand Dining Room
+                </span>
+                <p className="font-display text-2xl sm:text-3xl text-[#FAF5EC] mt-1">
+                  Warmth in Every Detail
+                </p>
+              </div>
             </div>
-            <p className="mt-4 text-xs uppercase tracking-[0.22em] text-[#163A2E] font-semibold">
-              01 · Sculpted Travertine Niches
-            </p>
           </motion.div>
 
-          {/* Center-Right Offset Pair */}
-          <div className="md:col-span-7 flex flex-col gap-8 md:mt-16">
-            <motion.div
-              initial={{ opacity: 0, y: 70 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="group"
-            >
-              <div className="aspect-[16/10] rounded-3xl overflow-hidden shadow-2xl border border-[#1B120E]/10">
-                <img
-                  src="/images/rangrezza-dining-real.jpg"
-                  alt="Rangrezza Main Dining Hall"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mt-4 text-xs uppercase tracking-[0.22em] text-[#C95B2B] font-semibold">
-                02 · The Grand Dining Room
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 hosp-parallax-fast">
+          {/* Right: Diagonal Staggered Floating Frames */}
+          <div className="lg:col-span-6 flex flex-col gap-7">
+            {SPACES.map((space, idx) => (
               <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.8, delay: 0.25 }}
-                className="group"
+                key={space.num}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? 50 : -30, y: 20 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: 0.8,
+                  delay: idx * 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{ marginLeft: idx === 1 ? '2rem' : idx === 2 ? '4rem' : '0px' }}
+                className="group relative flex items-center gap-5 p-4 rounded-2xl bg-[#FAF5EC]/8 hover:bg-[#FAF5EC]/14 border border-[#E5A93B]/20 hover:border-[#E5A93B]/55 backdrop-blur-md transition-all duration-300 shadow-xl max-w-lg"
               >
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-[#1B120E]/10">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-[#E5A93B]/25">
                   <img
-                    src="/images/rangrezza-lounge-1.jpg"
-                    alt="Intimate Lounge Seating"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src={space.image}
+                    alt={space.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                   />
                 </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.8, delay: 0.35 }}
-                className="group"
-              >
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-[#1B120E]/10">
-                  <img
-                    src="/images/rangrezza-lounge-2.jpg"
-                    alt="Warm Ambient Lighting"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.28em] text-[#E5A93B] font-semibold">
+                    {space.num} · Architecture
+                  </span>
+                  <h3 className="font-display text-xl sm:text-2xl text-[#FAF5EC] mt-0.5 group-hover:text-[#E5A93B] transition-colors">
+                    {space.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#FAF5EC]/75 mt-1 leading-relaxed">
+                    {space.note}
+                  </p>
                 </div>
               </motion.div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

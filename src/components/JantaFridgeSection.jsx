@@ -38,12 +38,12 @@ export default function JantaFridgeSection() {
             </div>
             <div className="bg-white p-2.5 rounded-3xl shadow-xl border border-[#C6ECE7] sm:mt-8 animate-image-ud-slow">
               <AnimatedImage
-                src="/images/rangrezza-kheer-real.jpg"
-                alt="Rangrezza community meals and festive sweets"
-                aspectClass="aspect-[3/4]"
+                src="/images/rangrezza-platter-real.jpg"
+                alt="Rangrezza community meals and festive platters"
+                aspectClass="aspect-[4/3]"
                 containerClass="rounded-2xl"
                 imgClass="object-center"
-                reveal="clip-up"
+                reveal="curtain"
                 delay={0.15}
               />
             </div>

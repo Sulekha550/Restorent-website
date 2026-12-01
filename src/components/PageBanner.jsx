@@ -65,14 +65,25 @@ export default function PageBanner({
       onClick={handleStageClick}
       className="relative overflow-hidden h-screen min-h-[680px] flex items-center justify-center pt-24 pb-16 bg-[#140D09] text-white"
     >
-      {/* Full-Bleed Cinematic Background Image with Slow Zoom */}
+      {/* Full-Bleed Cinematic Background Image with Up-Down & Slow Zoom Motion */}
       <motion.img
         src={image}
         alt={`${title} ${highlight}`}
-        initial={{ scale: 1.12, opacity: 0.6 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ scale: 1.14, opacity: 0.6, y: -18 }}
+        animate={{ scale: [1.04, 1.1, 1.04], y: [-14, 14, -14], opacity: 1 }}
+        transition={{
+          opacity: { duration: 1.2 },
+          scale: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
+          y: { duration: 14, repeat: Infinity, ease: 'easeInOut' },
+        }}
         className="absolute inset-0 w-full h-full object-cover img-vibrant"
+      />
+      {/* Left-to-Right Drifting Atmospheric Overlay */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ x: ['-15%', '15%', '-15%'] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,169,59,0.16),transparent_65%)]"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#140D09]/75 via-[#140D09]/50 to-[#140D09]/85" />
 
@@ -195,6 +206,48 @@ export default function PageBanner({
           className="pointer-events-none absolute top-1/4 right-1/4 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(31,95,74,0.35),transparent_70%)] blur-2xl z-10"
         />
       )}
+
+      {(theme === 'culinary' || theme === 'neurons') &&
+        [
+          {
+            src: theme === 'neurons' ? '/images/experience-cocktail.jpg' : '/images/dish-biryani.jpg',
+            left: '12%',
+            size: 52,
+            dur: 12,
+            delay: 0,
+          },
+          {
+            src: theme === 'neurons' ? '/images/gal-mocktails.jpg' : '/images/dish-tandoor.jpg',
+            left: '42%',
+            size: 44,
+            dur: 14,
+            delay: 2.5,
+          },
+          {
+            src: theme === 'neurons' ? '/images/rangrezza-sizzler-real.jpg' : '/images/dish-jalebi.jpg',
+            left: '78%',
+            size: 48,
+            dur: 13,
+            delay: 1.2,
+          },
+        ].map((item, idx) => (
+          <motion.div
+            key={`hero-fall-${idx}`}
+            aria-hidden="true"
+            style={{ left: item.left, width: item.size, height: item.size }}
+            initial={{ y: '-15%', opacity: 0, rotate: 0 }}
+            animate={{
+              y: ['-15%', '115%'],
+              x: [0, idx % 2 === 0 ? 22 : -22, 0],
+              opacity: [0, 0.75, 0.75, 0],
+              rotate: [0, idx % 2 === 0 ? 160 : -160],
+            }}
+            transition={{ duration: item.dur, delay: item.delay, repeat: Infinity, ease: 'linear' }}
+            className="pointer-events-none absolute top-0 rounded-full overflow-hidden border border-[#E5A93B]/55 shadow-xl z-10"
+          >
+            <img src={item.src} alt="" className="w-full h-full object-cover" loading="lazy" />
+          </motion.div>
+        ))}
 
       {/* Smooth Scroll Indicator */}
       <motion.div
