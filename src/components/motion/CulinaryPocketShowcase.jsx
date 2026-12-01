@@ -1,0 +1,262 @@
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import FallingVegetablesCanvas from './FallingVegetablesCanvas';
+
+const SPOTLIGHT_DISHES = [
+  {
+    num: '01 / 04',
+    eyebrow: 'Signature Collection',
+    title: 'Copper Handi',
+    highlight: 'Dum Biryani',
+    desc: 'Aged basmati layered with saffron-steeped chicken, caramelized shallots & whole spices.',
+    price: '₹495',
+    tag: 'Slow-Sealed Copper',
+    image: '/images/dish-biryani.jpg',
+  },
+  {
+    num: '02 / 04',
+    eyebrow: 'Charcoal Kitchen',
+    title: 'Tandoori Paneer',
+    highlight: 'ke Sholay',
+    desc: 'Artisanal cottage cheese stuffed with aged cheddar, kissed by live charcoal & mint.',
+    price: '₹425',
+    tag: 'Live Charcoal',
+    image: '/images/dish-tandoor.jpg',
+  },
+  {
+    num: '03 / 04',
+    eyebrow: 'House Classic',
+    title: 'Velvet Murgh',
+    highlight: 'Makhani',
+    desc: 'Char-grilled chicken folded into heirloom tomato & cultured butter reduction.',
+    price: '₹540',
+    tag: '24-Hr Simmer',
+    image: '/images/dish-butter-chicken.jpg',
+  },
+  {
+    num: '04 / 04',
+    eyebrow: 'Royal Dessert',
+    title: 'Kesari Jalebi',
+    highlight: '& Rabri',
+    desc: 'Crisp saffron-infused spirals served warm over slow-thickened cardamom rabri.',
+    price: '₹295',
+    tag: 'Damascus Rose',
+    image: '/images/dish-jalebi.jpg',
+  },
+];
+
+const POCKET_VEG = [
+  { id: 'v1', label: 'Biryani', src: '/images/dish-biryani.jpg', angle: -68, dist: 175 },
+  { id: 'v2', label: 'Tandoor', src: '/images/dish-tandoor.jpg', angle: -42, dist: 200 },
+  { id: 'v3', label: 'Jalebi', src: '/images/dish-jalebi.jpg', angle: -14, dist: 215 },
+  { id: 'v4', label: 'Pizza', src: '/images/rangrezza-pizza-real.jpg', angle: 14, dist: 215 },
+  { id: 'v5', label: 'Kebab', src: '/images/rangrezza-kebab-real.jpg', angle: 42, dist: 200 },
+  { id: 'v6', label: 'Mocktail', src: '/images/gal-mocktails.jpg', angle: 68, dist: 175 },
+];
+
+export default function CulinaryPocketShowcase() {
+  const pocketRef = useRef(null);
+  const vegRefs = useRef([]);
+  const [burstCount, setBurstCount] = useState(0);
+  const [spotIdx, setSpotIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSpotIdx((i) => (i + 1) % SPOTLIGHT_DISHES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const spot = SPOTLIGHT_DISHES[spotIdx];
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      vegRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const item = POCKET_VEG[idx];
+        const rad = (item.angle * Math.PI) / 180;
+        const tx = Math.sin(rad) * item.dist;
+        const ty = -Math.cos(rad) * item.dist;
+
+        gsap.fromTo(
+          el,
+          { x: 0, y: 20, scale: 0.35, opacity: 0, rotation: 0 },
+          {
+            x: tx,
+            y: ty,
+            scale: 1,
+            opacity: 1,
+            rotation: idx % 2 === 0 ? 22 : -22,
+            duration: 1.15,
+            delay: idx * 0.08,
+            ease: 'back.out(1.6)',
+            onComplete: () => {
+              gsap.to(el, {
+                y: ty + 14,
+                rotation: idx % 2 === 0 ? -12 : 12,
+                duration: 2.2 + idx * 0.2,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+              });
+            },
+          }
+        );
+      });
+    }, pocketRef);
+
+    return () => ctx.revert();
+  }, [burstCount]);
+
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-20 md:py-28">
+      <FallingVegetablesCanvas count={14} />
+
+      <div className="relative z-20 max-w-[1360px] mx-auto px-6 md:px-14">
+        {/* Emerald Luxury Spotlight Stage (Reference Style) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-16 mb-16 border-b border-white/15">
+          {/* Left Editorial Serif */}
+          <div className="lg:col-span-4">
+            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-[#E5A93B] font-bold">
+              <Sparkles className="w-3.5 h-3.5" />
+              {spot.eyebrow}
+            </span>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.02]">
+              {spot.title} <br />
+              <span className="italic font-normal text-[#E5A93B]">{spot.highlight}</span>
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[#D8E5DF] leading-relaxed max-w-sm">
+              {spot.desc}
+            </p>
+            <div className="mt-6 flex items-center gap-3">
+              <span className="text-xs font-mono tracking-widest text-[#E5A93B]">{spot.num}</span>
+              <button
+                type="button"
+                aria-label="Previous dish"
+                onClick={() => setSpotIdx((i) => (i - 1 + SPOTLIGHT_DISHES.length) % SPOTLIGHT_DISHES.length)}
+                className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center hover:bg-[#E5A93B] hover:text-[#0F2B23] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next dish"
+                onClick={() => setSpotIdx((i) => (i + 1) % SPOTLIGHT_DISHES.length)}
+                className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center hover:bg-[#E5A93B] hover:text-[#0F2B23] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Center Spotlighted Floating Dish */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-72 sm:w-88 rounded-[32px] p-2.5 bg-white/10 backdrop-blur-md border border-[#E5A93B]/45 shadow-[0_30px_80px_rgba(0,0,0,0.55)] animate-image-ud">
+              <img
+                src={spot.image}
+                alt={spot.title}
+                className="w-full aspect-[4/3] object-cover rounded-[24px] img-vibrant"
+              />
+            </div>
+          </div>
+
+          {/* Right Minimalist Price & Tag */}
+          <div className="lg:col-span-3 flex lg:flex-col items-start lg:items-end justify-between gap-4">
+            <div className="lg:text-right">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] font-bold">
+                Crafted Fresh
+              </span>
+              <p className="font-display text-4xl font-bold text-white mt-1">{spot.price}</p>
+            </div>
+            <span className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs uppercase tracking-[0.2em] text-[#EEDCC8]">
+              {spot.tag}
+            </span>
+          </div>
+        </div>
+
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h3 className="font-display text-3xl sm:text-4xl font-semibold">
+            From <span className="text-[#E5A93B]">Chef’s Pocket</span> to Your Plate
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Card 1: Vegetables Arcing & Bursting Out of a Velvet Pocket */}
+          <div
+            ref={pocketRef}
+            onClick={() => setBurstCount((c) => c + 1)}
+            className="relative h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-[#190B0E] flex flex-col items-center justify-end pb-10 cursor-pointer shadow-2xl"
+          >
+            {/* Warm Spotlight Cone */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 w-[320px] h-[280px] bg-gradient-to-t from-[#E5A93B]/35 via-[#E5A93B]/10 to-transparent blur-xl"
+              style={{ clipPath: 'polygon(25% 100%, 75% 100%, 100% 0%, 0% 0%)' }}
+            />
+
+            {/* Arcing Vegetables */}
+            <div className="relative z-20 flex items-center justify-center mb-2">
+              {POCKET_VEG.map((v, idx) => (
+                <div
+                  key={v.id}
+                  ref={(el) => {
+                    vegRefs.current[idx] = el;
+                  }}
+                  className="absolute w-16 h-16 rounded-2xl bg-white p-1 shadow-xl border-2 border-[#E5A93B]/60 overflow-hidden"
+                >
+                  <img
+                    src={v.src}
+                    alt={v.label}
+                    className="w-full h-full object-cover rounded-xl img-vibrant"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Velvet Culinary Pocket */}
+            <div className="relative z-30 w-52 h-32 rounded-b-3xl rounded-t-lg bg-gradient-to-b from-[#9E1F14] to-[#6B100A] border-2 border-[#E5A93B]/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center">
+              <div className="w-full h-3 bg-[#E5A93B]/25 border-b border-[#E5A93B]/40 absolute top-0" />
+              <span className="font-display text-xl font-bold tracking-wider text-[#FFF8EE]">
+                RANGREZZA
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] mt-1">
+                Click to Burst Freshness
+              </span>
+            </div>
+          </div>
+
+          {/* Card 2: Spotlight Dish with Falling Vegetables Above */}
+          <div className="relative h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-[#160E0A] flex items-center justify-center shadow-2xl">
+            <FallingVegetablesCanvas count={12} />
+
+            {/* Radial Spotlight */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,169,59,0.22)_0%,transparent_65%)]"
+            />
+
+            <div className="relative z-20 w-64 sm:w-72 bg-white/10 backdrop-blur-md p-2.5 rounded-3xl border border-[#E5A93B]/40 shadow-2xl">
+              <img
+                src="/images/dish-biryani.jpg"
+                alt="Rangrezza Special Dum Biryani"
+                className="w-full aspect-[4/3] object-cover rounded-2xl img-vibrant"
+              />
+              <div className="pt-2.5 pb-1 px-2 flex items-center justify-between">
+                <span className="font-display text-base font-semibold text-white">
+                  Dum Biryani
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">
+                  Freshly Garnished
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

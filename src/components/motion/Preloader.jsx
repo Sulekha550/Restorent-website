@@ -3,6 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const LETTERS = 'RANGREZZA'.split('');
 
+const FALLING_DISHES = [
+  { src: '/images/dish-biryani.jpg', left: '8%', delay: 0, dur: 1.25, rot: 25 },
+  { src: '/images/dish-tandoor.jpg', left: '22%', delay: 0.12, dur: 1.15, rot: -30 },
+  { src: '/images/dish-butter-chicken.jpg', left: '38%', delay: 0.05, dur: 1.35, rot: 20 },
+  { src: '/images/dish-jalebi.jpg', left: '58%', delay: 0.18, dur: 1.2, rot: -25 },
+  { src: '/images/rangrezza-pizza-real.jpg', left: '74%', delay: 0.08, dur: 1.3, rot: 35 },
+  { src: '/images/gal-mocktails.jpg', left: '88%', delay: 0.15, dur: 1.1, rot: -20 },
+];
+
 export default function Preloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
@@ -56,6 +65,26 @@ export default function Preloader({ onComplete }) {
             aria-hidden="true"
             className="absolute w-[520px] h-[520px] rounded-full bg-[#FFE28A]/30 blur-3xl pointer-events-none"
           />
+
+          {/* Falling Dish Images (Up to Down) */}
+          <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+            {FALLING_DISHES.map((dish, idx) => (
+              <motion.div
+                key={dish.src + idx}
+                initial={{ y: '-18vh', rotate: 0, opacity: 0, scale: 0.85 }}
+                animate={{ y: '110vh', rotate: dish.rot, opacity: [0, 1, 1, 0.4], scale: 1 }}
+                transition={{ duration: dish.dur, delay: dish.delay, ease: 'easeIn' }}
+                style={{ left: dish.left }}
+                className="absolute top-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-1 bg-white/90 shadow-xl border border-white"
+              >
+                <img
+                  src={dish.src}
+                  alt=""
+                  className="w-full h-full object-cover rounded-xl img-vibrant"
+                />
+              </motion.div>
+            ))}
+          </div>
 
           {/* Center Burst Logo Composition */}
           <div className="relative flex flex-col items-center">

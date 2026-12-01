@@ -5,7 +5,7 @@ import { EXPERIENCES } from '../data/restaurantData';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 import MagneticButton from './motion/MagneticButton';
 import UniqueBackgroundArt from './motion/UniqueBackgroundArt';
-import FloatingFoodLayer from './motion/FloatingFoodLayer';
+import FoodPhysicsCanvas from './motion/FoodPhysicsCanvas';
 
 export default function ExperienceSection({ onOpenReservation }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -40,7 +40,7 @@ export default function ExperienceSection({ onOpenReservation }) {
       <div className="absolute bottom-12 left-12 w-96 h-96 rounded-full bg-[#E5A93B]/20 blur-3xl animate-float-orb-reverse pointer-events-none" />
       <RestaurantVibeBackground variant="emerald" />
       <UniqueBackgroundArt mode="geometric" />
-      <FloatingFoodLayer />
+      <FoodPhysicsCanvas mode="collision" cardStyle="glass" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14">
         {/* Top Header Row */}
@@ -97,9 +97,13 @@ export default function ExperienceSection({ onOpenReservation }) {
           </div>
         </motion.div>
 
-        {/* Panoramic Multi-Layered Visual Stage with Clip-Path Crossfade */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 relative group bg-white p-3 rounded-[32px] shadow-2xl border border-[#CBE3D3]">
+        {/* Panoramic Multi-Layered 3D Visual Stage with Clip-Path Crossfade */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" style={{ perspective: '1200px' }}>
+          <motion.div
+            whileHover={{ rotateY: -3, rotateX: 2, scale: 1.01 }}
+            transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+            className="lg:col-span-8 relative group bg-white p-3 rounded-[32px] shadow-2xl border border-[#CBE3D3]"
+          >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-[#DCECE1]">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -142,7 +146,7 @@ export default function ExperienceSection({ onOpenReservation }) {
                 </MagneticButton>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Stacked Secondary & Up-Next Visual Cards */}
           <div className="lg:col-span-4 flex flex-col gap-6">

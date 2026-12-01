@@ -131,6 +131,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Drinks & Shakes',
     title: 'Mocktails',
+    image: '/images/gal-mocktails.jpg',
     items: [
       { name: 'Blue Heaven · Virgin Mojito · Pina Colada' },
       { name: 'Fruit Punch · Blue Hawaiian' },
@@ -140,6 +141,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Drinks & Shakes',
     title: 'Shakes & Beverages',
+    image: '/images/experience-cocktail.jpg',
     items: [
       { name: 'Chocolate Freak · Kitkat Candy · Dark Fantasy · Oreo Shake' },
       { name: 'Strawberry · Mango · Pineapple Milkshake' },
@@ -150,6 +152,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Quick Bites & World',
     title: 'Soups, Salads & Raita',
+    image: '/images/rangrezza-soups-real.jpg',
     items: [
       { name: 'Manchow · Hot & Sour · Peking · Sweet Corn · Cream of Tomato' },
       { name: 'Wonton Soup · Thukpa · Talumein Soup' },
@@ -160,6 +163,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Quick Bites & World',
     title: 'Sandwiches, Fries, Burgers & Rolls',
+    image: '/images/gal-sandwiches.jpg',
     items: [
       { name: 'Veg, Cheese & Paneer Tikka Grilled · Classic Chicken Club Sandwich' },
       { name: 'Regular · Cheesy · Peri Peri French Fries' },
@@ -170,6 +174,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Quick Bites & World',
     title: 'Pasta, Pizza & Continental',
+    image: '/images/rangrezza-pizza-real.jpg',
     items: [
       { name: 'Penne Arrabbiata · Fusilli Alfredo · Mac & Cheese' },
       { name: 'Farmhouse · Margherita · Hawaiian · Chicken Lovers Pizza' },
@@ -180,6 +185,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Tandoor & Kebabs',
     title: 'Tandoor Starters (Veg & Non-Veg)',
+    image: '/images/rangrezza-tandoor-real.jpg',
     items: [
       { name: 'Tandoori, Mint & Achari Paneer Tikka · Paneer ke Sholay · Paneer Papdi' },
       { name: 'Tandoori & Malai Soya Chaap' },
@@ -191,6 +197,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Tandoor & Kebabs',
     title: 'Kebabs & Grand Platters',
+    image: '/images/rangrezza-kebab-real.jpg',
     items: [
       { name: 'Hara Bhara · Walnut Seekh · Dahi ke Kebab · Dahi ke Sholey' },
       { name: 'Veg & Mushroom Galawat · Malai Seekh Kebab' },
@@ -202,6 +209,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Chinese',
     title: 'Chinese Starters & Wok',
+    image: '/images/rangrezza-crispy-real.jpg',
     items: [
       { name: 'Spring Roll · Crispy Honey Chilly Potato · Veg Dimsums' },
       { name: 'Manchurian · Chilly Paneer · Paneer 65 · Green Garlic · Veg 99' },
@@ -213,6 +221,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Indian Mains',
     title: 'Indian Main Course (Veg)',
+    image: '/images/rangrezza-indian-main.jpg',
     items: [
       { name: 'Paneer Lababdar · Butter Masala · Kadhai · Handi · Matki · Teen Mirch' },
       { name: 'Paneer Methi Malai · Khushrang · Tikka Jalfrezi · Mushroom Matar Masala' },
@@ -224,6 +233,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Indian Mains',
     title: 'Indian Main Course (Non-Veg)',
+    image: '/images/dish-butter-chicken.jpg',
     items: [
       { name: 'Rara Murgh · Butter Chicken · Chicken Khurchan · Kadhai · Bhuna Murgh' },
       { name: 'Chicken Silbatta · Matki · Handi · Lababdar · Begum Bahar · Kali Mirch' },
@@ -236,6 +246,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Breads, Biryani & Sweets',
     title: 'Breads, Rice & Biryani',
+    image: '/images/dish-biryani.jpg',
     items: [
       { name: 'Tandoori Roti · Butter, Garlic & Cheese Naan · Missi Roti' },
       { name: 'Laccha & Pudina Parantha · Aloo, Pyaaz & Paneer Kulcha · Bread Basket' },
@@ -246,6 +257,7 @@ export const FULL_MENU_CATEGORIES = [
   {
     group: 'Breads, Biryani & Sweets',
     title: 'Desserts, Bakery & Ice Cream',
+    image: '/images/dish-jalebi.jpg',
     items: [
       { name: 'Kesari Jalebi with Rabri · Shahi Tukda · Kesari Kheer · Moong Dal Halwa' },
       { name: 'Gulab Jamun (Hot / with Ice-Cream) · Brownie with Ice Cream' },

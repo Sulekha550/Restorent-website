@@ -1,24 +1,36 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Download, Sparkles } from 'lucide-react';
+import { Download, Search, Sparkles } from 'lucide-react';
+import usePageAnimations from '../hooks/usePageAnimations';
+import FallingVegetablesCanvas from '../components/motion/FallingVegetablesCanvas';
 import PageBanner from '../components/PageBanner';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ChefSpecialSection from '../components/ChefSpecialSection';
+import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
+import CinematicImageSlider from '../components/motion/CinematicImageSlider';
 import { CELEBRATIONS, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
 
 const MENU_GROUPS = ['All', 'Drinks & Shakes', 'Quick Bites & World', 'Tandoor & Kebabs', 'Chinese', 'Indian Mains', 'Breads, Biryani & Sweets'];
 
 export default function RestaurantPage() {
   const navigate = useNavigate();
+  const pageRef = useRef(null);
+  usePageAnimations(pageRef);
   const [group, setGroup] = useState('All');
+  const [query, setQuery] = useState('');
 
-  const visibleCats =
-    group === 'All'
-      ? FULL_MENU_CATEGORIES
-      : FULL_MENU_CATEGORIES.filter((c) => c.group === group);
+  const visibleCats = FULL_MENU_CATEGORIES.filter((c) => {
+    const matchesGroup = group === 'All' || c.group === group;
+    const q = query.trim().toLowerCase();
+    if (!q) return matchesGroup;
+    const matchesTitle = c.title.toLowerCase().includes(q) || c.group.toLowerCase().includes(q);
+    const matchesItem = c.items.some((i) => i.name.toLowerCase().includes(q));
+    return matchesGroup && (matchesTitle || matchesItem);
+  });
 
   return (
-    <>
+    <div ref={pageRef} className="relative overflow-hidden">
+      <FallingVegetablesCanvas count={8} />
       <PageBanner
         eyebrow="Fine Dining & World Kitchen"
         title="Rangrezza"
@@ -31,6 +43,14 @@ export default function RestaurantPage() {
       />
 
       <SignatureDishesSection />
+      <CinematicImageSlider
+        effect="slide-right"
+        slides={[
+          { eyebrow: 'Live Charcoal', title: 'Tandoori Kebabs & Grand Platters', subtitle: 'Freshly blistered in our live clay tandoor.', image: '/images/rangrezza-tandoor-real.jpg' },
+          { eyebrow: 'Sizzling Hot', title: 'World Kitchen Sizzlers & Wok', subtitle: 'Served tableside with aromatic sauces.', image: '/images/rangrezza-sizzler-real.jpg' },
+          { eyebrow: 'Royal Sweets', title: 'Kesari Jalebi & Saffron Rabri', subtitle: 'Crisp golden spirals over cardamom rabri.', image: '/images/dish-jalebi.jpg' },
+        ]}
+      />
 
       {/* Compact Tabbed Full Menu & Celebrations Strip */}
       <section className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-20 md:py-28 border-t border-[#EFE0C4]">
@@ -56,39 +76,49 @@ export default function RestaurantPage() {
             </a>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
-            {MENU_GROUPS.map((g) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => setGroup(g)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  group === g
-                    ? 'bg-[#1F5F4A] text-white shadow-sm'
-                    : 'bg-white text-[#3B2C22] border border-[#E7D4B0] hover:bg-[#FFF1D0]'
-                }`}
-              >
-                {g}
-              </button>
-            ))}
+          <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2">
+              {MENU_GROUPS.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => setGroup(g)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    group === g
+                      ? 'bg-[#1F5F4A] text-white shadow-sm'
+                      : 'bg-white text-[#3B2C22] border border-[#E7D4B0] hover:bg-[#FFF1D0]'
+                  }`}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative w-full sm:w-64 shrink-0">
+              <Search className="w-4 h-4 text-[#7A5E4B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search dishes or category..."
+                aria-label="Search menu categories"
+                className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#E7D4B0] text-xs text-[#231812] placeholder:text-[#9A8472] focus:outline-none focus:border-[#C95B2B]"
+              />
+            </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleCats.map((cat) => (
-              <div key={cat.title} className="bg-white rounded-2xl p-6 border border-[#EFE0C4] shadow-sm">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-[#C95B2B] font-bold">
-                  {cat.group}
-                </span>
-                <h3 className="font-display text-2xl font-semibold text-[#1F5F4A] mt-1 mb-4">
-                  {cat.title}
-                </h3>
-                <ul className="space-y-2.5">
-                  {cat.items.map((item) => (
-                    <li key={item.name} className="border-b border-[#F3E5CE] pb-2 last:border-0 text-sm text-[#3B2C22] leading-relaxed">
-                      {item.name}
-                    </li>
-                  ))}
-                </ul>
+              <div
+                key={cat.title}
+                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm aspect-[4/3]"
+              >
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
             ))}
           </div>
@@ -120,7 +150,8 @@ export default function RestaurantPage() {
         </div>
       </section>
 
+      <CulinaryPocketShowcase />
       <ChefSpecialSection onOpenReservation={() => navigate('/contact')} />
-    </>
+    </div>
   );
 }

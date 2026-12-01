@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { motion } from 'framer-motion';
-import RestaurantVibeBackground from './RestaurantVibeBackground';
-import AnimatedImage from './motion/AnimatedImage';
 
 export default function PageBanner({
   eyebrow,
@@ -9,82 +8,74 @@ export default function PageBanner({
   highlight,
   subtitle,
   image,
-  secondaryImage = '/images/rangrezza-lounge-2.jpg',
-  bgClass = 'bg-[#FFF2E2]',
-  patternClass = 'bg-jaipur-lattice',
 }) {
-  return (
-    <section className={`relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28 ${bgClass}`}>
-      <div className={`absolute inset-0 pointer-events-none animate-bg-drift ${patternClass}`} />
-      <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-white/50 blur-3xl animate-float-orb pointer-events-none" />
-      <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-[#FDE2C8]/55 blur-3xl animate-float-orb-reverse pointer-events-none" />
-      <RestaurantVibeBackground variant="warm" />
+  const bannerRef = useRef(null);
 
-      {/* Oversized Subtle Watermark */}
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.banner-stagger', {
+        y: 36,
+        skewY: 2.5,
+        duration: 0.85,
+        delay: 0.65,
+        stagger: 0.1,
+        ease: 'power4.out',
+        clearProps: 'transform',
+      });
+    }, bannerRef);
+
+    return () => ctx.revert();
+  }, [title]);
+
+  return (
+    <section
+      ref={bannerRef}
+      className="relative overflow-hidden min-h-[62vh] flex items-center justify-center pt-32 pb-20 md:pt-40 md:pb-24 bg-[#140D09] text-white"
+    >
+      {/* Full-Bleed Cinematic Background Image with Slow Zoom */}
+      <motion.img
+        src={image}
+        alt={`${title} ${highlight}`}
+        initial={{ scale: 1.12, opacity: 0.6 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 w-full h-full object-cover img-vibrant"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#140D09]/75 via-[#140D09]/50 to-[#140D09]/85" />
+
+      {/* Animated Background Designs: Drifting Aurora Orbs & Rotating Halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute top-24 left-1/2 -translate-x-1/2 font-display text-[90px] sm:text-[140px] md:text-[190px] tracking-[0.16em] text-[#C95B2B]/[0.05] whitespace-nowrap"
-      >
-        RANGREZZA 3.0
-      </div>
+        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C95B2B]/25 blur-3xl animate-float-orb"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#E5A93B]/20 blur-3xl animate-float-orb-reverse"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full border border-[#E5A93B]/15 animate-spin-gentle"
+      />
 
-      <div className="relative z-10 max-w-[1380px] mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left: Editorial Typography */}
-        <motion.div
-          initial={{ opacity: 0, x: -32 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
-        >
-          <span className="inline-flex items-center gap-2 bg-white/95 border border-[#E5D3BF] px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] text-[#C95B2B] font-semibold shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#1F5F4A]" />
-            {eyebrow}
-          </span>
+      {/* Centered Editorial Typography */}
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <span className="banner-stagger inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-semibold">
+          <span className="w-2 h-2 rounded-full bg-[#E5A93B]" />
+          {eyebrow}
+        </span>
 
-          <h1 className="mt-5 font-display text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.0] text-[#231812]">
-            {title} <br />
-            <span className="font-semibold text-[#1F5F4A]">{highlight}</span>
-          </h1>
+        <h1 className="banner-stagger mt-6 font-display text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.02] text-white">
+          {title} <span className="italic font-normal text-[#E5A93B]">{highlight}</span>
+        </h1>
 
-          {subtitle && (
-            <p className="mt-5 text-base md:text-lg leading-[1.75] text-[#4A382C] max-w-md">
-              {subtitle}
-            </p>
-          )}
-
-          <div className="mt-7 flex items-center gap-4">
-            <span className="h-[2px] w-14 bg-[#C95B2B]" />
-            <span className="text-[11px] uppercase tracking-[0.28em] text-[#7A5E4B] font-semibold">
-              2nd Floor, Arbit 30 · Gorakhpur
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Right: Unique Overlapping Dual-Photo Kinetic Composition */}
-        <div className="lg:col-span-7 relative pb-10 sm:pb-12">
-          <div className="w-full sm:w-[86%] ml-auto bg-white p-3 rounded-[30px] shadow-2xl border border-white/90 animate-image-lr">
-            <AnimatedImage
-              src={image}
-              alt={`${title} ${highlight}`}
-              aspectClass="aspect-[4/3]"
-              containerClass="rounded-[22px]"
-              reveal="curtain"
-              priority
-            />
-          </div>
-
-          <div className="relative sm:absolute sm:bottom-0 sm:left-0 mt-4 sm:mt-0 w-full sm:w-[48%] bg-white p-2.5 rounded-3xl shadow-2xl border border-white/90 animate-image-ud">
-            <AnimatedImage
-              src={secondaryImage}
-              alt={`${highlight} detail`}
-              aspectClass="aspect-[4/3]"
-              containerClass="rounded-2xl"
-              reveal="circle"
-              delay={0.2}
-              priority
-            />
-          </div>
-        </div>
+        {subtitle && (
+          <p className="banner-stagger mt-5 text-base md:text-lg leading-relaxed text-[#EEDCC8]/90 max-w-2xl mx-auto">
+            {subtitle}
+          </p>
+        )}
       </div>
     </section>
   );

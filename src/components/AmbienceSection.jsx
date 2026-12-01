@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
 import { AMBIENCE_GALLERY } from '../data/restaurantData';
-import FloatingFoodLayer from './motion/FloatingFoodLayer';
+import FoodPhysicsCanvas from './motion/FoodPhysicsCanvas';
 
 const FILTERS = ['All', 'Interiors', 'Culinary'];
 
@@ -10,9 +10,23 @@ const FILTERS = ['All', 'Interiors', 'Culinary'];
 const SIZES = ['tall', 'wide', 'normal', 'tall', 'normal', 'wide', 'normal', 'tall', 'normal', 'normal', 'wide', 'normal', 'tall', 'normal', 'normal', 'normal'];
 
 export default function AmbienceSection() {
+  const stageRef = useRef(null);
   const [selected, setSelected] = useState(null);
   const [filter, setFilter] = useState('All');
   const [hovered, setHovered] = useState(null);
+  const [burstSignal, setBurstSignal] = useState(0);
+  const [clickPoint, setClickPoint] = useState(null);
+  const [stageMode, setStageMode] = useState('unified');
+
+  const handleStageClick = (e) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setClickPoint({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+    setBurstSignal((s) => s + 1);
+  };
 
   const filtered =
     filter === 'All'
@@ -28,8 +42,6 @@ export default function AmbienceSection() {
       id="ambience"
       className="relative overflow-hidden bg-[#0D0A07] text-white py-24 md:py-36"
     >
-      {/* MakhPopz-style scattered floating food elements */}
-      <FloatingFoodLayer />
       {/* Warm dark ambient glows */}
       <div className="absolute top-0 left-0 w-[600px] h-[400px] rounded-full bg-[#C95B2B]/10 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[350px] rounded-full bg-[#D4AF37]/8 blur-[100px] pointer-events-none" />
@@ -83,6 +95,48 @@ export default function AmbienceSection() {
             </button>
           ))}
         </motion.div>
+
+        {/* Dedicated Interactive Square Food Stage (Not in background) */}
+        <div
+          ref={stageRef}
+          onClick={(e) => {
+            if (e.target.closest('button')) return;
+            handleStageClick(e);
+          }}
+          className="relative h-[480px] sm:h-[600px] w-full rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-br from-[#1A130D] via-[#120D09] to-[#1D1510] shadow-2xl mb-14 cursor-pointer"
+        >
+          <FoodPhysicsCanvas
+            mode={stageMode}
+            burstSignal={burstSignal}
+            clickPoint={clickPoint}
+          />
+          <div className="absolute bottom-4 left-5 right-5 z-20 flex flex-wrap items-center justify-between gap-3">
+            <div className="pointer-events-none inline-flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#EEDCC8]">
+              <span>Interactive Dish Stage · Click to Converge</span>
+            </div>
+
+            <div className="flex items-center gap-2 bg-black/55 backdrop-blur-md p-1 rounded-full border border-white/15">
+              {[
+                { id: 'unified', label: 'Center Burst' },
+                { id: 'falling', label: 'Falling Rain' },
+                { id: 'collision', label: 'Free Collision' },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setStageMode(m.id)}
+                  className={`px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold transition-all cursor-pointer ${
+                    stageMode === m.id
+                      ? 'bg-[#C95B2B] text-white shadow-sm'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* Masonry Grid — 3 Columns, full-bleed images, NO white borders */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
