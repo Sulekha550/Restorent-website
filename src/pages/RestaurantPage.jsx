@@ -36,7 +36,7 @@ export default function RestaurantPage() {
         title="Rangrezza"
         highlight="Menu"
         subtitle="From Mocktails, Shakes, Soups, Pizzas & Sizzlers to Tandoor, Chinese Platters, Royal Curries, Biryanis & Desserts."
-        image="/images/bright-feast.jpg"
+        image="/images/rangrezza-platter-real.jpg"
         secondaryImage="/images/dish-biryani.jpg"
         bgClass="bg-[#FFEFC7]"
         patternClass="bg-spice-diamonds"

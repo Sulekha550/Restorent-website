@@ -219,8 +219,8 @@ export default function HeroSection({ onOpenReservation }) {
             className="bg-white p-3 rounded-[32px] shadow-2xl border border-[#EEDCC8]"
           >
             <AnimatedImage
-              src="/images/bright-hero.jpg"
-              alt="Rangrezza 3.0 sunlit timber dining pods"
+              src="/images/rangrezza-pods-2.jpg"
+              alt="Rangrezza 3.0 luxury dining pods"
               aspectClass="aspect-[16/10]"
               containerClass="rounded-[24px]"
               reveal="clip-up"
@@ -234,8 +234,8 @@ export default function HeroSection({ onOpenReservation }) {
             className="relative sm:absolute sm:-bottom-2 sm:-left-8 mt-4 sm:mt-0 w-full sm:w-[54%] bg-white p-2.5 rounded-3xl shadow-2xl border border-[#EEDCC8] animate-image-ud"
           >
             <AnimatedImage
-              src="/images/dish-biryani.jpg"
-              alt="Rangrezza Special Dum Biryani"
+              src="/images/rangrezza-platter-real.jpg"
+              alt="Rangrezza Signature Royal Platter"
               aspectClass="aspect-[4/3]"
               containerClass="rounded-2xl"
               reveal="circle"
@@ -243,7 +243,7 @@ export default function HeroSection({ onOpenReservation }) {
             />
             <div className="px-3 pt-2.5 pb-1 flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#1F5F4A] font-bold">
-                Copper Handi Dum Biryani
+                Royal Signature Platter
               </span>
               <span className="text-[11px] font-semibold text-[#C95B2B]">
                 Rangrezza 3.0

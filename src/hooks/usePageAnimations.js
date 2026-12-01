@@ -20,7 +20,7 @@ export default function usePageAnimations(containerRef) {
       sections.forEach((sec, idx) => {
         const fromX = idx % 3 === 1 ? -24 : idx % 3 === 2 ? 24 : 0;
         gsap.from(sec, {
-          y: 28,
+          y: 28,    
           x: fromX,
           duration: 0.75,
           ease: 'power3.out',

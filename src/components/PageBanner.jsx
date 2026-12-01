@@ -85,7 +85,7 @@ export default function PageBanner({
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,169,59,0.16),transparent_65%)]"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#140D09]/75 via-[#140D09]/50 to-[#140D09]/85" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#140D09]/40 via-[#140D09]/20 to-[#140D09]/55" />
 
       {/* Interactive Food Physics Canvas */}
       <FoodPhysicsCanvas burstSignal={burstSignal} clickPoint={clickPoint} />
@@ -167,12 +167,20 @@ export default function PageBanner({
 
       {/* Page-Specific Ambient Animation Layer */}
       {theme === 'culinary' && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[620px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(201,91,43,0.45),transparent_70%)] blur-2xl z-10"
-        />
+        <>
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[620px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(201,91,43,0.45),transparent_70%)] blur-2xl z-10"
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={{ rotate: [0, 360] }}
+            transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+            className="pointer-events-none hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full border border-dashed border-[#E5A93B]/25 z-10"
+          />
+        </>
       )}
       {theme === 'pods' && (
         <motion.div
@@ -207,80 +215,39 @@ export default function PageBanner({
         />
       )}
 
-      {(theme === 'culinary' || theme === 'neurons') &&
-        [
-          {
-            src: theme === 'neurons' ? '/images/experience-cocktail.jpg' : '/images/dish-biryani.jpg',
-            left: '12%',
-            size: 52,
-            dur: 12,
-            delay: 0,
-          },
-          {
-            src: theme === 'neurons' ? '/images/gal-mocktails.jpg' : '/images/dish-tandoor.jpg',
-            left: '42%',
-            size: 44,
-            dur: 14,
-            delay: 2.5,
-          },
-          {
-            src: theme === 'neurons' ? '/images/rangrezza-sizzler-real.jpg' : '/images/dish-jalebi.jpg',
-            left: '78%',
-            size: 48,
-            dur: 13,
-            delay: 1.2,
-          },
-        ].map((item, idx) => (
-          <motion.div
-            key={`hero-fall-${idx}`}
-            aria-hidden="true"
-            style={{ left: item.left, width: item.size, height: item.size }}
-            initial={{ y: '-15%', opacity: 0, rotate: 0 }}
-            animate={{
-              y: ['-15%', '115%'],
-              x: [0, idx % 2 === 0 ? 22 : -22, 0],
-              opacity: [0, 0.75, 0.75, 0],
-              rotate: [0, idx % 2 === 0 ? 160 : -160],
-            }}
-            transition={{ duration: item.dur, delay: item.delay, repeat: Infinity, ease: 'linear' }}
-            className="pointer-events-none absolute top-0 rounded-full overflow-hidden border border-[#E5A93B]/55 shadow-xl z-10"
-          >
-            <img src={item.src} alt="" className="w-full h-full object-cover" loading="lazy" />
-          </motion.div>
-        ))}
-
-      {/* Smooth Scroll Indicator */}
+      {/* Minimal Editorial Scroll Line */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.8 }}
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[#E5A93B]/85"
+        transition={{ delay: 1.0, duration: 0.8 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[#E5A93B]/90"
       >
-        <span className="text-[10px] uppercase tracking-[0.32em]">Scroll</span>
+        <span className="text-[10px] uppercase tracking-[0.35em] font-medium">Scroll</span>
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown className="w-4 h-4" />
-        </motion.div>
+          animate={{ scaleY: [0.4, 1, 0.4] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-[1px] h-8 bg-gradient-to-b from-[#E5A93B] to-transparent origin-top"
+        />
       </motion.div>
 
-      {/* Centered Editorial Typography */}
+      {/* Centered Editorial Typography with Crisp Frosted Backdrop */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        <span className="banner-stagger inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-semibold">
-          <span className="w-2 h-2 rounded-full bg-[#E5A93B]" />
-          {eyebrow}
-        </span>
+        <div className="inline-block rounded-3xl bg-[#140D09]/50 backdrop-blur-md border border-white/15 px-6 py-8 sm:px-12 sm:py-10 shadow-2xl">
+          <span className="banner-stagger inline-flex items-center gap-2 bg-[#E5A93B]/20 border border-[#E5A93B]/45 px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] text-[#FFE08A] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#E5A93B]" />
+            {eyebrow}
+          </span>
 
-        <h1 className="banner-stagger mt-6 font-display text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.02] text-white">
-          {title} <span className="italic font-normal text-[#E5A93B]">{highlight}</span>
-        </h1>
+          <h1 className="banner-stagger mt-5 font-display text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.02] text-white drop-shadow-md">
+            {title} <span className="italic font-normal text-[#FFD166]">{highlight}</span>
+          </h1>
 
-        {subtitle && (
-          <p className="banner-stagger mt-5 text-base md:text-lg leading-relaxed text-[#EEDCC8]/90 max-w-2xl mx-auto">
-            {subtitle}
-          </p>
-        )}
+          {subtitle && (
+            <p className="banner-stagger mt-4 text-base md:text-lg leading-relaxed text-[#FFF6EB] max-w-2xl mx-auto drop-shadow-sm">
+              {subtitle}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
