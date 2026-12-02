@@ -62,7 +62,7 @@ export default function BanquetAndRooftopSection({ onOpenReservation }) {
       <div className="relative z-10 max-w-[1380px] mx-auto px-6 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Interactive Venue Selector & Editorial Typography */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 order-2 lg:order-1">
             <span className="inline-flex items-center gap-2 bg-white/95 text-[#6D38E8] px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] font-bold shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
               Celebrations &amp; Nightlife
@@ -127,7 +127,7 @@ export default function BanquetAndRooftopSection({ onOpenReservation }) {
           </div>
 
           {/* Right: Overlapping Kinetic Dual-Photo Stage */}
-          <div className="lg:col-span-7 relative pb-10 sm:pb-12">
+          <div className="lg:col-span-7 order-1 lg:order-2 relative pb-10 sm:pb-12">
             <div className="w-full sm:w-[88%] ml-auto bg-white p-3 rounded-[32px] shadow-2xl border border-[#E6D9FA] animate-image-lr">
               <div className="relative overflow-hidden rounded-[24px]">
                 <AnimatePresence mode="wait">

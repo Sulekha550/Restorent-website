@@ -170,7 +170,7 @@ export default function SignatureDishesSection() {
           <div className="lg:col-span-8">
             <div
               ref={trackRef}
-              className="flex gap-5 overflow-x-auto pb-6 pt-3 px-1 snap-x snap-mandatory scroll-smooth no-scrollbar"
+              className="flex flex-col gap-6 sm:flex-row sm:gap-5 sm:overflow-x-auto pb-6 pt-3 px-1 sm:snap-x sm:snap-mandatory scroll-smooth no-scrollbar"
               style={{ scrollbarWidth: 'none' }}
             >
               {filteredDishes.map((dish, idx) => (
@@ -181,7 +181,7 @@ export default function SignatureDishesSection() {
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.55, delay: idx * 0.08 }}
                   whileHover={{ y: -10, rotate: idx % 2 === 0 ? -1 : 1 }}
-                  className={`w-[280px] sm:w-[300px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start bg-white rounded-[28px] overflow-hidden shadow-2xl border-2 border-white flex flex-col justify-between group ${idx % 2 === 0 ? 'animate-image-ud' : 'animate-image-ud-slow'
+                  className={`w-full sm:w-[300px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 sm:snap-start bg-white rounded-[28px] overflow-hidden shadow-2xl border-2 border-white flex flex-col justify-between group ${idx % 2 === 0 ? 'animate-image-ud' : 'animate-image-ud-slow'
                     }`}
                   style={{ animationDelay: `${idx * 0.5}s` }}
                 >

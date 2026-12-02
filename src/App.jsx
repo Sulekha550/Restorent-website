@@ -39,7 +39,7 @@ export default function App() {
       <FoodClickBurst />
       <FloatingDishesOverlay />
 
-      <div className="min-h-screen bg-[#FFFDF9] text-[#231812] flex flex-col">
+      <div className="min-h-screen bg-[#FFFDF9] text-[#231812] flex flex-col overflow-x-hidden">
         <Navbar />
         <main className="flex-1">
           <Suspense fallback={<div className="min-h-screen bg-[#FFFDF9]" />}>

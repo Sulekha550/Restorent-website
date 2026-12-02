@@ -17,17 +17,15 @@ export default function usePageAnimations(containerRef) {
 
     const ctx = gsap.context(() => {
       const sections = gsap.utils.toArray('section:not(#hero)');
-      sections.forEach((sec, idx) => {
-        const fromX = idx % 3 === 1 ? -24 : idx % 3 === 2 ? 24 : 0;
+      sections.forEach((sec) => {
         gsap.from(sec, {
-          y: 28,    
-          x: fromX,
-          duration: 0.75,
+          y: 22,
+          duration: 0.65,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: sec,
-            start: 'top 95%',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -35,15 +33,14 @@ export default function usePageAnimations(containerRef) {
         const headings = sec.querySelectorAll('h2');
         if (headings.length) {
           gsap.from(headings, {
-            y: 22,
-            skewY: 1.8,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: 'power4.out',
+            y: 18,
+            duration: 0.6,
+            stagger: 0.06,
+            ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: sec,
-              start: 'top 95%',
+              start: 'top 92%',
               once: true,
             },
           });
@@ -55,18 +52,17 @@ export default function usePageAnimations(containerRef) {
             gsap.set(img.parentElement || img, { transformPerspective: 1200 });
             gsap.fromTo(
               img,
-              { rotateY: imgIdx % 2 === 0 ? 180 : -180, rotateX: 16, scale: 0.82 },
+              { rotateY: -180, scale: 0.94 },
               {
                 rotateY: 0,
-                rotateX: 0,
                 scale: 1,
-                duration: 0.95,
-                delay: imgIdx * 0.06,
+                duration: 0.9,
+                delay: Math.min(imgIdx * 0.05, 0.25),
                 ease: 'power3.out',
                 clearProps: 'transform',
                 scrollTrigger: {
                   trigger: sec,
-                  start: 'top 95%',
+                  start: 'top 92%',
                   once: true,
                 },
               }

@@ -1,4 +1,4 @@
-import React from 'react';
+  import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import BanquetAndRooftopSection from '../components/BanquetAndRooftopSection';
@@ -22,3 +22,4 @@ export default function BanquetHallPage() {
     </>
   );
 }
+V  

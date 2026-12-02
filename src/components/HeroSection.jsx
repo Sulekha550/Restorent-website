@@ -190,7 +190,7 @@ export default function HeroSection({ onOpenReservation }) {
         </div>
 
         {/* Right: Parallax Dual-Photo Composition + Rotating Culinary Seal */}
-        <div ref={visualRef} className="lg:col-span-6 relative pb-10 sm:pb-14">
+        <div ref={visualRef} className="lg:col-span-6 relative pb-6 sm:pb-16 sm:pl-6 flex flex-col gap-10 sm:block">
           {/* Rotating Editorial Seal */}
           <div
             aria-hidden="true"
@@ -214,8 +214,9 @@ export default function HeroSection({ onOpenReservation }) {
 
           <motion.div
             style={{ y: photoY }}
-            whileHover={{ rotateY: -3, rotateX: 2, scale: 1.015 }}
-            transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+            animate={{ rotate: [0, 10, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+            whileHover={{ scale: 1.015 }}
             className="bg-white p-3 rounded-[32px] shadow-2xl border border-[#EEDCC8]"
           >
             <AnimatedImage
@@ -231,7 +232,7 @@ export default function HeroSection({ onOpenReservation }) {
           {/* Overlapping Dish Inset */}
           <motion.div
             style={{ y: insetY }}
-            className="relative sm:absolute sm:-bottom-2 sm:-left-8 mt-4 sm:mt-0 w-full sm:w-[54%] bg-white p-2.5 rounded-3xl shadow-2xl border border-[#EEDCC8] animate-image-ud"
+            className="relative z-10 sm:absolute sm:-bottom-4 sm:-left-4 w-full sm:w-[54%] bg-white p-2.5 rounded-3xl shadow-2xl border border-[#EEDCC8] sm:animate-image-ud"
           >
             <AnimatedImage
               src="/images/rangrezza-platter-real.jpg"

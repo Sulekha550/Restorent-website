@@ -182,7 +182,7 @@ export default function NeuronsPage() {
               Smoked botanical elixirs paired with wood-fired pizzas, platters, and crisp bar bites.
             </p>
 
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-7 hidden sm:flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => scrollTrack(-1)}
@@ -205,14 +205,14 @@ export default function NeuronsPage() {
           <div className="lg:col-span-8">
             <div
               ref={trackRef}
-              className="flex gap-5 overflow-x-auto pb-6 pt-3 px-1 snap-x snap-mandatory scroll-smooth"
+              className="flex flex-col sm:flex-row gap-5 sm:overflow-x-auto pb-6 pt-3 px-1 sm:snap-x sm:snap-mandatory scroll-smooth"
               style={{ scrollbarWidth: 'none' }}
             >
               {NEURONS_SIGNATURES.map((item, idx) => (
                 <motion.div
                   key={item.name}
                   whileHover={{ y: -8 }}
-                  className={`w-[280px] sm:w-[300px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start bg-white rounded-[28px] overflow-hidden shadow-2xl border-2 border-white ${
+                  className={`w-full sm:w-[300px] lg:w-[calc((100%-2.5rem)/3)] sm:shrink-0 sm:snap-start bg-white rounded-[28px] overflow-hidden shadow-2xl border-2 border-white ${
                     idx % 2 === 0 ? 'animate-image-ud' : 'animate-image-ud-slow'
                   }`}
                   style={{ animationDelay: `${idx * 0.5}s` }}
@@ -224,12 +224,12 @@ export default function NeuronsPage() {
                       </span>
                       <span className="font-display text-xl font-bold">{item.price}</span>
                     </div>
-                    <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+                    <div className="sm:aspect-[4/3] overflow-hidden rounded-2xl bg-white">
                       <img
                         src={item.image}
                         alt={item.name}
                         loading="lazy"
-                        className="w-full h-full object-cover img-vibrant"
+                        className="block w-full h-auto sm:h-full sm:object-cover img-vibrant"
                       />
                     </div>
                   </div>

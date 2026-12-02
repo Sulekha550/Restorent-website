@@ -4,7 +4,6 @@ import usePageAnimations from '../hooks/usePageAnimations';
 import HeroSection from '../components/HeroSection';
 import EditorialTicker from '../components/EditorialTicker';
 import AboutSection from '../components/AboutSection';
-import WhyChooseUsSection from '../components/WhyChooseUsSection';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
@@ -31,7 +30,6 @@ export default function HomePage() {
           { eyebrow: 'Ruhani Rooftop', title: 'Open-Air Twilight Terrace', subtitle: 'Brass pendant lanterns beneath Gorakhpur’s evening sky.', image: '/images/ambience-rooftop.jpg' },
         ]}
       />
-      <WhyChooseUsSection />
       <SignatureDishesSection />
       <CulinaryPocketShowcase />
       <ExperienceSection onOpenReservation={() => navigate('/contact')} />

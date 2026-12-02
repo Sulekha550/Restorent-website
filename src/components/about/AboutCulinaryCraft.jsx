@@ -90,15 +90,15 @@ export default function AboutCulinaryCraft() {
         </div>
       </div>
 
-      {/* Horizontal Track */}
+      {/* Vertical stack on mobile, Horizontal Track on desktop */}
       <div
         ref={trackRef}
-        className="flex gap-6 sm:gap-8 px-6 lg:px-16 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-none"
+        className="flex flex-col lg:flex-row gap-6 sm:gap-8 px-6 lg:px-16 lg:overflow-visible"
       >
         {CRAFT_ITEMS.map((item) => (
           <div
             key={item.tag}
-            className="snap-center shrink-0 w-[82vw] sm:w-[60vw] lg:w-[34vw] group"
+            className="w-full lg:shrink-0 lg:w-[34vw] group"
           >
             <div className="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/4] rounded-3xl overflow-hidden border border-[#E5A93B]/20 shadow-2xl bg-[#122E24]">
               <img

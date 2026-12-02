@@ -107,17 +107,17 @@ export default function RestaurantPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {visibleCats.map((cat) => (
               <div
                 key={cat.title}
-                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm aspect-[4/3]"
+                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm p-2"
               >
                 <img
                   src={cat.image}
                   alt={cat.title}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-auto object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
             ))}

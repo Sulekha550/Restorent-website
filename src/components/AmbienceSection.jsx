@@ -146,10 +146,10 @@ export default function AmbienceSection() {
                 const isHovered = hovered === item.title;
                 const aspectClass =
                   item.size === 'tall'
-                    ? 'aspect-[3/4]'
+                    ? 'sm:aspect-[3/4]'
                     : item.size === 'wide'
-                      ? 'aspect-[4/3]'
-                      : 'aspect-square';
+                      ? 'sm:aspect-[4/3]'
+                      : 'sm:aspect-square';
 
                 return (
                   <motion.button
@@ -168,12 +168,12 @@ export default function AmbienceSection() {
                     onMouseLeave={() => setHovered(null)}
                     className={`relative overflow-hidden block w-full cursor-pointer text-left ${aspectClass}`}
                   >
-                    {/* Full-bleed image */}
+                    {/* Full-bleed image (natural aspect ratio on mobile so nothing is cut) */}
                     <img
                       src={item.image}
                       alt={item.title}
                       loading="lazy"
-                      className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out ${isHovered ? 'scale-110' : 'scale-100'
+                      className={`block w-full h-auto sm:absolute sm:inset-0 sm:w-full sm:h-full sm:object-cover transition-transform duration-700 ease-out ${isHovered ? 'scale-110' : 'scale-100'
                         }`}
                     />
 
@@ -267,7 +267,7 @@ export default function AmbienceSection() {
               <button
                 onClick={() => setSelected(null)}
                 aria-label="Close"
-                className="absolute -top-5 -right-5 w-11 h-11 bg-[#C95B2B] text-white flex items-center justify-center hover:bg-[#E8832A] transition-colors cursor-pointer z-10 shadow-xl"
+                className="absolute top-3 right-3 sm:-top-5 sm:-right-5 w-11 h-11 bg-[#C95B2B] text-white flex items-center justify-center hover:bg-[#E8832A] transition-colors cursor-pointer z-10 shadow-xl rounded-full sm:rounded-none"
               >
                 <X className="w-5 h-5" />
               </button>

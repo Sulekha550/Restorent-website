@@ -119,18 +119,18 @@ export default function ExperienceSection({ onOpenReservation }) {
                   } img-vibrant`}
                 />
               </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#13241B]/80 via-[#13241B]/15 to-transparent pointer-events-none" />
+              <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#13241B]/80 via-[#13241B]/15 to-transparent pointer-events-none" />
 
-              <div className="absolute top-5 left-5 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg">
+              <div className="absolute top-3 left-3 md:top-5 md:left-5 flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full shadow-lg">
                 <span className="w-2 h-2 rounded-full bg-[#C95B2B]" />
-                <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#1F5F4A]">
+                <span className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] md:tracking-[0.22em] font-semibold text-[#1F5F4A]">
                   {current.number} · {current.tag}
                 </span>
               </div>
 
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="hidden md:flex absolute bottom-6 left-6 right-6 flex-row items-end justify-between gap-4">
                 <div className="max-w-lg">
-                  <h3 className="font-display text-3xl sm:text-4xl md:text-5xl text-white font-semibold">
+                  <h3 className="font-display text-4xl md:text-5xl text-white font-semibold">
                     {current.title}
                   </h3>
                   <p className="mt-2 text-sm sm:text-base text-white/90 leading-relaxed">
@@ -139,12 +139,29 @@ export default function ExperienceSection({ onOpenReservation }) {
                 </div>
                 <MagneticButton
                   onClick={onOpenReservation}
-                  className="inline-flex items-center gap-2 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold shadow-lg transition-colors cursor-pointer self-start md:self-auto shrink-0"
+                  className="inline-flex items-center gap-2 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold shadow-lg transition-colors cursor-pointer shrink-0"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Book This Space</span>
                 </MagneticButton>
               </div>
+            </div>
+
+            {/* Mobile: Text & CTA cleanly below the image */}
+            <div className="md:hidden px-3 pt-4 pb-2 flex flex-col gap-3">
+              <h3 className="font-display text-2xl sm:text-3xl text-[#13241B] font-semibold leading-tight">
+                {current.title}
+              </h3>
+              <p className="text-sm text-[#4A6355] leading-relaxed">
+                {current.description}
+              </p>
+              <MagneticButton
+                onClick={onOpenReservation}
+                className="inline-flex items-center justify-center gap-2 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-6 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold shadow-md transition-colors cursor-pointer self-start"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Book This Space</span>
+              </MagneticButton>
             </div>
           </motion.div>
 

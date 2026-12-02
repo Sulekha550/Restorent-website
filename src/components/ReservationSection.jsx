@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, MapPin, Phone, CalendarDays } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, Phone, CalendarDays, Sparkles } from 'lucide-react';
 import { BRAND_INFO } from '../data/restaurantData';
-import RestaurantVibeBackground from './RestaurantVibeBackground';
 import AnimatedImage from './motion/AnimatedImage';
 import MagneticButton from './motion/MagneticButton';
 
@@ -35,86 +34,93 @@ export default function ReservationSection() {
   return (
     <section
       id="reservation"
-      className="relative overflow-hidden bg-[#FAF5EB] text-[#231812] py-20 md:py-32"
+      className="relative overflow-hidden bg-[#F7F1E5] text-[#231812] py-20 md:py-28"
     >
-      {/* Animated Concentric Arcs + Rotating Hospitality Compass + Restaurant Vibes */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-gradient-to-br from-[#FFFDF9] via-[#FAF2E4] to-[#F5E4CA]"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(201,91,43,0.08),_transparent_50%),radial-gradient(circle_at_bottom_left,_rgba(31,95,74,0.08),_transparent_50%)]"
       />
-      <div className="absolute inset-0 bg-concentric-arcs animate-bg-drift pointer-events-none" />
-      <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-[#FFE2B8]/65 blur-3xl animate-float-orb pointer-events-none" />
-      <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-[#DCEEE3]/70 blur-3xl animate-float-orb-reverse pointer-events-none" />
-      <svg
-        aria-hidden="true"
-        className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] text-[#C95B2B]/15 animate-spin-gentle pointer-events-none"
-        viewBox="0 0 200 200"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.9"
-      >
-        <circle cx="100" cy="100" r="92" strokeDasharray="6 6" />
-        <circle cx="100" cy="100" r="68" strokeDasharray="3 7" />
-        <path d="M100 8L106 94L192 100L106 106L100 192L94 106L8 100L94 94Z" />
-      </svg>
-      <RestaurantVibeBackground variant="warm" />
-      <div className="relative z-10 max-w-[1380px] mx-auto px-6 md:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left: Sunlit Dining Visual + Concierge Badges */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white p-3 rounded-3xl shadow-xl border border-[#EADBC8]">
-              <div className="relative overflow-hidden rounded-2xl">
-                <AnimatedImage
-                  src="/images/rangrezza-dining-real.jpg"
-                  alt="Rangrezza 3.0 Dining Room at 2nd Floor Arbit 30"
-                  aspectClass="aspect-[4/3]"
-                  reveal="zoom-out"
-                />
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#1F5F4A]">
-                      <Clock className="w-3.5 h-3.5" />
-                      {BRAND_INFO.hours.dining}
-                    </span>
-                    <a
-                      href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
-                      className="flex items-center gap-1.5 font-semibold text-[#C95B2B]"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      {BRAND_INFO.phone}
-                    </a>
-                  </div>
+
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 rounded-[2rem] overflow-hidden shadow-[0_24px_70px_-15px_rgba(35,24,18,0.16)] border border-[#E5D6C3] bg-[#FFFDF9]"
+        >
+          {/* Left: Deep Emerald Concierge & Dining Visual Panel */}
+          <div className="lg:col-span-5 bg-[#163D30] text-[#FAF5EB] flex flex-col justify-between">
+            <div className="relative overflow-hidden">
+              <AnimatedImage
+                src="/images/rangrezza-dining-real.jpg"
+                alt="Rangrezza 3.0 Dining Room at 2nd Floor Arbit 30"
+                aspectClass="aspect-[16/11] lg:aspect-[4/3]"
+                reveal="zoom-out"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#163D30] via-[#163D30]/60 to-transparent"
+              />
+              <span className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#163D30]/85 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[0.25em] text-[#F5D6A7] font-semibold">
+                <Sparkles className="w-3 h-3 text-[#E88C61]" />
+                Concierge Desk
+              </span>
+            </div>
+
+            <div className="p-7 sm:p-9 lg:p-10 space-y-6 flex-1 flex flex-col justify-between">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.28em] text-[#E88C61] font-semibold">
+                  Gorakhpur · Est. 2018
+                </p>
+                <h3 className="mt-2 font-display text-2xl sm:text-3xl font-medium text-white leading-snug">
+                  An Evening Crafted Around Your Table
+                </h3>
+                <p className="mt-2.5 text-sm text-[#D7E4DE]/85 leading-relaxed">
+                  From intimate timber pods to open-air rooftop dining, our team prepares every
+                  detail ahead of your arrival.
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-white/15 space-y-3.5 text-xs sm:text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="flex items-center gap-2 text-[#D7E4DE]">
+                    <Clock className="w-4 h-4 text-[#E88C61] shrink-0" />
+                    {BRAND_INFO.hours.dining}
+                  </span>
                   <a
-                    href={BRAND_INFO.mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 text-[11px] text-[#5C4636] hover:text-[#C95B2B] flex items-start gap-1.5 transition-colors"
+                    href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
+                    className="flex items-center gap-1.5 font-semibold text-[#F5D6A7] hover:text-white transition-colors"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#C95B2B] shrink-0 mt-0.5" />
-                    <span>{BRAND_INFO.locations[0].address} · Open in Maps →</span>
+                    <Phone className="w-3.5 h-3.5" />
+                    {BRAND_INFO.phone}
                   </a>
                 </div>
+
+                <a
+                  href={BRAND_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-2 text-xs text-[#D7E4DE]/85 hover:text-[#F5D6A7] transition-colors"
+                >
+                  <MapPin className="w-4 h-4 text-[#E88C61] shrink-0 mt-0.5" />
+                  <span>{BRAND_INFO.locations[0].address} · Open in Maps →</span>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Right: Animated Luxury Booking Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 bg-white rounded-3xl border border-[#EADBC8] p-7 sm:p-10 md:p-12 shadow-xl"
-          >
+          {/* Right: Editorial Reservation Form */}
+          <div className="lg:col-span-7 p-7 sm:p-10 md:p-12 lg:p-14 flex flex-col justify-center">
             <span className="text-[11px] uppercase tracking-[0.32em] text-[#C95B2B] font-semibold">
               Table Reservations
             </span>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-semibold text-[#231812]">
-              Book Your <span className="font-semibold text-[#1F5F4A]">Table</span>
+            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#231812] tracking-tight">
+              Book Your <span className="italic font-medium text-[#1F5F4A]">Table</span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#5C4636] leading-relaxed max-w-lg">
-              Reserve an intimate timber pod, open-air terrace table, or grand banquet
-              celebration — our concierge prepares every detail.
+            <p className="mt-2.5 text-sm text-[#6B5444] leading-relaxed max-w-lg">
+              Select your preferred dining space and arrival time — instant confirmation from our
+              concierge.
             </p>
 
             {submitted ? (
@@ -235,8 +241,8 @@ export default function ReservationSection() {
                 </MagneticButton>
               </form>
             )}
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

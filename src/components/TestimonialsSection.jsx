@@ -49,7 +49,7 @@ export default function TestimonialsSection() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 max-w-3xl mx-auto"
           >
-            <blockquote className="font-display text-3xl sm:text-4xl md:text-[44px] leading-[1.22] text-[#2A1922]">
+            <blockquote className="font-display text-2xl sm:text-4xl md:text-[44px] leading-[1.25] text-[#2A1922]">
               “{current.quote}”
             </blockquote>
             <p className="mt-6 font-display text-2xl font-semibold text-[#1F5F4A]">
@@ -69,9 +69,9 @@ export default function TestimonialsSection() {
               type="button"
               onClick={() => setIndex(idx)}
               whileHover={{ y: -6, scale: 1.06 }}
-              className={`relative w-44 h-36 sm:w-64 sm:h-48 rounded-3xl overflow-hidden p-1.5 transition-all cursor-pointer ${
+              className={`relative w-full max-w-[320px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-3xl overflow-hidden p-1.5 transition-all cursor-pointer ${
                 idx === index
-                  ? 'bg-[#C95B2B] shadow-2xl scale-105'
+                  ? 'bg-[#C95B2B] shadow-2xl sm:scale-105'
                   : 'bg-white/90 opacity-75 hover:opacity-100 shadow-lg'
               }`}
             >
