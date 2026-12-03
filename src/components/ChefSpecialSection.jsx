@@ -10,7 +10,7 @@ export default function ChefSpecialSection({ onOpenReservation }) {
   return (
     <section
       id="chef-special"
-      className="relative overflow-hidden bg-[#FCE4DC] text-[#231812] py-24 md:py-36"
+      className="relative overflow-hidden bg-[#FCE4DC] text-[#231812] py-12 md:py-16"
     >
       {/* Diagonal Terrazzo + Oversized Watermark */}
       <div className="absolute inset-0 bg-terrazzo-light animate-bg-drift pointer-events-none" />

@@ -49,7 +49,7 @@ export default function AboutHospitality() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 md:py-36 bg-[#163A2E] text-[#FAF5EC] overflow-hidden"
+      className="relative py-12 md:py-16 bg-[#163A2E] text-[#FAF5EC] overflow-hidden"
     >
       {/* Subtle Architectural Radial Glow */}
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle,rgba(229,169,59,0.14),transparent_68%)] pointer-events-none" />

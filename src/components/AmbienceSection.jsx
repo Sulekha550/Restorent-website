@@ -40,7 +40,7 @@ export default function AmbienceSection() {
   return (
     <section
       id="ambience"
-      className="relative overflow-hidden bg-[#0D0A07] text-white py-24 md:py-36"
+      className="relative overflow-hidden bg-[#0D0A07] text-white py-12 md:py-16"
     >
       {/* Warm dark ambient glows */}
       <div className="absolute top-0 left-0 w-[600px] h-[400px] rounded-full bg-[#C95B2B]/10 blur-[120px] pointer-events-none" />

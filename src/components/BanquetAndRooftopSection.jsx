@@ -50,7 +50,7 @@ export default function BanquetAndRooftopSection({ onOpenReservation }) {
   return (
     <section
       id="banquet"
-      className="relative overflow-hidden bg-gradient-to-br from-[#EFE2FF] via-[#E7D5FE] to-[#F5EAFF] text-[#221833] py-20 md:py-32"
+      className="relative overflow-hidden bg-gradient-to-br from-[#EFE2FF] via-[#E7D5FE] to-[#F5EAFF] text-[#221833] py-12 md:py-16"
     >
       {/* Animated Moroccan Star-Tile Pattern + Floating Orbs + Restaurant Vibes */}
       <div className="absolute inset-0 bg-moroccan-stars opacity-60 animate-bg-drift pointer-events-none" />

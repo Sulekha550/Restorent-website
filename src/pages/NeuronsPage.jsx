@@ -165,7 +165,7 @@ export default function NeuronsPage() {
       </section>
 
       {/* 2. Vibrant Saffron-Gold Mixology & Bar Bites Carousel */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#F6AA28] via-[#F29C22] to-[#E8851E] text-[#231812] py-20 md:py-28">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#F6AA28] via-[#F29C22] to-[#E8851E] text-[#231812] py-12 md:py-16">
         <div className="absolute inset-0 bg-spice-diamonds opacity-30 animate-bg-drift pointer-events-none" />
         <UniqueBackgroundArt mode="ribbons" />
 

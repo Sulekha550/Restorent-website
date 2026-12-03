@@ -29,7 +29,7 @@ export default function AboutCelebrations() {
   const [activeId, setActiveId] = useState('pods');
 
   return (
-    <section className="relative py-28 md:py-36 bg-[#1B120E] text-[#FAF5EC] overflow-hidden">
+    <section className="relative py-12 md:py-16 bg-[#1B120E] text-[#FAF5EC] overflow-hidden">
       {/* Warm Burnt Orange & Saffron Ambient Glow */}
       <div className="absolute -top-32 right-1/4 w-[480px] h-[480px] rounded-full bg-[#C95B2B]/14 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 left-1/4 w-[480px] h-[480px] rounded-full bg-[#E5A93B]/10 blur-3xl pointer-events-none" />

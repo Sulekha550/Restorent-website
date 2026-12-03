@@ -83,7 +83,7 @@ export default function WhyChooseUsSection() {
     <section
       id="why-choose-us"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#FFFDF9] text-[#231812] py-20 md:py-28 border-t border-[#EFE0C4]"
+      className="relative overflow-hidden bg-[#FFFDF9] text-[#231812] py-12 md:py-16 border-t border-[#EFE0C4]"
     >
       <div className="absolute inset-0 bg-grain-light pointer-events-none" />
       <RestaurantVibeBackground variant="warm" />

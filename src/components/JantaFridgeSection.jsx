@@ -15,7 +15,7 @@ export default function JantaFridgeSection() {
   return (
     <section
       id="janta-fridge"
-      className="relative overflow-hidden bg-[#E4F6F4] text-[#112A28] py-20 md:py-32"
+      className="relative overflow-hidden bg-[#E4F6F4] text-[#112A28] py-12 md:py-16"
     >
       {/* Aqua Wave Pattern + Floating Orbs + Restaurant Vibes */}
       <div className="absolute inset-0 bg-aqua-waves animate-bg-wave pointer-events-none" />

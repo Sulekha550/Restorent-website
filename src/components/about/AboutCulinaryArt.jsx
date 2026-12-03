@@ -26,7 +26,7 @@ const DISHES = [
 
 export default function AboutCulinaryArt() {
   return (
-    <section className="relative py-28 md:py-36 bg-[#122E24] text-[#FAF5EC] overflow-hidden">
+    <section className="relative py-12 md:py-16 bg-[#122E24] text-[#FAF5EC] overflow-hidden">
       {/* Subtle Saffron Radial Glow */}
       <div className="absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-[#E5A93B]/10 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 left-0 w-[460px] h-[460px] rounded-full bg-[#C95B2B]/10 blur-3xl pointer-events-none" />

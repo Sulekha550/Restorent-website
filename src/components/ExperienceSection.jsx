@@ -32,7 +32,7 @@ export default function ExperienceSection({ onOpenReservation }) {
       id="experience"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-gradient-to-br from-[#D7F0E0] via-[#E3F3E8] to-[#CBEAD7] text-[#1A2920] py-20 md:py-32"
+      className="relative overflow-hidden bg-gradient-to-br from-[#D7F0E0] via-[#E3F3E8] to-[#CBEAD7] text-[#1A2920] py-12 md:py-16"
     >
       {/* Animated Botanical Grid + Floating Orbs + Restaurant Vibes */}
       <div className="absolute inset-0 bg-botanical-grid animate-bg-drift pointer-events-none" />

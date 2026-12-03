@@ -37,7 +37,7 @@ export default function AboutExperienceCTA() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[75vh] flex items-center justify-center overflow-hidden bg-[#1B120E] text-[#FAF5EC] py-28 px-6"
+      className="relative min-h-[50vh] flex items-center justify-center overflow-hidden bg-[#1B120E] text-[#FAF5EC] py-12 md:py-16 px-6"
     >
       <div ref={imgRef} className="absolute inset-0 w-full h-full will-change-transform">
         <img

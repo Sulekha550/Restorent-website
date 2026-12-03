@@ -232,7 +232,7 @@ export default function HeroSection({ onOpenReservation }) {
           {/* Overlapping Dish Inset */}
           <motion.div
             style={{ y: insetY }}
-            className="relative z-10 sm:absolute sm:-bottom-4 sm:-left-4 w-full sm:w-[54%] bg-white p-2.5 rounded-3xl shadow-2xl border border-[#EEDCC8] sm:animate-image-ud"
+            className="relative z-10 mt-6 sm:mt-0 sm:absolute sm:-bottom-4 sm:-left-4 w-full sm:w-[54%] bg-white p-2.5 rounded-3xl shadow-2xl border border-[#EEDCC8] animate-image-ud"
           >
             <AnimatedImage
               src="/images/rangrezza-platter-real.jpg"

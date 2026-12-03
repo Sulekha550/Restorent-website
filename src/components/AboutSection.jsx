@@ -61,7 +61,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F6EFE4] text-[#231812] py-20 md:py-28"
+      className="relative overflow-hidden bg-[#F6EFE4] text-[#231812] py-12 md:py-16"
     >
       <div className="absolute inset-0 bg-jaipur-lattice animate-bg-drift pointer-events-none" />
       <div className="absolute inset-0 bg-grain-light pointer-events-none" />

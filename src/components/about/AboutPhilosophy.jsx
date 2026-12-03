@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function AboutPhilosophy() {
   return (
-    <section className="relative py-28 md:py-36 bg-[#122E24] text-[#FAF5EC] overflow-hidden">
+    <section className="relative py-12 md:py-16 bg-[#122E24] text-[#FAF5EC] overflow-hidden">
       {/* Animated Decorative Botanical / Mandala Ring */}
       <motion.div
         animate={{ rotate: -360 }}

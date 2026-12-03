@@ -94,7 +94,7 @@ export default function AboutJourney() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 md:py-32 bg-[#FAF5EC] text-[#1B120E] overflow-hidden"
+      className="relative py-12 md:py-16 bg-[#FAF5EC] text-[#1B120E] overflow-hidden"
     >
       {/* Subtle Traditional Indian Lattice + Paper Grain */}
       <div className="absolute inset-0 bg-jaipur-lattice opacity-60 pointer-events-none" />

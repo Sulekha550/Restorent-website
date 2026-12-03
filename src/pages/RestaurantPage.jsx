@@ -53,7 +53,7 @@ export default function RestaurantPage() {
       />
 
       {/* Compact Tabbed Full Menu & Celebrations Strip */}
-      <section className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-20 md:py-28 border-t border-[#EFE0C4]">
+      <section className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-12 md:py-16 border-t border-[#EFE0C4]">
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E7D4B0]">
             <div>

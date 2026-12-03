@@ -113,7 +113,7 @@ export default function CulinaryPocketShowcase() {
   }, [burstCount]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-20 md:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-12 md:py-16">
       <FallingVegetablesCanvas count={14} />
 
       <div className="relative z-20 max-w-[1360px] mx-auto px-6 md:px-14">

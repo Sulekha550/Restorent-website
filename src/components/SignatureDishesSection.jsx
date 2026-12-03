@@ -69,7 +69,7 @@ export default function SignatureDishesSection() {
   return (
     <section
       id="signature"
-      className="relative overflow-hidden bg-gradient-to-br from-[#F6AA28] via-[#F29C22] to-[#E8851E] text-[#231812] py-20 md:py-28"
+      className="relative overflow-hidden bg-gradient-to-br from-[#F6AA28] via-[#F29C22] to-[#E8851E] text-[#231812] py-12 md:py-16"
     >
       {/* Animated Spice Pattern & Floating Light Orbs */}
       <div className="absolute inset-0 bg-spice-diamonds opacity-35 animate-bg-drift pointer-events-none" />

@@ -24,7 +24,7 @@ export default function TestimonialsSection() {
       id="testimonials"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-gradient-to-br from-[#F7EBF3] via-[#FDF5F9] to-[#F3E1EE] text-[#2A1922] py-20 md:py-28"
+      className="relative overflow-hidden bg-gradient-to-br from-[#F7EBF3] via-[#FDF5F9] to-[#F3E1EE] text-[#2A1922] py-12 md:py-16"
     >
       <div className="absolute inset-0 bg-concentric-arcs animate-bg-drift pointer-events-none" />
 

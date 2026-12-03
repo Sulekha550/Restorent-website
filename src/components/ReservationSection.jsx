@@ -34,7 +34,7 @@ export default function ReservationSection() {
   return (
     <section
       id="reservation"
-      className="relative overflow-hidden bg-[#F7F1E5] text-[#231812] py-20 md:py-28"
+      className="relative overflow-hidden bg-[#F7F1E5] text-[#231812] py-12 md:py-16"
     >
       <div
         aria-hidden="true"

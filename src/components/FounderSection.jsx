@@ -16,7 +16,7 @@ export default function FounderSection() {
   return (
     <section
       id="founder"
-      className="relative overflow-hidden bg-[#FFF6EB] text-[#231812] py-20 md:py-28 border-t border-[#EFE0CE]"
+      className="relative overflow-hidden bg-[#FFF6EB] text-[#231812] py-12 md:py-16 border-t border-[#EFE0CE]"
     >
       <div className="absolute inset-0 bg-jaipur-lattice animate-bg-drift pointer-events-none" />
       <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[#FFE2B8]/55 blur-3xl animate-float-orb pointer-events-none" />

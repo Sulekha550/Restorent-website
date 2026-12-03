@@ -70,7 +70,7 @@ export default function AboutCulinaryCraft() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[#1B120E] text-[#FAF5EC] overflow-hidden py-24 lg:py-0 lg:h-screen flex flex-col justify-center"
+      className="relative bg-[#1B120E] text-[#FAF5EC] overflow-hidden py-12 lg:py-0 lg:h-screen flex flex-col justify-center"
     >
       {/* Ambient Saffron & Burnt Orange Glow */}
       <div className="absolute top-0 left-1/3 w-96 h-96 rounded-full bg-[#C95B2B]/12 blur-3xl pointer-events-none" />
