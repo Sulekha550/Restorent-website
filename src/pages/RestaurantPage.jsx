@@ -1,14 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Download, Search, Sparkles } from 'lucide-react';
+import { ArrowDown, Download, Search, Sparkles, UtensilsCrossed } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
-import FallingVegetablesCanvas from '../components/motion/FallingVegetablesCanvas';
-import PageBanner from '../components/PageBanner';
+import KineticPageHero from '../components/motion/KineticPageHero';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ChefSpecialSection from '../components/ChefSpecialSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
-import { CELEBRATIONS, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
+import { BRAND_INFO, CELEBRATIONS, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
 
 const MENU_GROUPS = ['All', 'Drinks & Shakes', 'Quick Bites & World', 'Tandoor & Kebabs', 'Chinese', 'Indian Mains', 'Breads, Biryani & Sweets'];
 
@@ -29,17 +28,63 @@ export default function RestaurantPage() {
   });
 
   return (
-    <div ref={pageRef} className="relative overflow-hidden">
-      <FallingVegetablesCanvas count={8} />
-      <PageBanner
-        eyebrow="Fine Dining & World Kitchen"
-        title="Rangrezza"
-        highlight="Menu"
-        subtitle="From Mocktails, Shakes, Soups, Pizzas & Sizzlers to Tandoor, Chinese Platters, Royal Curries, Biryanis & Desserts."
-        image="/images/rangrezza-platter-real.jpg"
-        secondaryImage="/images/dish-biryani.jpg"
-        bgClass="bg-[#FFEFC7]"
-        patternClass="bg-spice-diamonds"
+    <div ref={pageRef} className="relative overflow-x-clip">
+      <KineticPageHero
+        layout="floating-triptych"
+        variant="culinary"
+        frameShape="pill-top"
+        bgBase="#26130C"
+        scrimGradient="linear-gradient(to bottom, rgba(38,19,12,0.74), rgba(56,28,16,0.40), rgba(26,13,8,0.90))"
+        accentColor="#F6AA28"
+        secondaryAccent="#C95B2B"
+        canvasProps={{
+          palette: ['#F6AA28', '#C95B2B', '#FDE68A'],
+          density: 0.000085,
+          maxNodes: 68,
+        }}
+        pillIcon={UtensilsCrossed}
+        pillText="Fine Dining & World Kitchen"
+        titleLeading="Rangrezza"
+        titleHighlight="Menu"
+        subtitle="From Mocktails, Shakes, Soups, Pizzas & Sizzlers to Clay-Oven Tandoor, Chinese Platters, Royal Curries, Biryanis & Desserts."
+        primaryCta={{
+          label: 'Download Menu (PDF)',
+          icon: Download,
+          href: MENU_PDF_URL,
+          external: true,
+          textColor: '#26130C',
+        }}
+        secondaryCta={{
+          label: 'Explore Categories',
+          icon: ArrowDown,
+          onClick: () => document.getElementById('menu-categories')?.scrollIntoView({ behavior: 'smooth' }),
+        }}
+        metaItems={[
+          { strong: '150+', label: 'Signature Dishes' },
+          { strong: 'Copper-Handi', label: 'Awadhi Craft' },
+          { strong: BRAND_INFO.hours.dining, label: '' },
+        ]}
+        frames={[
+          { src: '/images/rangrezza-platter-real.jpg', label: 'Grand Tandoor Platter', meta: 'Live Charcoal Clay Oven' },
+          { src: '/images/dish-biryani.jpg', label: 'Copper-Handi Dum Biryani', meta: 'Slow-Sealed Saffron' },
+          { src: '/images/rangrezza-sizzler-real.jpg', label: 'World Kitchen Sizzlers', meta: 'Wok & Global Plates' },
+        ]}
+        reelImages={[
+          '/images/rangrezza-platter-real.jpg',
+          '/images/dish-biryani.jpg',
+          '/images/rangrezza-tandoor-real.jpg',
+          '/images/rangrezza-sizzler-real.jpg',
+          '/images/dish-jalebi.jpg',
+          '/images/dish-butter-chicken.jpg',
+        ]}
+        marqueeTags={[
+          'Mocktails & Artisanal Shakes',
+          'Live Clay Tandoor',
+          'Copper-Handi Biryanis',
+          'Wok & World Sizzlers',
+          'Kesari Jalebi & Rabri',
+          'Full Dine-In World Kitchen',
+        ]}
       />
 
       <SignatureDishesSection />
@@ -53,7 +98,7 @@ export default function RestaurantPage() {
       />
 
       {/* Compact Tabbed Full Menu & Celebrations Strip */}
-      <section className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-12 md:py-16 border-t border-[#EFE0C4]">
+      <section id="menu-categories" className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-12 md:py-16 border-t border-[#EFE0C4]">
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E7D4B0]">
             <div>
@@ -108,7 +153,7 @@ export default function RestaurantPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {visibleCats.map((cat) => (
+            {visibleCats.map((cat, idx) => (
               <div
                 key={cat.title}
                 className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm p-2"
@@ -117,7 +162,9 @@ export default function RestaurantPage() {
                   src={cat.image}
                   alt={cat.title}
                   loading="lazy"
-                  className="w-full h-auto object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
+                  className={`w-full h-auto object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.02] ${
+                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                  }`}
                 />
               </div>
             ))}

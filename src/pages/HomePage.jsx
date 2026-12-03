@@ -25,7 +25,7 @@ export default function HomePage() {
       <CinematicImageSlider
         effect="slide-left"
         slides={[
-          { eyebrow: 'Rangrezza 3.0', title: 'Sculptural Timber Dining Pods', subtitle: 'Intimate curved architecture at Arbit 30, Gorakhpur.', image: '/images/rangrezza-pods-real.jpg' },
+          { eyebrow: 'Rangrezza 3.0', title: 'Sculptural Timber Dining Pods', subtitle: 'Intimate curved architecture at Arbit 30, Gorakhpur.', image: '/images/bright-hero.jpg' },
           { eyebrow: 'World Kitchen', title: 'Copper-Handi Awadhi Dum Biryani', subtitle: 'Slow-sealed saffron basmati & charcoal-kissed kebabs.', image: '/images/dish-biryani.jpg' },
           { eyebrow: 'Ruhani Rooftop', title: 'Open-Air Twilight Terrace', subtitle: 'Brass pendant lanterns beneath Gorakhpur’s evening sky.', image: '/images/ambience-rooftop.jpg' },
         ]}

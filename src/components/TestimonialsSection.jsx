@@ -24,83 +24,79 @@ export default function TestimonialsSection() {
       id="testimonials"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-gradient-to-br from-[#F7EBF3] via-[#FDF5F9] to-[#F3E1EE] text-[#2A1922] py-12 md:py-16"
+      className="relative overflow-hidden bg-[#FAF6EE] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
-      <div className="absolute inset-0 bg-concentric-arcs animate-bg-drift pointer-events-none" />
-
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-14 text-center">
-        <span className="inline-block text-[11px] uppercase tracking-[0.32em] text-[#C95B2B] font-bold">
+        <span className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#B84A24] font-semibold">
           Guest Chronicles
         </span>
 
         <div className="mt-3 flex items-center justify-center gap-1.5">
           {Array.from({ length: current.rating }).map((_, idx) => (
-            <Star key={idx} className="w-4 h-4 fill-[#E5A93B] text-[#E5A93B]" />
+            <Star key={idx} className="w-4 h-4 fill-[#D99B26] text-[#D99B26]" />
           ))}
         </div>
 
-        {/* Centered 3D Spotlight Quote */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.author}
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.97 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-3xl mx-auto"
-          >
-            <blockquote className="font-display text-2xl sm:text-4xl md:text-[44px] leading-[1.25] text-[#2A1922]">
-              “{current.quote}”
-            </blockquote>
-            <p className="mt-6 font-display text-2xl font-semibold text-[#1F5F4A]">
-              {current.author}
-            </p>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#6E4D5D] mt-1">
-              {current.role} · {current.occasion}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Interactive 3D Thumbnail Strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           {TESTIMONIALS.map((item, idx) => (
-            <motion.button
+            <button
               key={item.author}
               type="button"
               onClick={() => setIndex(idx)}
-              whileHover={{ y: -6, scale: 1.06 }}
-              className={`relative w-full max-w-[320px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-3xl overflow-hidden p-1.5 transition-all cursor-pointer ${
+              className={`relative w-full max-w-[300px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-2xl overflow-hidden p-1.5 transition-all cursor-pointer border ${
                 idx === index
-                  ? 'bg-[#C95B2B] shadow-2xl sm:scale-105'
-                  : 'bg-white/90 opacity-75 hover:opacity-100 shadow-lg'
+                  ? 'bg-[#FFFDF9] border-[#B84A24] shadow-lg'
+                  : 'bg-[#FFFDF9] border-[#DFD1BE] opacity-70 hover:opacity-100'
               }`}
             >
               <img
                 src={item.image}
                 alt={item.occasion}
-                className="w-full h-full object-cover rounded-xl img-vibrant"
+                className={`w-full h-full object-cover rounded-xl img-vibrant ${
+                  idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                }`}
               />
-            </motion.button>
+            </button>
           ))}
         </div>
 
-        {/* Controls */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.author}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 max-w-2xl mx-auto"
+          >
+            <blockquote className="font-display text-xl sm:text-2xl leading-snug text-[#1E1510] line-clamp-3">
+              “{current.quote}”
+            </blockquote>
+            <p className="mt-4 font-display text-xl font-medium text-[#1F5F4A]">
+              {current.author}
+            </p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#5E4A3E] mt-0.5">
+              {current.role} · {current.occasion}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+
         <div className="mt-8 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={prev}
             aria-label="Previous Testimonial"
-            className="w-11 h-11 rounded-full bg-white border border-[#E5C6D6] flex items-center justify-center text-[#2A1922] hover:bg-[#C95B2B] hover:text-white transition-colors cursor-pointer shadow-sm"
+            className="w-10 h-10 rounded-full bg-[#FFFDF9] border border-[#DFD1BE] flex items-center justify-center text-[#1E1510] hover:bg-[#1E1510] hover:text-white transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={next}
             aria-label="Next Testimonial"
-            className="w-11 h-11 rounded-full bg-white border border-[#E5C6D6] flex items-center justify-center text-[#2A1922] hover:bg-[#C95B2B] hover:text-white transition-colors cursor-pointer shadow-sm"
+            className="w-10 h-10 rounded-full bg-[#FFFDF9] border border-[#DFD1BE] flex items-center justify-center text-[#1E1510] hover:bg-[#1E1510] hover:text-white transition-colors cursor-pointer"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>

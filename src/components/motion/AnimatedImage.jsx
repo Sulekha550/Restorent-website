@@ -38,6 +38,7 @@ export default function AnimatedImage({
   delay = 0,
   priority = false,
   fallbackSrc = '/images/bright-hero.jpg',
+  flip = 'lr', // 'lr' | 'ud' | 'none'
 }) {
   const [currentSrc, setCurrentSrc] = useState(src);
   const preset = VARIANTS[reveal] || VARIANTS.curtain;
@@ -46,17 +47,20 @@ export default function AnimatedImage({
     setCurrentSrc(src);
   }, [src]);
 
+  const flipClass =
+    flip === 'lr' ? 'rotate-180-lr' : flip === 'ud' ? 'rotate-180-ud' : '';
+
   return (
     <div
       className={`relative overflow-hidden bg-[#F3E7D8] ${aspectClass} ${containerClass}`}
-      style={reveal === 'perspective-3d' ? { perspective: '1000px' } : undefined}
+      style={{ perspective: '1200px' }}
     >
       <motion.img
         src={currentSrc}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
-        decoding="async"
+        decoding="sync"
         onError={() => {
           if (currentSrc !== fallbackSrc) {
             setCurrentSrc(fallbackSrc);
@@ -70,7 +74,7 @@ export default function AnimatedImage({
           delay,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`w-full h-full object-cover img-vibrant ${imgClass}`}
+        className={`w-full h-full object-cover img-vibrant ${flipClass} ${imgClass}`}
       />
     </div>
   );

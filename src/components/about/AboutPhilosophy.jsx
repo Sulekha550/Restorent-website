@@ -25,19 +25,19 @@ export default function AboutPhilosophy() {
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#E5A93B]/30 shadow-2xl">
+          <div className="relative max-w-sm mx-auto aspect-square rounded-3xl overflow-hidden border border-[#E5A93B]/30 shadow-2xl">
             <img
               src="/images/founder-supriya.jpg"
-              alt="Supriya · Founder of Rangrezza"
-              className="w-full h-full object-cover"
+              alt="Supriya Dwivedi · Founder of Rangrezza"
+              className="w-full h-full object-cover object-top img-vibrant"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#122E24]/80 via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#E5A93B]">
-                Founder & Visionary
+            <div className="absolute inset-0 bg-gradient-to-t from-[#122E24]/85 via-transparent to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[#E5A93B] font-semibold">
+                Founder &amp; Restaurateur · @supriya_rangrezza
               </span>
-              <p className="font-display text-2xl text-[#FAF5EC] mt-1">Supriya</p>
+              <p className="font-display text-3xl text-[#FAF5EC] mt-1">Supriya Dwivedi</p>
             </div>
           </div>
         </motion.div>

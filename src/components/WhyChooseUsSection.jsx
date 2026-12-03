@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flame, Sparkles, Trees, HeartHandshake } from 'lucide-react';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
+import SequentialText from './motion/SequentialText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,9 +97,12 @@ export default function WhyChooseUsSection() {
           <h2 className="mt-3 font-display text-4xl sm:text-5xl font-semibold leading-[1.05]">
             Crafted for <span className="text-[#1F5F4A]">Taste, Architecture</span> & Warmth
           </h2>
-          <p className="mt-4 text-base text-[#4A382C] leading-relaxed">
-            Since 2018, Rangrezza has set the benchmark for luxury dining in Gorakhpur across three iconic destinations.
-          </p>
+          <SequentialText
+            as="p"
+            text="Since 2018, Rangrezza has set the benchmark for luxury dining in Gorakhpur across three iconic destinations."
+            cursorClassName="bg-[#C95B2B]"
+            className="mt-4 text-base text-[#4A382C] leading-relaxed"
+          />
         </div>
 
         <div className="why-grid mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

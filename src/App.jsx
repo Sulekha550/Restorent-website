@@ -5,9 +5,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Preloader from './components/motion/Preloader';
 import ScrollProgress from './components/motion/ScrollProgress';
-import CustomCursor from './components/motion/CustomCursor';
-import FoodClickBurst from './components/motion/FoodClickBurst';
-import FloatingDishesOverlay from './components/motion/FloatingDishesOverlay';
 import HomePage from './pages/HomePage';
 import { BRAND_INFO } from './data/restaurantData';
 
@@ -35,11 +32,8 @@ export default function App() {
       <ScrollToTop />
       <Preloader />
       <ScrollProgress />
-      <CustomCursor />
-      <FoodClickBurst />
-      <FloatingDishesOverlay />
 
-      <div className="min-h-screen bg-[#FFFDF9] text-[#231812] flex flex-col overflow-x-hidden">
+      <div className="min-h-screen bg-[#FFFDF9] text-[#231812] flex flex-col overflow-x-clip">
         <Navbar />
         <main className="flex-1">
           <Suspense fallback={<div className="min-h-screen bg-[#FFFDF9]" />}>

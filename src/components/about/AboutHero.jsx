@@ -1,10 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Sparkles } from 'lucide-react';
-import FoodPhysicsCanvas from '../motion/FoodPhysicsCanvas';
-import UniqueBackgroundArt from '../motion/UniqueBackgroundArt';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,19 +13,6 @@ export default function AboutHero() {
   const bgRef = useRef(null);
   const float1Ref = useRef(null);
   const float2Ref = useRef(null);
-  const [burstSignal, setBurstSignal] = useState(0);
-  const [clickPoint, setClickPoint] = useState(null);
-
-  const handleStageClick = (e) => {
-    if (e.target.closest('button, a')) return;
-    const rect = heroRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setClickPoint({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-    setBurstSignal((s) => s + 1);
-  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -74,42 +59,14 @@ export default function AboutHero() {
   return (
     <section
       ref={heroRef}
-      onClick={handleStageClick}
       className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#1B120E] text-[#FAF5EC] flex items-center justify-center"
     >
-      {/* Interactive Food Physics Canvas (Click anywhere for burst) */}
-      <FoodPhysicsCanvas burstSignal={burstSignal} clickPoint={clickPoint} />
-      <UniqueBackgroundArt mode="mandala" />
-
-      {/* Breathing Saffron Spotlight Sweep (Unique to About Hero) */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: ['-25%', '25%', '-25%'], opacity: [0.22, 0.45, 0.22] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-1/4 left-1/4 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(229,169,59,0.28),transparent_68%)] blur-2xl z-10"
-      />
-
-      {/* Counter-Rotating Sacred Geometry Diamonds */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: [0, 360], scale: [0.96, 1.04, 0.96] }}
-        transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none hidden sm:block absolute top-24 left-[18%] w-16 h-16 border border-[#E5A93B]/45 rotate-45 shadow-[0_0_24px_rgba(229,169,59,0.25)] z-10"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: [360, 0], y: [-10, 10, -10] }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none hidden sm:block absolute bottom-28 right-[18%] w-12 h-12 rounded-full border border-dashed border-[#C95B2B]/60 shadow-[0_0_20px_rgba(201,91,43,0.3)] z-10"
-      />
-      {/* Cinematic Background with Up-Down & Left-Right Drift + Scroll Parallax */}
-      <div ref={bgRef} className="absolute inset-0 w-full h-full will-change-transform">
-        <motion.img
+      {/* Crisp HD Hero Background */}
+      <div ref={bgRef} className="absolute inset-0 w-full h-full">
+        <img
           src="/images/hero-interior.jpg"
           alt="Rangrezza Luxury Dining Interior"
-          animate={{ scale: [1.05, 1.11, 1.05], y: [-14, 14, -14], x: [-10, 10, -10] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center img-vibrant"
           loading="eager"
           decoding="async"
         />

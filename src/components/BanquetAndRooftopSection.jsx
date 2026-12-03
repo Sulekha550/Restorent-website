@@ -169,6 +169,7 @@ export default function BanquetAndRooftopSection({ onOpenReservation }) {
                     aspectClass="aspect-[4/3]"
                     containerClass="rounded-2xl"
                     reveal="circle"
+                    flip="ud"
                   />
                 </motion.div>
               </AnimatePresence>

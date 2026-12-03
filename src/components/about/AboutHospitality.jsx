@@ -10,19 +10,19 @@ const SPACES = [
     num: '01',
     title: 'Sculpted Travertine Niches',
     note: 'Hand-carved backlit alcoves casting warm amber shadows.',
-    image: '/images/gal-interiors-2.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
   },
   {
     num: '02',
     title: 'Intimate Lounge',
     note: 'Plush velvet seating framed by curved bamboo canopies.',
-    image: '/images/gal-interiors-3.jpg',
+    image: '/images/bright-hero.jpg',
   },
   {
     num: '03',
     title: 'Ambient Evenings',
     note: 'Soft golden lighting tuned for unhurried conversation.',
-    image: '/images/gal-interiors-4.jpg',
+    image: '/images/ambience-rooftop.jpg',
   },
 ];
 
@@ -84,7 +84,7 @@ export default function AboutHospitality() {
           >
             <div className="relative aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-[#E5A93B]/35 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
               <img
-                src="/images/gal-interiors-1.jpg"
+                src="/images/hero-interior.jpg"
                 alt="Rangrezza Grand Dining Room"
                 className="hosp-arch-img w-full h-full object-cover"
                 loading="lazy"

@@ -1,7 +1,15 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
-export default function MagneticButton({ children, className = '', onClick, type = 'button', strength = 0.28 }) {
+export default function MagneticButton({
+  children,
+  className = '',
+  style,
+  onClick,
+  type = 'button',
+  strength = 0.28,
+  ...rest
+}) {
   const ref = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
@@ -19,6 +27,7 @@ export default function MagneticButton({ children, className = '', onClick, type
     <motion.button
       ref={ref}
       type={type}
+      style={style}
       onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -26,6 +35,7 @@ export default function MagneticButton({ children, className = '', onClick, type
       transition={{ type: 'spring', stiffness: 260, damping: 18, mass: 0.5 }}
       whileTap={{ scale: 0.97 }}
       className={className}
+      {...rest}
     >
       {children}
     </motion.button>

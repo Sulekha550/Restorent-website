@@ -18,28 +18,28 @@ const MILESTONES = [
     title: 'Craft & Community',
     location: 'Janta Fridge & Heritage Kitchen',
     caption: 'Expanding our culinary craft while nourishing the community with dignity.',
-    image: '/images/rangrezza-reception.jpg',
+    image: '/images/bright-feast.jpg',
   },
   {
     year: '2022',
     title: 'Architectural Dining',
     location: 'Backlit Travertine & Bamboo',
     caption: 'Reimagining Indian hospitality with sculptural spaces and unhurried elegance.',
-    image: '/images/rangrezza-art-dining.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
   },
   {
     year: '2024',
     title: 'Rangrezza 3.0',
     location: 'Medical College Road',
     caption: 'Private Dining Pods, Ruhani Rooftop, and Neurons Restrobar under one roof.',
-    image: '/images/rangrezza-pods-real.jpg',
+    image: '/images/bright-hero.jpg',
   },
   {
     year: 'Present',
     title: 'A Living Legacy',
     location: 'Signature Fine Dining',
     caption: 'Celebrating 400+ guest banquets, artisanal menus, and timeless memories.',
-    image: '/images/rangrezza-banquet-real.jpg',
+    image: '/images/hero-interior.jpg',
   },
 ];
 

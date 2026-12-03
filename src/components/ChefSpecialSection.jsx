@@ -5,6 +5,7 @@ import { CHEF_SPECIAL } from '../data/restaurantData';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 import AnimatedImage from './motion/AnimatedImage';
 import MagneticButton from './motion/MagneticButton';
+import SequentialText from './motion/SequentialText';
 
 export default function ChefSpecialSection({ onOpenReservation }) {
   return (
@@ -41,9 +42,6 @@ export default function ChefSpecialSection({ onOpenReservation }) {
                   <Award className="w-3.5 h-3.5" />
                   {CHEF_SPECIAL.badge}
                 </span>
-                <span className="absolute bottom-4 right-4 bg-white/95 text-[#231812] px-5 py-2 rounded-full font-display text-2xl font-bold shadow-lg">
-                  {CHEF_SPECIAL.price}
-                </span>
               </div>
             </div>
           </div>
@@ -62,13 +60,20 @@ export default function ChefSpecialSection({ onOpenReservation }) {
             <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-[54px] font-semibold leading-[1.05]">
               {CHEF_SPECIAL.title}
             </h2>
-            <p className="mt-2 font-display text-2xl text-[#1F5F4A]">
-              {CHEF_SPECIAL.chefName} · {CHEF_SPECIAL.chefRole}
-            </p>
+            <SequentialText
+              as="p"
+              text={`${CHEF_SPECIAL.chefName} · ${CHEF_SPECIAL.chefRole}`}
+              cursorClassName="bg-[#1F5F4A]"
+              className="mt-2 font-display text-2xl text-[#1F5F4A]"
+            />
 
-            <p className="mt-5 text-base md:text-[17px] leading-[1.82] text-[#3D2E24]">
-              {CHEF_SPECIAL.description}
-            </p>
+            <SequentialText
+              as="p"
+              delay={0.22}
+              text={CHEF_SPECIAL.description}
+              cursorClassName="bg-[#C95B2B]"
+              className="mt-5 text-base md:text-[17px] leading-[1.82] text-[#3D2E24]"
+            />
 
             {/* 3 Staggered Provenance Highlights */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">

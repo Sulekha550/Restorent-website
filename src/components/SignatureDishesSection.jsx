@@ -2,18 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, ChevronLeft, ChevronRight, Download, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { SIGNATURE_DISHES, MARQUEE_DISHES, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
-import MagneticButton from './motion/MagneticButton';
-import UniqueBackgroundArt from './motion/UniqueBackgroundArt';
-import FloatingFoodLayer from './motion/FloatingFoodLayer';
-
-const CARD_ACCENTS = [
-  'from-[#D9422B] to-[#F27D3B]',
-  'from-[#1F5F4A] to-[#349C77]',
-  'from-[#2563EB] to-[#38BDF8]',
-  'from-[#9333EA] to-[#EC4899]',
-  'from-[#C95B2B] to-[#E5A93B]',
-  'from-[#0D9488] to-[#10B981]',
-];
+import SequentialText from './motion/SequentialText';
 
 const CATEGORIES = ['All', 'Biryani', 'Tandoor', 'Mains', 'Desserts'];
 
@@ -69,40 +58,33 @@ export default function SignatureDishesSection() {
   return (
     <section
       id="signature"
-      className="relative overflow-hidden bg-gradient-to-br from-[#F6AA28] via-[#F29C22] to-[#E8851E] text-[#231812] py-12 md:py-16"
+      className="relative overflow-hidden bg-[#FAF5EB] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
-      {/* Animated Spice Pattern & Floating Light Orbs */}
-      <div className="absolute inset-0 bg-spice-diamonds opacity-35 animate-bg-drift pointer-events-none" />
-      <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-[#FFE28A]/45 blur-3xl animate-float-orb pointer-events-none" />
-      <div className="absolute -bottom-24 right-10 w-96 h-96 rounded-full bg-[#D9422B]/25 blur-3xl animate-float-orb-reverse pointer-events-none" />
-      <UniqueBackgroundArt mode="ribbons" />
-      <FloatingFoodLayer />
-
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-14">
-        {/* Bold Split Showcase: Left Typography + Right Horizontal Gliding Dish Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Sticky Editorial Column (4 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: -36 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4"
           >
-            <span className="inline-block bg-white/95 text-[#C93B2B] px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.26em] font-bold shadow-sm">
+            <span className="inline-block text-[11px] uppercase tracking-[0.28em] text-[#B84A24] font-semibold">
               Signature Menu
             </span>
 
-            <h2 className="mt-5 font-display text-5xl sm:text-6xl font-bold leading-[0.98] text-[#9E1F14]">
+            <h2 className="mt-3 font-display text-5xl sm:text-6xl font-medium leading-[0.98] text-[#1E1510]">
               Flavor <br />
-              <span className="text-[#231812] font-semibold">in Every</span> <br />
-              <span className="text-[#231812]">Bite</span>
+              <span className="italic font-normal text-[#B84A24]">in Every</span> Bite
             </h2>
 
-            <p className="mt-5 text-base leading-[1.7] text-[#3B2314] font-medium max-w-sm">
-              Copper-handi dum biryanis, live-charcoal kebabs, and saffron-kissed desserts
-              crafted fresh for every table.
-            </p>
+            <SequentialText
+              as="p"
+              text="Copper-handi dum biryanis, live-charcoal kebabs, and saffron-kissed desserts crafted fresh for every table."
+              cursorClassName="bg-[#B84A24]"
+              className="mt-5 text-base leading-[1.7] text-[#4E3D31] max-w-sm"
+            />
 
             {/* Category Filter Pills */}
             <div className="mt-6 flex flex-wrap gap-2">
@@ -114,9 +96,9 @@ export default function SignatureDishesSection() {
                     setActiveCategory(cat);
                     setActiveSlide(0);
                   }}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.16em] font-bold transition-all cursor-pointer ${activeCategory === cat
-                    ? 'bg-[#9E1F14] text-white shadow-md scale-105'
-                    : 'bg-white/85 text-[#231812] hover:bg-white'
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer border ${activeCategory === cat
+                    ? 'bg-[#1E1510] border-[#1E1510] text-white'
+                    : 'bg-[#FFFDF9] border-[#DFD1BE] text-[#4E3D31] hover:border-[#B84A24] hover:text-[#B84A24]'
                     }`}
                 >
                   {cat}
@@ -125,86 +107,78 @@ export default function SignatureDishesSection() {
             </div>
 
             {/* Action CTA + Carousel Controls */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <MagneticButton
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
                 onClick={() => setMenuOpen(true)}
-                className="inline-flex items-center gap-2.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-bold shadow-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 bg-[#B84A24] hover:bg-[#9C3B1A] text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Full Menu</span>
-              </MagneticButton>
+              </button>
 
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => scrollTrack(-1)}
                   aria-label="Scroll dishes left"
-                  className="w-10 h-10 rounded-full bg-white/95 text-[#231812] hover:bg-[#231812] hover:text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-[#FFFDF9] border border-[#DFD1BE] text-[#1E1510] hover:bg-[#1E1510] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <ChevronLeft className="w-5 h-5" />
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollTrack(1)}
                   aria-label="Scroll dishes right"
-                  className="w-10 h-10 rounded-full bg-white/95 text-[#231812] hover:bg-[#231812] hover:text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-[#FFFDF9] border border-[#DFD1BE] text-[#1E1510] hover:bg-[#1E1510] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            {/* Dot Indicators */}
+            {/* Indicator */}
             <div className="mt-6 flex items-center gap-2">
               {filteredDishes.map((d, i) => (
                 <span
                   key={d.id}
-                  className={`h-2 rounded-full transition-all duration-300 ${i === activeSlide ? 'w-7 bg-[#9E1F14]' : 'w-2 bg-white/70'
+                  className={`h-1.5 rounded-full transition-all duration-300 ${i === activeSlide ? 'w-7 bg-[#B84A24]' : 'w-2 bg-[#D4C3AE]'
                     }`}
                 />
               ))}
             </div>
           </motion.div>
 
-          {/* Right Horizontal Colorful Dish Card Carousel (8 cols, 3 Complete Cards Visible) */}
+          {/* Right Horizontal Architectural Dish Cards (8 cols) */}
           <div className="lg:col-span-8">
             <div
               ref={trackRef}
-              className="flex flex-col gap-6 sm:flex-row sm:gap-5 sm:overflow-x-auto pb-6 pt-3 px-1 sm:snap-x sm:snap-mandatory scroll-smooth no-scrollbar"
+              className="flex flex-col gap-6 sm:flex-row sm:gap-5 sm:overflow-x-auto pb-4 pt-2 px-1 sm:snap-x sm:snap-mandatory scroll-smooth no-scrollbar"
               style={{ scrollbarWidth: 'none' }}
             >
               {filteredDishes.map((dish, idx) => (
                 <motion.article
                   key={dish.id}
-                  initial={{ opacity: 0, y: 28, scale: 0.95 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.55, delay: idx * 0.08 }}
-                  whileHover={{ y: -10, rotate: idx % 2 === 0 ? -1 : 1 }}
-                  className={`w-full sm:w-[300px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 sm:snap-start bg-white rounded-[28px] overflow-hidden shadow-2xl border-2 border-white flex flex-col justify-between group ${idx % 2 === 0 ? 'animate-image-ud' : 'animate-image-ud-slow'
-                    }`}
-                  style={{ animationDelay: `${idx * 0.5}s` }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06 }}
+                  className="w-full sm:w-[300px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 sm:snap-start bg-[#FFFDF9] rounded-2xl overflow-hidden shadow-md border border-[#DFD1BE] flex flex-col justify-between group"
                 >
-                  {/* Colorful Top Gradient Header + Food Photo */}
-                  <div
-                    className={`relative p-3 bg-gradient-to-br ${CARD_ACCENTS[idx % CARD_ACCENTS.length]
-                      }`}
-                  >
-                    <div className="flex items-center justify-between mb-2.5 px-1">
-                      <span className="bg-white/25 backdrop-blur-sm text-white px-3 py-0.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-bold">
+                  <div className="relative p-2.5 bg-[#F4ECE0]/65">
+                    <div className="flex items-center justify-between mb-2 px-1">
+                      <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#1F5F4A]">
                         {dish.tag}
-                      </span>
-                      <span className="font-display text-xl font-bold text-white">
-                        {dish.price}
                       </span>
                     </div>
 
-                    <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-inner">
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#1E1510]">
                       <img
                         src={dish.image}
                         alt={dish.name}
                         loading="lazy"
-                        className="w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-108"
+                        className={`w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                          }`}
                       />
                     </div>
                   </div>
@@ -272,35 +246,28 @@ export default function SignatureDishesSection() {
           </div>
         </div>
 
-        {/* Bottom Kinetic World-Kitchen Strip (Unique Dishes) */}
-        <div className="mt-14 pt-10 border-t border-[#231812]/12">
+        {/* Bottom World-Kitchen Architectural Strip */}
+        <div className="mt-12 pt-8 border-t border-[#DFD1BE]">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {MARQUEE_DISHES.map((dish, idx) => (
-              <motion.div
+              <div
                 key={dish.id}
-                whileHover={{ scale: 1.05, y: -4 }}
-                className={`group relative overflow-hidden rounded-2xl bg-white p-1.5 shadow-lg ${idx % 2 === 0 ? 'animate-image-ud' : 'animate-image-lr'
-                  }`}
-                style={{ animationDelay: `${idx * 0.4}s` }}
+                className="group relative overflow-hidden rounded-xl bg-[#FFFDF9] p-1.5 border border-[#DFD1BE] shadow-xs"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                   <img
                     src={dish.image}
                     alt={dish.name}
                     loading="lazy"
-                    className="w-full h-full object-cover img-vibrant"
+                    className={`w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-ud-delayed' : 'rotate-180-lr-delayed'
+                      }`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#231812]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-end justify-between gap-1">
-                    <p className="font-display text-base text-white font-semibold leading-tight">
-                      {dish.name}
-                    </p>
-                    <span className="bg-[#C95B2B] text-white px-2 py-0.5 rounded-full text-xs font-bold shrink-0">
-                      {dish.price}
-                    </span>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E1510]/80 via-transparent to-transparent" />
+                  <p className="absolute bottom-2.5 left-2.5 right-2.5 font-display text-sm text-white font-medium leading-tight">
+                    {dish.name}
+                  </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -349,7 +316,6 @@ export default function SignatureDishesSection() {
                       <li key={dish.id} className="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-[#EFE0C4]">
                         <div>
                           <p className="font-semibold text-sm text-[#231812]">{dish.name}</p>
-                          <p className="text-xs text-[#C95B2B] font-semibold">{dish.price}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
@@ -373,8 +339,8 @@ export default function SignatureDishesSection() {
                   </ul>
 
                   <div className="pt-4 border-t border-[#EFE0C4] flex items-center justify-between">
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#5C4636] font-bold">Total</span>
-                    <span className="font-display text-2xl font-bold text-[#1F5F4A]">₹{cartTotal}</span>
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#5C4636] font-bold">Items</span>
+                    <span className="font-display text-2xl font-bold text-[#1F5F4A]">{cartCount}</span>
                   </div>
 
                   <a

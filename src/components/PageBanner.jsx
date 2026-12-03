@@ -1,9 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import FoodPhysicsCanvas from './motion/FoodPhysicsCanvas';
+import SequentialText from './motion/SequentialText';
+
+const STRIP_ITEMS = [
+  'Rangrezza 3.0 · Arbit 30',
+  'Sculptural Dining Pods',
+  'Awadhi Copper-Handi',
+  'Ruhani Open-Air Terrace',
+  'Grand Banquet Celebrations',
+];
 
 export default function PageBanner({
   eyebrow,
@@ -14,31 +21,8 @@ export default function PageBanner({
   secondaryImage,
 }) {
   const bannerRef = useRef(null);
-  const { pathname } = useLocation();
-  const [burstSignal, setBurstSignal] = useState(0);
-  const [clickPoint, setClickPoint] = useState(null);
-
-  const theme = (() => {
-    if (pathname.includes('menu') || pathname.includes('restaurant')) return 'culinary';
-    if (pathname.includes('pods') || pathname.includes('rangrezza-3')) return 'pods';
-    if (pathname.includes('banquet')) return 'banquet';
-    if (pathname.includes('neurons')) return 'neurons';
-    if (pathname.includes('janta')) return 'janta';
-    if (pathname.includes('rooftop')) return 'rooftop';
-    if (pathname.includes('gallery')) return 'gallery';
-    return 'contact';
-  })();
-
-  const handleStageClick = (e) => {
-    if (e.target.closest('button, a')) return;
-    const rect = bannerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setClickPoint({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-    setBurstSignal((s) => s + 1);
-  };
+  const key = `${title} ${highlight}`.toLowerCase();
+  const isPods = key.includes('3.0') || key.includes('rangrezza');
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,13 +30,13 @@ export default function PageBanner({
 
     const ctx = gsap.context(() => {
       gsap.from('.banner-stagger', {
-        y: 36,
-        skewY: 2.5,
-        duration: 0.85,
-        delay: 0.65,
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.1,
         stagger: 0.1,
-        ease: 'power4.out',
-        clearProps: 'transform',
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     }, bannerRef);
 
@@ -62,192 +46,98 @@ export default function PageBanner({
   return (
     <section
       ref={bannerRef}
-      onClick={handleStageClick}
-      className="relative overflow-hidden h-screen min-h-[680px] flex items-center justify-center pt-24 pb-16 bg-[#140D09] text-white"
+      className="relative overflow-hidden min-h-screen flex flex-col justify-between bg-[#FAF6EE] text-[#1E1510] pt-24 pb-0 border-b border-[#E3D5C3]"
     >
-      {/* Full-Bleed Cinematic Background Image with Up-Down & Slow Zoom Motion */}
-      <motion.img
-        src={image}
-        alt={`${title} ${highlight}`}
-        initial={{ scale: 1.14, opacity: 0.6, y: -18 }}
-        animate={{ scale: [1.04, 1.1, 1.04], y: [-14, 14, -14], opacity: 1 }}
-        transition={{
-          opacity: { duration: 1.2 },
-          scale: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
-          y: { duration: 14, repeat: Infinity, ease: 'easeInOut' },
-        }}
-        className="absolute inset-0 w-full h-full object-cover img-vibrant"
-      />
-      {/* Left-to-Right Drifting Atmospheric Overlay */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: ['-15%', '15%', '-15%'] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,169,59,0.16),transparent_65%)]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#140D09]/40 via-[#140D09]/20 to-[#140D09]/55" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grain-light opacity-75" />
+      <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-y-0 left-[50%] w-px bg-[#E3D5C3]" />
 
-      {/* Interactive Food Physics Canvas */}
-      <FoodPhysicsCanvas burstSignal={burstSignal} clickPoint={clickPoint} />
+      {/* Main Asymmetric Split Layout */}
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left: Crisp Solid Ink Editorial Typography */}
+        <div className="lg:col-span-6 space-y-6">
+          <div className="banner-stagger flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#7A5E4B] font-semibold">
+            <span className="w-8 h-px bg-[#B84A24]" />
+            <span>{eyebrow}</span>
+          </div>
 
-      {/* Gliding Golden Silk Ribbons */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: ['-30%', '130%'] }}
-        transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-16 left-0 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#E5A93B]/60 to-transparent z-10"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: ['130%', '-30%'] }}
-        transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute bottom-16 left-0 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#C95B2B]/55 to-transparent z-10"
-      />
-
-      {/* Luxury Architectural Corner Brackets */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none hidden sm:block absolute inset-8 md:inset-12 z-10"
-      >
-        <span className="absolute top-0 left-0 w-8 h-8 border-t border-l border-[#E5A93B]/45" />
-        <span className="absolute top-0 right-0 w-8 h-8 border-t border-r border-[#E5A93B]/45" />
-        <span className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-[#E5A93B]/45" />
-        <span className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-[#E5A93B]/45" />
-      </motion.div>
-
-      {/* Rising Saffron Ember Particles */}
-      {[
-        { left: '18%', delay: 0, dur: 5.5 },
-        { left: '38%', delay: 1.4, dur: 6.2 },
-        { left: '64%', delay: 0.8, dur: 5.8 },
-        { left: '82%', delay: 2.1, dur: 6.5 },
-      ].map((p, idx) => (
-        <motion.span
-          key={idx}
-          aria-hidden="true"
-          style={{ left: p.left }}
-          animate={{ y: [40, -140], opacity: [0, 0.75, 0] }}
-          transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: 'easeOut' }}
-          className="pointer-events-none absolute bottom-10 w-1.5 h-1.5 rounded-full bg-[#E5A93B] shadow-[0_0_10px_#E5A93B] z-10"
-        />
-      ))}
-
-      {/* Optional Floating Secondary Showcase Medallion */}
-      {secondaryImage && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.75, rotateY: 180 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:flex absolute bottom-12 left-12 w-28 h-28 rounded-full border border-[#E5A93B]/40 bg-[#140D09]/50 backdrop-blur-md items-center justify-center shadow-2xl z-10 pointer-events-none"
-        >
-          <img
-            src={secondaryImage}
-            alt={title}
-            className="w-24 h-24 rounded-full object-cover"
-          />
-        </motion.div>
-      )}
-
-      {/* Animated Background Designs: Drifting Aurora Orbs & Rotating Halo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C95B2B]/25 blur-3xl animate-float-orb"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#E5A93B]/20 blur-3xl animate-float-orb-reverse"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full border border-[#E5A93B]/15 animate-spin-gentle"
-      />
-
-      {/* Page-Specific Ambient Animation Layer */}
-      {theme === 'culinary' && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            animate={{ opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[620px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(201,91,43,0.45),transparent_70%)] blur-2xl z-10"
-          />
-          <motion.div
-            aria-hidden="true"
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-            className="pointer-events-none hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full border border-dashed border-[#E5A93B]/25 z-10"
-          />
-        </>
-      )}
-      {theme === 'pods' && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ scale: [0.95, 1.05, 0.95], opacity: [0.2, 0.45, 0.2] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border border-[#E5A93B]/30 z-10"
-        />
-      )}
-      {theme === 'banquet' && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ rotate: [0, 360] }}
-          transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] rounded-full border border-dashed border-[#E5A93B]/25 z-10"
-        />
-      )}
-      {theme === 'neurons' && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ x: ['-20%', '20%', '-20%'], opacity: [0.25, 0.5, 0.25] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute top-1/3 left-1/4 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(229,169,59,0.28),transparent_65%)] blur-3xl z-10"
-        />
-      )}
-      {(theme === 'janta' || theme === 'rooftop' || theme === 'gallery' || theme === 'contact') && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ y: [-18, 18, -18], opacity: [0.22, 0.42, 0.22] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute top-1/4 right-1/4 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(31,95,74,0.35),transparent_70%)] blur-2xl z-10"
-        />
-      )}
-
-      {/* Minimal Editorial Scroll Line */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.0, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[#E5A93B]/90"
-      >
-        <span className="text-[10px] uppercase tracking-[0.35em] font-medium">Scroll</span>
-        <motion.div
-          animate={{ scaleY: [0.4, 1, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-[1px] h-8 bg-gradient-to-b from-[#E5A93B] to-transparent origin-top"
-        />
-      </motion.div>
-
-      {/* Centered Editorial Typography with Crisp Frosted Backdrop */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        <div className="inline-block rounded-3xl bg-[#140D09]/50 backdrop-blur-md border border-white/15 px-6 py-8 sm:px-12 sm:py-10 shadow-2xl">
-          <span className="banner-stagger inline-flex items-center gap-2 bg-[#E5A93B]/20 border border-[#E5A93B]/45 px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.28em] text-[#FFE08A] font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#E5A93B]" />
-            {eyebrow}
-          </span>
-
-          <h1 className="banner-stagger mt-5 font-display text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.02] text-white drop-shadow-md">
-            {title} <span className="italic font-normal text-[#FFD166]">{highlight}</span>
+          <h1 className="banner-stagger font-display text-5xl sm:text-6xl lg:text-7xl font-medium leading-[0.98] tracking-[-0.02em] text-[#1E1510]">
+            {title}{' '}
+            <span className="italic font-normal text-[#B84A24]">{highlight}</span>
           </h1>
 
           {subtitle && (
-            <p className="banner-stagger mt-4 text-base md:text-lg leading-relaxed text-[#FFF6EB] max-w-2xl mx-auto drop-shadow-sm">
-              {subtitle}
-            </p>
+            <SequentialText
+              as="p"
+              immediate
+              delay={0.25}
+              text={subtitle}
+              cursorClassName="bg-[#B84A24]"
+              className="banner-stagger text-base md:text-lg leading-[1.7] text-[#4E3D31] max-w-xl"
+            />
+          )}
+
+          <div className="banner-stagger pt-2 flex flex-wrap items-center gap-5 text-xs uppercase tracking-[0.22em] font-semibold text-[#1E1510]">
+            <span>2nd Floor, Arbit 30 · Gorakhpur</span>
+            <span className="inline-flex items-center gap-2 text-[#B84A24]">
+              <span>Explore Below</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </div>
+
+        {/* Right: Clean Museum-Framed Photograph with Gentle Ken-Burns Motion */}
+        <div className="lg:col-span-6 relative">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className={`relative overflow-hidden border border-[#DFD1BE] shadow-xl bg-[#1E1510] ${
+              isPods ? 'rounded-t-[200px] rounded-b-2xl aspect-[4/4.2] max-w-[480px] mx-auto' : 'rounded-2xl aspect-[16/11]'
+            }`}
+          >
+            <motion.img
+              src={image}
+              alt={`${title} ${highlight}`}
+              animate={{ scale: [1, 1.06, 1], x: ['0%', '-1%', '0%'] }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-full h-full object-cover img-vibrant"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1510]/55 via-transparent to-transparent" />
+            <span className="absolute bottom-5 left-6 text-[11px] uppercase tracking-[0.24em] text-[#FBE8D3] font-semibold">
+              {title} · {highlight}
+            </span>
+          </motion.div>
+
+          {secondaryImage && (
+            <motion.div
+              animate={{ y: [-6, 6, -6] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="hidden sm:block absolute -bottom-6 -left-5 w-48 bg-[#FFFDF9] p-1.5 rounded-xl border border-[#DFD1BE] shadow-xl z-20"
+            >
+              <div className="aspect-[4/3] rounded-lg overflow-hidden">
+                <img src={secondaryImage} alt="" className="w-full h-full object-cover img-vibrant" />
+              </div>
+            </motion.div>
           )}
         </div>
+      </div>
+
+      {/* Continuous Horizontal Typographic Marquee */}
+      <div className="relative z-10 w-full border-t border-[#E3D5C3] bg-[#F4ECE0] py-3 overflow-hidden">
+        <motion.div
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+          className="flex items-center gap-8 w-max"
+        >
+          {[...STRIP_ITEMS, ...STRIP_ITEMS, ...STRIP_ITEMS].map((item, idx) => (
+            <div key={item + idx} className="flex items-center gap-6 shrink-0">
+              <span className="text-[11px] uppercase tracking-[0.26em] font-medium text-[#4E3D31] whitespace-nowrap">
+                {item}
+              </span>
+              <span className="text-[#B84A24] text-xs">/</span>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

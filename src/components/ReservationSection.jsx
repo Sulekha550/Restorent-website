@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, MapPin, Phone, CalendarDays, Sparkles } from 'luci
 import { BRAND_INFO } from '../data/restaurantData';
 import AnimatedImage from './motion/AnimatedImage';
 import MagneticButton from './motion/MagneticButton';
+import SequentialText from './motion/SequentialText';
 
 const DINING_SPACES = [
   '02 Guests · Pod',
@@ -13,7 +14,7 @@ const DINING_SPACES = [
   'Private Banquet',
 ];
 
-export default function ReservationSection() {
+export default function ReservationSection({ tightTop = false }) {
   const [space, setSpace] = useState(DINING_SPACES[0]);
   const [form, setForm] = useState({
     name: '',
@@ -34,7 +35,9 @@ export default function ReservationSection() {
   return (
     <section
       id="reservation"
-      className="relative overflow-hidden bg-[#F7F1E5] text-[#231812] py-12 md:py-16"
+      className={`relative overflow-hidden bg-[#F7F1E5] text-[#231812] ${
+        tightTop ? 'pt-4 pb-10 md:pb-12' : 'py-12 md:py-16'
+      }`}
     >
       <div
         aria-hidden="true"
@@ -76,10 +79,12 @@ export default function ReservationSection() {
                 <h3 className="mt-2 font-display text-2xl sm:text-3xl font-medium text-white leading-snug">
                   An Evening Crafted Around Your Table
                 </h3>
-                <p className="mt-2.5 text-sm text-[#D7E4DE]/85 leading-relaxed">
-                  From intimate timber pods to open-air rooftop dining, our team prepares every
-                  detail ahead of your arrival.
-                </p>
+                <SequentialText
+                  as="p"
+                  delay={0.18}
+                  text="From intimate timber pods to open-air rooftop dining, our team prepares every detail ahead of your arrival."
+                  className="mt-2.5 text-sm text-[#D7E4DE]/85 leading-relaxed"
+                />
               </div>
 
               <div className="pt-5 border-t border-white/15 space-y-3.5 text-xs sm:text-sm">

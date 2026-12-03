@@ -1,11 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { motion } from 'framer-motion';
-import RestaurantVibeBackground from './RestaurantVibeBackground';
-import UniqueBackgroundArt from './motion/UniqueBackgroundArt';
-
-gsap.registerPlugin(ScrollTrigger);
+import SequentialText from './motion/SequentialText';
 
 const STORY_CARDS = [
   {
@@ -31,82 +26,67 @@ const STORY_CARDS = [
 ];
 
 export default function AboutSection() {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.about-3d-card', {
-        rotateY: 180,
-        rotateX: 18,
-        scale: 0.8,
-        duration: 1.0,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.about-3d-grid',
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="about"
-      ref={sectionRef}
-      className="relative overflow-hidden bg-[#F6EFE4] text-[#231812] py-12 md:py-16"
+      className="relative overflow-hidden bg-[#F6EFE4] text-[#1E1510] py-12 md:py-16 border-b border-[#E3D5C3]"
     >
-      <div className="absolute inset-0 bg-jaipur-lattice animate-bg-drift pointer-events-none" />
-      <div className="absolute inset-0 bg-grain-light pointer-events-none" />
-      <RestaurantVibeBackground variant="warm" />
-      <UniqueBackgroundArt mode="blueprint" />
-
-      <div className="relative z-10 max-w-[1380px] mx-auto px-6 md:px-14">
-        {/* Centered Editorial Header */}
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block text-[11px] uppercase tracking-[0.32em] text-[#C95B2B] font-semibold">
+          <span className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#B84A24] font-semibold">
             Chapter I · Since 2018
           </span>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.04] text-[#231812]">
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.04] text-[#1E1510]">
             Born in Gorakhpur,{' '}
-            <span className="text-[#1F5F4A]">Crafted for Celebration</span>
+            <span className="italic font-normal text-[#1F5F4A]">Crafted for Celebration</span>
           </h2>
-          <p className="mt-5 text-base md:text-lg leading-[1.75] text-[#3D2E24]">
-            Opened in 2018, Rangrezza evolved into <strong className="font-semibold">Rangrezza 3.0</strong> — uniting sculptural timber dining pods, copper-handi dum biryanis, live-fire tandoors, and a sunlit open-air terrace.
-          </p>
+          <SequentialText
+            as="p"
+            text="Opened in 2018 by Founder Supriya Dwivedi, Rangrezza evolved into Rangrezza 3.0 — uniting sculptural timber dining pods, copper-handi dum biryanis, live-fire tandoors, and a sunlit open-air terrace."
+            cursorClassName="bg-[#B84A24]"
+            className="mt-5 text-base md:text-lg leading-[1.75] text-[#4E3D31]"
+          />
+
+          <div className="mt-6 inline-flex items-center gap-3.5 bg-[#FFFDF9] px-5 py-2.5 rounded-full border border-[#DFD1BE] shadow-sm">
+            <img
+              src="/images/founder-supriya.jpg"
+              alt="Supriya Dwivedi - Founder of Rangrezza"
+              className="w-10 h-10 rounded-full object-cover object-top border border-[#B84A24] rotate-180-lr"
+            />
+            <div className="text-left">
+              <p className="font-display text-base font-bold text-[#1E1510] leading-none">
+                Supriya Dwivedi
+              </p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#B84A24] font-semibold mt-1">
+                Founder &amp; Restaurateur · @supriya_rangrezza
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Full-Width 3D Perspective Animated Image Strip */}
-        <div
-          className="about-3d-grid mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          style={{ perspective: '1400px' }}
-        >
+        {/* Clean Framed 4-Column Architectural Strip */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {STORY_CARDS.map((card, idx) => (
             <motion.div
               key={card.label}
-              whileHover={{ rotateY: idx % 2 === 0 ? 12 : -12, rotateX: 6, y: -10, scale: 1.03 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-              className={`about-3d-card group relative bg-white p-2.5 rounded-3xl shadow-xl border border-[#E7D4BC] ${
-                idx % 2 === 0 ? 'animate-image-ud' : 'animate-image-ud-slow'
-              }`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.65, delay: idx * 0.08 }}
+              className="group relative bg-[#FFFDF9] p-2 rounded-2xl shadow-sm border border-[#DFD1BE]"
             >
-              <div className="aspect-[3/4] overflow-hidden rounded-2xl">
+              <div className="aspect-[3/4] overflow-hidden rounded-xl">
                 <img
                   src={card.src}
                   alt={card.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-108"
+                  className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
+                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                  }`}
                 />
               </div>
               <div className="pt-3 pb-1 px-2 text-center">
-                <span className="text-xs uppercase tracking-[0.22em] text-[#1F5F4A] font-bold">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#1F5F4A] font-semibold">
                   {card.label}
                 </span>
               </div>
@@ -114,15 +94,14 @@ export default function AboutSection() {
           ))}
         </div>
 
-        {/* Bottom Stats Bar */}
-        <div className="mt-12 pt-8 border-t border-[#DFCCB4] grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center">
+        <div className="mt-10 pt-8 border-t border-[#DFCCB4] grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center">
           {[
-            { val: '2018', label: 'Established', color: 'text-[#C95B2B]' },
+            { val: '2018', label: 'Established', color: 'text-[#B84A24]' },
             { val: '04', label: 'Dining Worlds', color: 'text-[#1F5F4A]' },
-            { val: '80+', label: 'Signature Dishes', color: 'text-[#D9822B]' },
+            { val: '80+', label: 'Signature Dishes', color: 'text-[#1E1510]' },
           ].map((stat) => (
             <div key={stat.label}>
-              <p className={`font-display text-3xl sm:text-4xl font-bold ${stat.color}`}>{stat.val}</p>
+              <p className={`font-display text-3xl sm:text-4xl font-semibold ${stat.color}`}>{stat.val}</p>
               <p className="text-[11px] uppercase tracking-[0.18em] text-[#5C4636] mt-1">
                 {stat.label}
               </p>

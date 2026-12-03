@@ -159,7 +159,7 @@ export default function CulinaryPocketShowcase() {
               <img
                 src={spot.image}
                 alt={spot.title}
-                className="w-full aspect-[4/3] object-cover rounded-[24px] img-vibrant"
+                className="w-full aspect-[4/3] object-cover rounded-[24px] img-vibrant rotate-180-lr"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function CulinaryPocketShowcase() {
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] font-bold">
                 Crafted Fresh
               </span>
-              <p className="font-display text-4xl font-bold text-white mt-1">{spot.price}</p>
+              <p className="font-display text-3xl font-bold text-white mt-1">{spot.tag}</p>
             </div>
             <span className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs uppercase tracking-[0.2em] text-[#EEDCC8]">
               {spot.tag}
@@ -243,7 +243,7 @@ export default function CulinaryPocketShowcase() {
               <img
                 src="/images/dish-biryani.jpg"
                 alt="Rangrezza Special Dum Biryani"
-                className="w-full aspect-[4/3] object-cover rounded-2xl img-vibrant"
+                className="w-full aspect-[4/3] object-cover rounded-2xl img-vibrant rotate-180-ud"
               />
               <div className="pt-2.5 pb-1 px-2 flex items-center justify-between">
                 <span className="font-display text-base font-semibold text-white">

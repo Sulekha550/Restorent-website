@@ -275,8 +275,8 @@ export const EXPERIENCES = [
     tag: 'Sculptural Timber Architecture',
     description:
       'Step inside sculptural curved timber pods framed by backlit travertine niches and warm ambient lighting — designed for unhurried conversations and celebratory dinners.',
-    image: '/images/rangrezza-pods-real.jpg',
-    secondaryImage: '/images/rangrezza-pods-2.jpg',
+    image: '/images/bright-hero.jpg',
+    secondaryImage: '/images/rangrezza-dining-real.jpg',
   },
   {
     id: 'ruhani-rooftop',
@@ -305,8 +305,8 @@ export const EXPERIENCES = [
     tag: 'Signature Rangrezza Lounge',
     description:
       'Hand-sculpted travertine walls and custom warm-lit art installations set the tone for memorable family dinners at 2nd Floor, Arbit 30.',
-    image: '/images/rangrezza-wall-logo.jpg',
-    secondaryImage: '/images/rangrezza-lounge-2.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
+    secondaryImage: '/images/bright-rooftop.jpg',
   },
 ];
 

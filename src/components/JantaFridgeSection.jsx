@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { HeartHandshake, Instagram, Newspaper, Sparkles } from 'lucide-react';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 import AnimatedImage from './motion/AnimatedImage';
+import SequentialText from './motion/SequentialText';
 
 const PRESS_ITEMS = [
   'Building Stronger Community Bonds',
@@ -66,12 +67,12 @@ export default function JantaFridgeSection() {
               Janta Fridge <span className="font-semibold text-[#0D9488]">Gorakhpur</span>
             </h2>
 
-            <p className="mt-4 text-base md:text-lg leading-[1.78] text-[#224743]">
-              A community fridge in Gorakhpur by{' '}
-              <strong className="font-semibold text-[#112A28]">@rangrezzarestaurant</strong> &amp;{' '}
-              <strong className="font-semibold text-[#112A28]">@supriya_rangrezza</strong> —
-              building stronger community bonds &amp; eliminating food wastage.
-            </p>
+            <SequentialText
+              as="p"
+              text="A community fridge in Gorakhpur by @rangrezzarestaurant & @supriya_rangrezza — building stronger community bonds & eliminating food wastage."
+              cursorClassName="bg-[#0D9488]"
+              className="mt-4 text-base md:text-lg leading-[1.78] text-[#224743]"
+            />
 
             {/* Authentic Community Stats */}
             <div className="mt-7 grid grid-cols-3 gap-4 bg-white/85 rounded-2xl p-4 border border-[#C6ECE7] shadow-sm">

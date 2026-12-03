@@ -1,32 +1,76 @@
 import React, { useRef } from 'react';
+import { ArrowDown, MapPin, Phone } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
-import FallingVegetablesCanvas from '../components/motion/FallingVegetablesCanvas';
-import PageBanner from '../components/PageBanner';
+import KineticPageHero from '../components/motion/KineticPageHero';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
 import ReservationSection from '../components/ReservationSection';
+import { BRAND_INFO } from '../data/restaurantData';
 
 export default function ContactPage() {
   const pageRef = useRef(null);
   usePageAnimations(pageRef);
 
   return (
-    <div ref={pageRef} className="relative overflow-hidden">
-      <FallingVegetablesCanvas count={8} />
-      <PageBanner
-        eyebrow="2nd Floor, Arbit 30 · Medical College Rd"
-        title="Visit &"
-        highlight="Reserve"
-        subtitle="Book a sculptural dining pod, plan a grand banquet celebration, or connect with our Gorakhpur concierge."
-        image="/images/rangrezza-lounge-1.jpg"
-        secondaryImage="/images/rangrezza-lounge-2.jpg"
-        bgClass="bg-[#FAF0F5]"
-        patternClass="bg-concentric-arcs"
+    <div ref={pageRef} className="relative overflow-x-clip">
+      <KineticPageHero
+        layout="concierge-split"
+        variant="concierge"
+        bgBase="#0F211B"
+        scrimGradient="linear-gradient(to bottom, rgba(15,33,27,0.74), rgba(24,51,41,0.38), rgba(11,23,19,0.90))"
+        accentColor="#E5A93B"
+        secondaryAccent="#6EE7B7"
+        canvasProps={{
+          palette: ['#E5A93B', '#6EE7B7', '#FFF8EE'],
+          density: 0.00008,
+          maxNodes: 60,
+        }}
+        pillIcon={MapPin}
+        pillText="2nd Floor, Arbit 30 · Medical College Road"
+        titleLeading="Visit &"
+        titleHighlight="Reserve"
+        subtitle="Book a sculptural bamboo dining pod, reserve our 500-guest celebration hall, or connect directly with our Gorakhpur concierge."
+        primaryCta={{
+          label: 'Reserve Your Table',
+          icon: ArrowDown,
+          onClick: () => document.getElementById('reservation')?.scrollIntoView({ behavior: 'smooth' }),
+          textColor: '#0F211B',
+        }}
+        secondaryCta={{
+          label: `Call ${BRAND_INFO.phone}`,
+          icon: Phone,
+          href: `tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`,
+        }}
+        metaItems={[
+          { strong: BRAND_INFO.hours.dining, label: 'Dining Hours' },
+          { strong: BRAND_INFO.hours.rooftop, label: 'Ruhani Rooftop' },
+          { strong: '3 Venues', label: 'Across Gorakhpur' },
+        ]}
+        frames={[
+          { src: '/images/rangrezza-dining-real.jpg', label: 'Arbit 30 Flagship Dining', meta: 'Medical College Road' },
+          { src: '/images/bright-rooftop.jpg', label: 'Ruhani Evening Terrace', meta: 'Open-Air Rooftop Wing' },
+          { src: '/images/neurons-burgundy.jpg', label: 'Neurons RestroBar', meta: 'At Arbit 2 · Park Road' },
+        ]}
+        reelImages={[
+          '/images/rangrezza-dining-real.jpg',
+          '/images/bright-hero.jpg',
+          '/images/bright-rooftop.jpg',
+          '/images/hero-interior.jpg',
+          '/images/neurons-burgundy.jpg',
+        ]}
+        marqueeTags={[
+          'Arbit 30 · Medical College Road',
+          'Civil Lines Heritage Dining',
+          'Park Road Neurons RestroBar',
+          'Direct Table Concierge',
+          BRAND_INFO.phone,
+          'Open Daily 11:30 AM – 11:30 PM',
+        ]}
       />
       <CinematicImageSlider
         effect="zoom-fade"
         heightClass="h-[340px] sm:h-[440px]"
         slides={[
-          { eyebrow: 'Arbit 30 · Medical College Rd', title: 'Reserve Your Dining Pod', subtitle: 'Open daily 11:30 AM – 11:30 PM.', image: '/images/rangrezza-lounge-1.jpg' },
+          { eyebrow: 'Arbit 30 · Medical College Rd', title: 'Reserve Your Dining Pod', subtitle: 'Open daily 11:30 AM – 11:30 PM.', image: '/images/hero-interior.jpg' },
           { eyebrow: 'Ruhani Rooftop', title: 'Evening Terrace Tables', subtitle: 'Open 5:00 PM – 12:00 AM beneath the stars.', image: '/images/bright-rooftop.jpg' },
         ]}
       />

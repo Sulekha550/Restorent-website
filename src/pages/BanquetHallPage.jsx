@@ -1,24 +1,48 @@
-  import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import PageBanner from '../components/PageBanner';
-import BanquetAndRooftopSection from '../components/BanquetAndRooftopSection';
-import ReservationSection from '../components/ReservationSection';
+import React, { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import {
+  BanquetHero,
+  ExploreVenueSpacesSection,
+  WhatIsBanquetSection,
+} from '../components/banquet/BanquetIntroAndVenue';
+import {
+  BookingJourneySection,
+  CelebrationEventsSection,
+} from '../components/banquet/BanquetEventsAndBooking';
+import {
+  BanquetEnquirySection,
+  BanquetFinalBanner,
+  BanquetLocationSection,
+  BanquetMasonryGallerySection,
+  DecorExperienceSection,
+  WhyChooseBanquetSection,
+} from '../components/banquet/BanquetDecorGalleryAndEnquiry';
 
 export default function BanquetHallPage() {
-  const navigate = useNavigate();
+  const [selectedEventType, setSelectedEventType] = useState('Marriage & Wedding');
+
+  const scrollToEnquiry = (eventTitle) => {
+    if (eventTitle) {
+      setSelectedEventType(eventTitle);
+    }
+    document.getElementById('banquet-enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <>
-      <PageBanner
-        eyebrow="Weddings & Grand Galas · 300+ Guests"
-        title="Grand Banquet"
-        highlight="Hall"
-        image="/images/hero-interior.jpg"
-        bgClass="bg-[#F5EEFF]"
-        patternClass="bg-moroccan-stars"
-      />
-      <BanquetAndRooftopSection onOpenReservation={() => navigate('/contact')} />
-      <ReservationSection />
-    </>
+    <MotionConfig reducedMotion="user">
+      <div className="bg-[#120A07] text-[#FAF5EB] overflow-x-clip">
+        <BanquetHero onPlanClick={() => scrollToEnquiry('Marriage & Wedding')} />
+        <WhatIsBanquetSection />
+        <ExploreVenueSpacesSection />
+        <CelebrationEventsSection onPlanEvent={scrollToEnquiry} />
+        <BookingJourneySection />
+        <DecorExperienceSection />
+        <WhyChooseBanquetSection />
+        <BanquetMasonryGallerySection />
+        <BanquetLocationSection />
+        <BanquetEnquirySection preselectedEvent={selectedEventType} />
+        <BanquetFinalBanner onEnquireClick={() => scrollToEnquiry()} />
+      </div>
+    </MotionConfig>
   );
 }

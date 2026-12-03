@@ -1,258 +1,270 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, UtensilsCrossed } from 'lucide-react';
-import RestaurantVibeBackground from './RestaurantVibeBackground';
-import AnimatedImage from './motion/AnimatedImage';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Phone, X } from 'lucide-react';
+import NeuronNetworkCanvas from './motion/NeuronNetworkCanvas';
 import MagneticButton from './motion/MagneticButton';
-import FoodPhysicsCanvas from './motion/FoodPhysicsCanvas';
-import UniqueBackgroundArt from './motion/UniqueBackgroundArt';
+import SequentialText from './motion/SequentialText';
 import { BRAND_INFO } from '../data/restaurantData';
 
+const HOME_ROW_ONE = [
+  { src: '/images/bright-hero.jpg', title: 'Sculptural Bamboo Dining Pods', tag: 'Rangrezza 3.0' },
+  { src: '/images/ambience-rooftop.jpg', title: 'Ruhani Evening Terrace', tag: 'Open-Air Sky' },
+  { src: '/images/hero-interior.jpg', title: 'Grand Banquet Hall', tag: 'Up To 500 Guests' },
+  { src: '/images/rangrezza-dining-real.jpg', title: 'Sunlit Travertine Salon', tag: 'Arbit 30 Flagship' },
+  { src: '/images/rangrezza-pods-2.jpg', title: 'Curved Timber Sanctuaries', tag: 'Private Dining' },
+];
+
+const HOME_ROW_TWO = [
+  { src: '/images/dish-biryani.jpg', title: 'Copper-Handi Awadhi Biryani', tag: 'Awadhi Craft' },
+  { src: '/images/rangrezza-platter-real.jpg', title: 'Royal Tandoor Platters', tag: 'World Kitchen' },
+  { src: '/images/rangrezza-tandoor-real.jpg', title: 'Charcoal Clay-Oven Kebabs', tag: 'Live Tandoor' },
+  { src: '/images/dish-butter-chicken.jpg', title: 'Velvet Murgh Makhani', tag: 'House Classic' },
+  { src: '/images/rangrezza-sizzler-real.jpg', title: 'Sizzling Hot Platters', tag: 'Signature Grill' },
+];
+
+const HOME_ROW_THREE = [
+  { src: '/images/bright-rooftop.jpg', title: 'Bougainvillea Pergola Deck', tag: 'Ruhani Rooftop' },
+  { src: '/images/rangrezza-lounge-1.jpg', title: 'Neurons Velvet Lounge', tag: 'Park Road Wing' },
+  { src: '/images/dish-jalebi.jpg', title: 'Kesari Jalebi & Saffron Rabri', tag: 'Royal Dessert' },
+  { src: '/images/experience-cocktail.jpg', title: 'Botanical Craft Elixirs', tag: 'Mixology Bar' },
+  { src: '/images/gal-mocktails.jpg', title: 'Refreshing House Coolers', tag: 'Beverages' },
+];
+
 export default function HeroSection({ onOpenReservation }) {
-  const sectionRef = useRef(null);
-  const contentRef = useRef(null);
-  const visualRef = useRef(null);
-  const [burstSignal, setBurstSignal] = useState(0);
-  const [clickPoint, setClickPoint] = useState(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 65]);
-  const insetY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-
-  const handleStageClick = (e) => {
-    if (e.target.closest('button, a')) return;
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setClickPoint({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-    setBurstSignal((s) => s + 1);
-  };
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.hero-stagger',
-        { opacity: 0, y: 34, skewY: 2.5 },
-        {
-          opacity: 1,
-          y: 0,
-          skewY: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power4.out',
-        }
-      );
-
-      gsap.set(visualRef.current, { transformPerspective: 1400 });
-      gsap.fromTo(
-        visualRef.current,
-        { opacity: 0, rotateY: 360, scale: 0.84, y: 18 },
-        {
-          opacity: 1,
-          rotateY: 0,
-          scale: 1,
-          y: 0,
-          duration: 1.2,
-          delay: 0.65,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const [lightboxItem, setLightboxItem] = useState(null);
 
   return (
-    <section
-      id="hero"
-      ref={sectionRef}
-      onClick={handleStageClick}
-      className="relative min-h-screen w-full overflow-hidden bg-[#FFF9F0] flex items-center pt-28 pb-20"
-    >
-      {/* Asymmetric Architectural Color Panels */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 w-full lg:w-[46%] h-full bg-[#FCE7D2]/75 -skew-x-6 origin-top-right pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 right-[12%] w-72 h-72 rounded-full bg-[#CBEAD8]/55 blur-3xl animate-float-orb pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-20 left-[18%] w-80 h-80 rounded-full bg-[#FFE2B8]/50 blur-3xl animate-float-orb-reverse pointer-events-none"
-      />
-      <RestaurantVibeBackground variant="warm" />
-      <UniqueBackgroundArt mode="arches" />
-
-      {/* Magical Shining Light Sweep (Left to Right) */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ x: '-100%', opacity: 0 }}
-        animate={{ x: '200%', opacity: [0, 0.45, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, repeatDelay: 2.5, ease: 'easeInOut' }}
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFE8B3]/45 to-transparent -skew-x-12 z-10"
-      />
-
-      {/* Magical Floating & Shining Triangles (Up-Down & Left-Right) */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ y: [-14, 14, -14], x: [-8, 10, -8], rotate: [0, 18, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none hidden sm:block absolute top-28 left-[44%] w-10 h-10 bg-gradient-to-br from-[#E5A93B]/70 to-[#C95B2B]/40 shadow-[0_0_24px_rgba(229,169,59,0.45)] z-10"
-        style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ y: [16, -16, 16], x: [10, -10, 10], rotate: [180, 198, 180] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none hidden sm:block absolute bottom-24 left-[36%] w-8 h-8 bg-gradient-to-br from-[#1F5F4A]/50 to-[#E5A93B]/60 shadow-[0_0_20px_rgba(229,169,59,0.4)] z-10"
-        style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ y: [-10, 12, -10], rotate: [12, -12, 12], scale: [1, 1.15, 1] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none hidden md:block absolute top-40 right-[8%] w-7 h-7 bg-gradient-to-br from-[#FFE28A]/80 to-[#C95B2B]/55 shadow-[0_0_22px_rgba(229,169,59,0.55)] z-10"
-        style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
-      />
-
-      <FoodPhysicsCanvas
-        mode="unified"
-        cardStyle="glass"
-        burstSignal={burstSignal}
-        clickPoint={clickPoint}
-      />
-
-      {/* Vertical Editorial Side Rail */}
-      <div className="hidden xl:flex absolute left-6 top-1/2 -translate-y-1/2 flex-col items-center gap-6 z-20 pointer-events-none">
-        <span className="w-[1px] h-14 bg-[#C95B2B]/50" />
-        <span
-          className="text-[10px] uppercase tracking-[0.38em] text-[#7A5E4B] font-semibold"
-          style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-        >
-          {BRAND_INFO.name} {BRAND_INFO.edition} · {BRAND_INFO.city} · Est. {BRAND_INFO.established}
-        </span>
-        <span className="w-[1px] h-14 bg-[#C95B2B]/50" />
-      </div>
-
-      {/* Main Asymmetric Editorial Grid */}
-      <div className="relative z-20 w-full max-w-[1380px] mx-auto px-6 md:px-14 xl:pl-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-        {/* Left: GSAP Staggered Typography */}
-        <div ref={contentRef} className="lg:col-span-6">
-          <div className="hero-stagger inline-flex items-center gap-2.5 bg-white/92 backdrop-blur-sm border border-[#E7D4BC] px-4 py-1.5 rounded-full shadow-sm mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#C95B2B] animate-pulse" />
-            <span className="text-[11px] uppercase tracking-[0.26em] text-[#1F5F4A] font-semibold">
-              {BRAND_INFO.tagline} · Est. {BRAND_INFO.established}
-            </span>
+    <>
+      {/* FULL-PAGE 100vh HOME HERO MATCHING GALLERY 3-ROW GLIDING WALL & ARCHITECTURAL MOTION */}
+      <section
+        id="hero"
+        className="relative h-screen min-h-[680px] w-full flex items-center justify-center overflow-hidden bg-[#1B120E] text-[#FFF8EE] pt-20"
+      >
+        {/* Background Layer 1: Full-Bleed 3-Row Counter-Gliding Photography Wall */}
+        <div className="absolute inset-0 flex flex-col justify-between gap-3 py-3 opacity-55">
+          {/* Row 1: Smooth Leftward Glide */}
+          <div className="overflow-hidden flex-1 flex items-center">
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 34, repeat: Infinity, ease: 'linear' }}
+              className="flex gap-3 w-max h-full"
+            >
+              {[...HOME_ROW_ONE, ...HOME_ROW_ONE, ...HOME_ROW_ONE].map((item, idx) => (
+                <button
+                  key={`${item.title}-${idx}`}
+                  type="button"
+                  onClick={() => setLightboxItem(item)}
+                  className="group relative h-[28vh] min-h-[160px] aspect-[16/10] rounded-xl overflow-hidden border border-[#E5A93B]/25 shrink-0 cursor-pointer"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                      }`}
+                  />
+                </button>
+              ))}
+            </motion.div>
           </div>
 
-          <h1 className="hero-stagger font-display text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-semibold leading-[0.98] tracking-[-0.015em] text-[#231812]">
-            <span className="block">
-              Culinary <span className="font-semibold text-[#C95B2B]">Heritage</span>
+          {/* Row 2: Smooth Rightward Glide */}
+          <div className="overflow-hidden flex-1 flex items-center">
+            <motion.div
+              animate={{ x: ['-50%', '0%'] }}
+              transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+              className="flex gap-3 w-max h-full"
+            >
+              {[...HOME_ROW_TWO, ...HOME_ROW_TWO, ...HOME_ROW_TWO].map((item, idx) => (
+                <button
+                  key={`${item.title}-${idx}`}
+                  type="button"
+                  onClick={() => setLightboxItem(item)}
+                  className="group relative h-[28vh] min-h-[160px] aspect-[16/10] rounded-xl overflow-hidden border border-[#C95B2B]/30 shrink-0 cursor-pointer"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                      }`}
+                  />
+                </button>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Row 3: Smooth Leftward Glide */}
+          <div className="overflow-hidden flex-1 flex items-center">
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+              className="flex gap-3 w-max h-full"
+            >
+              {[...HOME_ROW_THREE, ...HOME_ROW_THREE, ...HOME_ROW_THREE].map((item, idx) => (
+                <button
+                  key={`${item.title}-${idx}`}
+                  type="button"
+                  onClick={() => setLightboxItem(item)}
+                  className="group relative h-[28vh] min-h-[160px] aspect-[16/10] rounded-xl overflow-hidden border border-[#E5A93B]/25 shrink-0 cursor-pointer"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                      }`}
+                  />
+                </button>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Background Layer 2: Living Neuron Network (intro synapse wave on load) */}
+        <div className="pointer-events-none absolute inset-0 z-[1]">
+          <NeuronNetworkCanvas />
+        </div>
+
+        {/* Background Layer 3: Drifting Architectural Lattice + Warm Radial Vignette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-jaipur-lattice animate-bg-drift opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(27,18,14,0.82)_0%,rgba(27,18,14,0.45)_55%,rgba(27,18,14,0.85)_100%)]"
+        />
+
+        {/* Subtle Moving Ambient Warm Lighting Orbs */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: ['-15%', '15%', '-15%'], y: ['-10%', '12%', '-10%'] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute top-1/4 left-1/4 w-[420px] h-[420px] rounded-full bg-[#C95B2B]/20 blur-[110px]"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: ['15%', '-15%', '15%'], y: ['10%', '-12%', '10%'] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute bottom-1/4 right-1/4 w-[420px] h-[420px] rounded-full bg-[#E5A93B]/18 blur-[110px]"
+        />
+
+        {/* Animated Architectural Corner Hairlines */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: ['-30%', '130%'] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute top-24 left-0 w-1/2 h-px bg-gradient-to-r from-transparent via-[#E5A93B]/65 to-transparent"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: ['130%', '-30%'] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute bottom-12 left-0 w-1/2 h-px bg-gradient-to-r from-transparent via-[#C95B2B]/65 to-transparent"
+        />
+
+        {/* Centered Frosted Flagship Plaque Over Full-Bleed Gliding Wall */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 max-w-2xl mx-4 sm:mx-auto px-7 py-8 sm:px-12 sm:py-11 rounded-3xl bg-[#1B120E]/78 backdrop-blur-md border border-[#E5A93B]/35 text-center shadow-2xl"
+        >
+          <div className="flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-semibold mb-4">
+            <span className="w-6 h-px bg-[#E5A93B]" />
+            <span>
+              {BRAND_INFO.tagline} · Est. {BRAND_INFO.established}
             </span>
-            <span className="block">in Living Color</span>
+            <span className="w-6 h-px bg-[#E5A93B]" />
+          </div>
+
+          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl font-medium leading-[1.02] text-[#FFF8EE]">
+            Dining, Pods{' '}
+            <span className="italic font-normal text-[#E5A93B]">&amp; Celebrations</span>
           </h1>
 
-          <p className="hero-stagger mt-6 max-w-xl text-base md:text-lg leading-[1.75] text-[#4A382C] font-normal bg-[#FFF9F0]/60 backdrop-blur-[2px] rounded-xl">
-            Sculptural timber dining pods, copper-handi Awadhi biryanis, live charcoal
-            tandoors, and sunlit terrace gatherings in the heart of Gorakhpur.
-          </p>
+          <SequentialText
+            as="p"
+            immediate
+            delay={0.25}
+            text="Sculptural bamboo dining pods, copper-handi Awadhi biryanis, open-air rooftop lanterns, and 500-guest gala halls at Arbit 30, Gorakhpur."
+            className="mt-4 text-sm sm:text-base text-[#EEDCC8]/90 leading-relaxed max-w-lg mx-auto"
+          />
 
-          <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <MagneticButton
               onClick={onOpenReservation}
-              className="inline-flex items-center gap-3 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-8 py-4 rounded-full text-xs uppercase tracking-[0.22em] font-semibold shadow-lg shadow-[#C95B2B]/25 transition-colors duration-300 cursor-pointer"
+              className="inline-flex items-center gap-2.5 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-lg cursor-pointer"
             >
-              <span>Reserve Your Table</span>
+              <span>Reserve Table</span>
               <ArrowRight className="w-4 h-4" />
             </MagneticButton>
 
             <Link
               to="/menu"
-              className="inline-flex items-center gap-2.5 bg-white hover:bg-[#FFF5E8] text-[#231812] border border-[#D9C4B0] px-7 py-4 rounded-full text-xs uppercase tracking-[0.22em] font-semibold shadow-sm transition-all duration-300"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-[#FFF8EE] border border-white/25 px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
             >
-              <UtensilsCrossed className="w-4 h-4 text-[#1F5F4A]" />
               <span>Explore Menu</span>
+              <ArrowUpRight className="w-4 h-4 text-[#E5A93B]" />
             </Link>
           </div>
-        </div>
 
-        {/* Right: Parallax Dual-Photo Composition + Rotating Culinary Seal */}
-        <div ref={visualRef} className="lg:col-span-6 relative pb-6 sm:pb-16 sm:pl-6 flex flex-col gap-10 sm:block">
-          {/* Rotating Editorial Seal */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:flex absolute -top-6 -right-4 z-30 w-24 h-24 rounded-full bg-[#FFF9F0]/95 border border-[#C95B2B]/40 shadow-lg items-center justify-center animate-spin-gentle pointer-events-none"
-          >
-            <svg viewBox="0 0 100 100" className="w-20 h-20 text-[#C95B2B]">
-              <defs>
-                <path
-                  id="heroSealPath"
-                  d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                />
-              </defs>
-              <text className="text-[9.5px] uppercase tracking-[0.22em] font-bold fill-current">
-                <textPath href="#heroSealPath">
-                  RANGREZZA 3.0 • EST 2018 • GORAKHPUR •
-                </textPath>
-              </text>
-            </svg>
-            <span className="absolute w-2.5 h-2.5 rounded-full bg-[#1F5F4A]" />
+          <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-[11px] uppercase tracking-[0.2em] text-[#EEDCC8]/80">
+            <span>Dining {BRAND_INFO.hours.dining}</span>
+            <span>·</span>
+            <a
+              href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
+              className="inline-flex items-center gap-1.5 text-[#E5A93B] hover:underline"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              {BRAND_INFO.phone}
+            </a>
           </div>
+        </motion.div>
 
-          <motion.div
-            style={{ y: photoY }}
-            animate={{ rotate: [0, 10, 0] }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-            whileHover={{ scale: 1.015 }}
-            className="bg-white p-3 rounded-[32px] shadow-2xl border border-[#EEDCC8]"
-          >
-            <AnimatedImage
-              src="/images/rangrezza-pods-2.jpg"
-              alt="Rangrezza 3.0 luxury dining pods"
-              aspectClass="aspect-[16/10]"
-              containerClass="rounded-[24px]"
-              reveal="clip-up"
-              priority
-            />
-          </motion.div>
+        {/* Bottom Hint */}
+        <div className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[#E5A93B]/85">
+          <span className="text-[9px] uppercase tracking-[0.32em] font-semibold">
+            Tap any background frame to preview
+          </span>
+        </div>
+      </section>
 
-          {/* Overlapping Dish Inset */}
+      {/* Lightbox for Background Exhibition Photos */}
+      <AnimatePresence>
+        {lightboxItem && (
           <motion.div
-            style={{ y: insetY }}
-            className="relative z-10 mt-6 sm:mt-0 sm:absolute sm:-bottom-4 sm:-left-4 w-full sm:w-[54%] bg-white p-2.5 rounded-3xl shadow-2xl border border-[#EEDCC8] animate-image-ud"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxItem(null)}
+            className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-10"
           >
-            <AnimatedImage
-              src="/images/rangrezza-platter-real.jpg"
-              alt="Rangrezza Signature Royal Platter"
-              aspectClass="aspect-[4/3]"
-              containerClass="rounded-2xl"
-              reveal="circle"
-              delay={0.15}
-            />
-            <div className="px-3 pt-2.5 pb-1 flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#1F5F4A] font-bold">
-                Royal Signature Platter
-              </span>
-              <span className="text-[11px] font-semibold text-[#C95B2B]">
-                Rangrezza 3.0
-              </span>
+            <div onClick={(e) => e.stopPropagation()} className="relative max-w-4xl w-full">
+              <button
+                type="button"
+                aria-label="Close preview"
+                onClick={() => setLightboxItem(null)}
+                className="absolute top-3 right-3 sm:-top-5 sm:-right-5 w-10 h-10 rounded-full bg-[#C95B2B] text-white flex items-center justify-center shadow-lg cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#15100C]">
+                <img
+                  src={lightboxItem.src}
+                  alt={lightboxItem.title}
+                  className="w-full max-h-[80vh] object-contain"
+                />
+              </div>
+              <div className="mt-4 text-white">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#E5A93B] font-semibold">
+                  {lightboxItem.tag}
+                </span>
+                <p className="font-display text-2xl font-medium mt-0.5">{lightboxItem.title}</p>
+              </div>
             </div>
           </motion.div>
-        </div>
-      </div>
-    </section>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
