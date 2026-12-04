@@ -5,6 +5,7 @@ import SequentialText from './motion/SequentialText';
 import DiningExperienceModal from './dining/DiningExperienceModal';
 import { DINING_POD_EXPERIENCES, POD_FILTER_GROUPS } from './dining/diningPodsData';
 import { AsymmetricDiningTile, FeaturedDiningSpread } from './dining/DiningExperienceBlocks';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function DiningPodsShowcase({ onSelectSpace }) {
   const [filterGroup, setFilterGroup] = useState('All 7 Seating Spaces');
@@ -45,6 +46,7 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
 
   return (
     <section className="relative overflow-hidden bg-[#FAF6EE] text-[#1E1510] py-16 md:py-24 border-t border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="botanical" />
       {/* Subtle Ambient Warm Golden Auras */}
       <motion.div
         aria-hidden="true"

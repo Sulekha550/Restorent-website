@@ -15,6 +15,7 @@ import NeuronNetworkCanvas from '../motion/NeuronNetworkCanvas';
 import MagneticButton from '../motion/MagneticButton';
 import SequentialText from '../motion/SequentialText';
 import { NEURONS_INFO } from '../../data/restaurantData';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 import { NEURONS_ACTIVITIES, RESTROBAR_MEANING } from './neuronsData';
 
 const HERO_SCENES = [
@@ -258,6 +259,7 @@ export function WhatIsNeuronsSection() {
       id="what-is-neurons"
       className="relative py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D7C3]"
     >
+      <RestaurantVibeBackground variant="burgundy" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         {/* Intro Story Copy */}
         <motion.div
@@ -396,6 +398,7 @@ export function WhatIsNeuronsSection() {
 export function WhatCanYouDoSection() {
   return (
     <section className="relative py-16 md:py-24 bg-[#16070B] text-[#FAF5EB] overflow-hidden">
+      <RestaurantVibeBackground variant="burgundy" dark />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(229,169,59,0.12),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(142,28,53,0.22),transparent_55%)]"

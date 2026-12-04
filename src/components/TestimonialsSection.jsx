@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../data/restaurantData';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function TestimonialsSection() {
   const [index, setIndex] = useState(0);
@@ -26,6 +27,7 @@ export default function TestimonialsSection() {
       onMouseLeave={() => setPaused(false)}
       className="relative overflow-hidden bg-[#FAF6EE] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
+      <RestaurantVibeBackground variant="chronicles" />
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-14 text-center">
         <span className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#B84A24] font-semibold">
           Guest Chronicles

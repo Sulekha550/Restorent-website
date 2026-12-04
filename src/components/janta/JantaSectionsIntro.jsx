@@ -15,6 +15,7 @@ import NeuronNetworkCanvas from '../motion/NeuronNetworkCanvas';
 import MagneticButton from '../motion/MagneticButton';
 import { WordReveal } from './JantaMotionPrimitives';
 import { JANTA_PROCESS_STEPS, WHY_STARTED_CARDS } from './jantaData';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 
 const HERO_BACKDROPS = [
   {
@@ -255,6 +256,7 @@ export function WhyStartedSection() {
 
   return (
     <section className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="seva" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="max-w-3xl mb-12">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#8E1C35] font-bold">
@@ -360,6 +362,7 @@ export function HowItWorksSection() {
       id="how-it-works"
       className="relative py-16 md:py-24 bg-[#1B090E] text-[#FAF5EB] overflow-hidden"
     >
+      <RestaurantVibeBackground variant="heritage" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>

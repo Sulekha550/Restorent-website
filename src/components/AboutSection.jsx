@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SequentialText from './motion/SequentialText';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 const STORY_CARDS = [
   {
@@ -31,6 +32,7 @@ export default function AboutSection() {
       id="about"
       className="relative overflow-hidden bg-[#F6EFE4] text-[#1E1510] py-12 md:py-16 border-b border-[#E3D5C3]"
     >
+      <RestaurantVibeBackground variant="heritage" />
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#B84A24] font-semibold">

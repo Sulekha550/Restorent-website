@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../data/restaurantData';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function ExperienceSection({ onOpenReservation }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -30,6 +31,7 @@ export default function ExperienceSection({ onOpenReservation }) {
       onMouseLeave={() => setPaused(false)}
       className="relative overflow-hidden bg-[#F4ECE0] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
+      <RestaurantVibeBackground variant="botanical" />
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>

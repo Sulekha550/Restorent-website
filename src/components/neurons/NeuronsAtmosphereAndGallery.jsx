@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import SequentialText from '../motion/SequentialText';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 import {
   ATMOSPHERE_SCENES,
   CELEBRATION_TYPES,
@@ -34,6 +35,7 @@ export function AtmosphereParallaxSection() {
       ref={sectionRef}
       className="relative py-16 md:py-24 bg-[#120609] text-white overflow-hidden border-t border-[#E5A93B]/20"
     >
+      <RestaurantVibeBackground variant="royal" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
@@ -141,6 +143,7 @@ export function AtmosphereParallaxSection() {
 export function CelebrationsSection({ onSelectPurpose }) {
   return (
     <section className="relative py-16 md:py-24 bg-[#F7EFE3] text-[#1E1510] border-b border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="chronicles" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
@@ -225,6 +228,7 @@ export function EditorialGallerySection() {
 
   return (
     <section id="neurons-gallery" className="relative py-16 md:py-24 bg-[#16080B] text-white">
+      <RestaurantVibeBackground variant="burgundy" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
@@ -384,6 +388,7 @@ export function EditorialGallerySection() {
 export function WhyChooseNeuronsSection() {
   return (
     <section className="py-16 md:py-24 bg-[#FFFDF9] text-[#1E1510] border-b border-[#DFD1BE]">
+      <RestaurantVibeBackground variant="founder" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="max-w-3xl mb-12">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#8E1C35] font-bold">

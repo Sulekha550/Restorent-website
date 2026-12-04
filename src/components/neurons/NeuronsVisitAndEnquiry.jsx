@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import MagneticButton from '../motion/MagneticButton';
 import SequentialText from '../motion/SequentialText';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 import { BRAND_INFO, NEURONS_INFO } from '../../data/restaurantData';
 
 const GUEST_OPTIONS = ['2 Guests', '4 Guests', '6–8 Guests', '10+ Group Celebration'];
@@ -25,6 +26,7 @@ const PURPOSE_OPTIONS = [
 export function LocationAndVisitSection() {
   return (
     <section className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510]">
+      <RestaurantVibeBackground variant="concierge" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left: Clear Directions, Address & Contact Info */}
         <motion.div
@@ -170,6 +172,7 @@ export function NeuronsEnquirySection({ preselectedPurpose = PURPOSE_OPTIONS[0] 
 
   return (
     <section id="neurons-enquiry" className="py-16 md:py-24 bg-[#16070B] text-white">
+      <RestaurantVibeBackground variant="burgundy" dark />
       <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden border border-[#E5A93B]/30 bg-[#FFFDF9] text-[#1E1510] shadow-2xl">
           {/* Left Burgundy Hospitality Summary */}

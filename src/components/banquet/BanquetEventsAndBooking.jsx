@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Calendar, CheckCircle2, ChevronLeft, ChevronRight, Crown } from 'lucide-react';
 import { BanquetWordReveal } from './BanquetMotionPrimitives';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 import {
   BANQUET_EVENTS,
   BOOKING_STEPS,
@@ -27,6 +28,7 @@ export function CelebrationEventsSection({ onPlanEvent }) {
 
   return (
     <section className="py-16 md:py-24 bg-[#FFFDF9] text-[#1E1510]">
+      <RestaurantVibeBackground variant="chronicles" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         {/* Header & Category Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -251,6 +253,7 @@ export function BookingJourneySection() {
 
   return (
     <section className="relative py-16 md:py-24 bg-[#190A0E] text-white overflow-hidden border-y border-[#E5A93B]/20">
+      <RestaurantVibeBackground variant="royal" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="max-w-3xl mb-12">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">

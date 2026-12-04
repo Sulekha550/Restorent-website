@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BadgeCheck, Globe, Instagram } from 'lucide-react';
 import SequentialText from './motion/SequentialText';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 const VENTURES = [
   { label: '@rangrezza3.0', to: '/dining-pods' },
@@ -18,8 +19,10 @@ export default function FounderSection() {
       id="founder"
       className="relative overflow-hidden bg-[#FFF9F0] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
+      <RestaurantVibeBackground variant="founder" />
       <div className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14">
-        <div className="bg-[#FFFDF9] rounded-3xl border border-[#DFD1BE] p-7 sm:p-10 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="relative overflow-hidden isolate bg-[#FFFDF9]/88 backdrop-blur-xs rounded-3xl border border-[#DFD1BE] p-7 sm:p-10 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-jaipur-lattice opacity-45 -z-[1]" />
           {/* Left: Museum-Framed Portrait */}
           <div className="lg:col-span-4 flex flex-col items-center text-center">
             <div className="relative w-64 sm:w-72 aspect-square rounded-full p-2 border border-[#E5A93B]/60 shadow-md bg-[#FAF6EE]">

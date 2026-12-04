@@ -21,7 +21,10 @@
     color: #231812;
   }
 
-  section {
+  section,
+  footer {
+    position: relative;
+    isolation: isolate;
     overflow-x: clip;
   }
 
@@ -439,6 +442,95 @@
   100% {
     stroke-dashoffset: -180;
   }
+}
+
+@keyframes spinGentle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Global Luxury Architectural & Heritage Section Backgrounds (All Pages)
+   ========================================================================== */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"])::before,
+main section:not([class*="h-screen"]):not([class*="min-h-screen"])::after,
+footer::before,
+footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+main section:not([class*="h-screen"]):not([class*="min-h-screen"])::before,
+footer::before {
+  z-index: -3;
+  background-position: center top;
+  background-repeat: repeat;
+}
+
+main section:not([class*="h-screen"]):not([class*="min-h-screen"])::after,
+footer::after {
+  z-index: -2;
+}
+
+/* Pattern 1: Royal Jaipur Jali Lattice (Sections 1, 5, 9...) */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"]):nth-of-type(4n + 1)::before {
+  background-size: 72px 72px;
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z' fill='none' stroke='%23B84A24' stroke-width='0.9' stroke-opacity='0.14'/%3E%3Cpath d='M36 14L58 36L36 58L14 36Z' fill='none' stroke='%23C48A2C' stroke-width='0.8' stroke-opacity='0.16'/%3E%3Ccircle cx='36' cy='36' r='6' fill='none' stroke='%231F5F4A' stroke-width='0.9' stroke-opacity='0.16'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23C48A2C' fill-opacity='0.15'/%3E%3Ccircle cx='72' cy='0' r='3' fill='%23C48A2C' fill-opacity='0.15'/%3E%3Ccircle cx='0' cy='72' r='3' fill='%23C48A2C' fill-opacity='0.15'/%3E%3Ccircle cx='72' cy='72' r='3' fill='%23C48A2C' fill-opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* Pattern 2: Mughal Scalloped Mehrab Arch Damask (Sections 2, 6, 10...) */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"]):nth-of-type(4n + 2)::before {
+  background-size: 88px 88px;
+  background-image: url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 88 V48 C8 32 24 22 44 10 C64 22 80 32 80 48 V88' fill='none' stroke='%23C48A2C' stroke-width='0.95' stroke-opacity='0.16'/%3E%3Cpath d='M20 88 V52 C20 40 31 32 44 22 C57 32 68 40 68 52 V88' fill='none' stroke='%23B84A24' stroke-width='0.8' stroke-dasharray='3 4' stroke-opacity='0.14'/%3E%3Ccircle cx='44' cy='50' r='4.5' fill='none' stroke='%231F5F4A' stroke-width='0.85' stroke-opacity='0.16'/%3E%3Ccircle cx='44' cy='10' r='2' fill='%23B84A24' fill-opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* Pattern 3: Botanical Lotus Quatrefoil Trellis (Sections 3, 7, 11...) */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"]):nth-of-type(4n + 3)::before {
+  background-size: 80px 80px;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%231F5F4A' stroke-width='0.85' stroke-opacity='0.14'/%3E%3Ccircle cx='40' cy='40' r='34' fill='none' stroke='%23C48A2C' stroke-width='0.75' stroke-dasharray='4 5' stroke-opacity='0.15'/%3E%3Cpath d='M40 14 Q48 28 40 40 Q32 28 40 14 Z M40 66 Q48 52 40 40 Q32 52 40 66 Z M14 40 Q28 48 40 40 Q28 32 14 40 Z M66 40 Q52 48 40 40 Q52 32 66 40 Z' fill='none' stroke='%23B84A24' stroke-width='0.85' stroke-opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* Pattern 4: Fluted Champagne Column & Star Medallions (Sections 4, 8, 12...) */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"]):nth-of-type(4n)::before {
+  background-size: 96px 96px;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='24' y1='0' x2='24' y2='96' stroke='%23C48A2C' stroke-width='0.7' stroke-opacity='0.13'/%3E%3Cline x1='48' y1='0' x2='48' y2='96' stroke='%231F5F4A' stroke-width='0.7' stroke-opacity='0.11'/%3E%3Cline x1='72' y1='0' x2='72' y2='96' stroke='%23C48A2C' stroke-width='0.7' stroke-opacity='0.13'/%3E%3Cpath d='M48 26 L56 40 L70 48 L56 56 L48 70 L40 56 L26 48 L40 40 Z' fill='none' stroke='%23B84A24' stroke-width='0.9' stroke-opacity='0.15'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23C48A2C' fill-opacity='0.16'/%3E%3C/svg%3E");
+}
+
+/* Ambient Light Glow + Outer Corner Architectural Medallions */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"])::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='220' height='220' viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 190 V34 C10 20 20 10 34 10 H190' fill='none' stroke='%23C48A2C' stroke-width='1.1' stroke-opacity='0.24'/%3E%3Cpath d='M22 150 V42 C22 30 30 22 42 22 H150' fill='none' stroke='%23B84A24' stroke-width='0.8' stroke-dasharray='4 4' stroke-opacity='0.2'/%3E%3Ccircle cx='46' cy='46' r='10' fill='none' stroke='%231F5F4A' stroke-width='0.9' stroke-opacity='0.22'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='220' height='220' viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M210 30 V186 C210 200 200 210 186 210 H30' fill='none' stroke='%23C48A2C' stroke-width='1.1' stroke-opacity='0.24'/%3E%3Cpath d='M198 70 V178 C198 190 190 198 178 198 H70' fill='none' stroke='%23B84A24' stroke-width='0.8' stroke-dasharray='4 4' stroke-opacity='0.2'/%3E%3Ccircle cx='174' cy='174' r='10' fill='none' stroke='%231F5F4A' stroke-width='0.9' stroke-opacity='0.22'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 68% 54% at 15% 12%, rgba(229, 169, 59, 0.11), transparent 70%),
+    radial-gradient(ellipse 62% 52% at 88% 88%, rgba(201, 91, 43, 0.08), transparent 70%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: 8px 8px, calc(100% - 8px) calc(100% - 8px), center, center;
+  background-size: 160px 160px, 160px 160px, 100% 100%, 100% 100%;
+}
+
+/* Dark Jewel Sections (Emerald, Burgundy, Espresso): Luminous Champagne Gold Filigree */
+main section:not([class*="h-screen"]):not([class*="min-h-screen"]):is([class*="bg-[#0"], [class*="bg-[#1"], [class*="bg-[#2"], [class*="from-[#0"], [class*="from-[#1"], [class*="from-[#2"])::before {
+  background-size: 84px 84px;
+  background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M42 0L84 42L42 84L0 42Z' fill='none' stroke='%23E5A93B' stroke-width='0.9' stroke-opacity='0.14'/%3E%3Cpath d='M12 84 V46 C12 31 27 21 42 12 C57 21 72 31 72 46 V84' fill='none' stroke='%23E88C61' stroke-width='0.8' stroke-opacity='0.11'/%3E%3Ccircle cx='42' cy='42' r='6' fill='none' stroke='%23E5A93B' stroke-width='0.9' stroke-opacity='0.18'/%3E%3Ccircle cx='42' cy='42' r='1.8' fill='%23E5A93B' fill-opacity='0.22'/%3E%3C/svg%3E");
+}
+
+main section:not([class*="h-screen"]):not([class*="min-h-screen"]):is([class*="bg-[#0"], [class*="bg-[#1"], [class*="bg-[#2"], [class*="from-[#0"], [class*="from-[#1"], [class*="from-[#2"])::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='220' height='220' viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 190 V34 C10 20 20 10 34 10 H190' fill='none' stroke='%23E5A93B' stroke-width='1.15' stroke-opacity='0.26'/%3E%3Cpath d='M22 150 V42 C22 30 30 22 42 22 H150' fill='none' stroke='%23E88C61' stroke-width='0.8' stroke-dasharray='4 4' stroke-opacity='0.2'/%3E%3Ccircle cx='46' cy='46' r='10' fill='none' stroke='%23E5A93B' stroke-width='0.95' stroke-opacity='0.25'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='220' height='220' viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M210 30 V186 C210 200 200 210 186 210 H30' fill='none' stroke='%23E5A93B' stroke-width='1.15' stroke-opacity='0.26'/%3E%3Cpath d='M198 70 V178 C198 190 190 198 178 198 H70' fill='none' stroke='%23E88C61' stroke-width='0.8' stroke-dasharray='4 4' stroke-opacity='0.2'/%3E%3Ccircle cx='174' cy='174' r='10' fill='none' stroke='%23E5A93B' stroke-width='0.95' stroke-opacity='0.25'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(229, 169, 59, 0.12), transparent 72%),
+    radial-gradient(ellipse 60% 50% at 88% 86%, rgba(232, 140, 97, 0.10), transparent 72%);
+}
+
+footer::before {
+  background-size: 76px 76px;
+  background-image: url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 76 76' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M38 0L76 38L38 76L0 38Z' fill='none' stroke='%23B84A24' stroke-width='0.85' stroke-opacity='0.14'/%3E%3Ccircle cx='38' cy='38' r='7' fill='none' stroke='%231F5F4A' stroke-width='0.85' stroke-opacity='0.15'/%3E%3C/svg%3E");
 }
 
 .animate-blob-morph {

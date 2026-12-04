@@ -5,6 +5,7 @@ import { BRAND_INFO } from '../data/restaurantData';
 import AnimatedImage from './motion/AnimatedImage';
 import MagneticButton from './motion/MagneticButton';
 import SequentialText from './motion/SequentialText';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 const DINING_SPACES = [
   '02 Guests · Pod',
@@ -48,6 +49,7 @@ export default function ReservationSection({ tightTop = false, preselectedSpace 
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(201,91,43,0.08),_transparent_50%),radial-gradient(circle_at_bottom_left,_rgba(31,95,74,0.08),_transparent_50%)]"
       />
+      <RestaurantVibeBackground variant="concierge" />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
         <motion.div

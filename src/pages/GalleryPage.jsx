@@ -123,10 +123,6 @@ export default function GalleryPage() {
         {/* Background Layer 3: Drifting Architectural Lattice + Warm Atmospheric Lighting */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-jaipur-lattice animate-bg-drift opacity-30"
-        />
-        <div
-          aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(27,18,14,0.82)_0%,rgba(27,18,14,0.45)_55%,rgba(27,18,14,0.85)_100%)]"
         />
 

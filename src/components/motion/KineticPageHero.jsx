@@ -848,7 +848,7 @@ export default function KineticPageHero({
       )}
 
       {layout === 'rooftop-vista' && (
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-14 mt-auto pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-14 mt-auto pt-16 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-6">
             <EditorialHeadingBlock {...headingProps} align="left" compactTitle extraSlot={extraCenterSlot} />
           </div>

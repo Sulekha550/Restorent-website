@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Instagram, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
 import { BRAND_INFO } from '../data/restaurantData';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function Footer() {
   return (
@@ -10,6 +11,7 @@ export default function Footer() {
       id="footer"
       className="relative overflow-hidden bg-gradient-to-br from-[#F7DFC2] via-[#F2D3B3] to-[#ECC29B] text-[#231812] pt-20 pb-10 border-t border-[#E3CCB2]"
     >
+      <RestaurantVibeBackground variant="heritage" />
       {/* Animated Decorative Background Watermark */}
       <motion.div
         aria-hidden="true"

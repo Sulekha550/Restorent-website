@@ -4,10 +4,12 @@ import { BadgeCheck, Globe, HeartHandshake, Instagram, ShieldCheck, Utensils } f
 import { WordReveal } from './JantaMotionPrimitives';
 import SequentialText from '../motion/SequentialText';
 import { PROVIDED_SUPPORT, WHO_IT_HELPS } from './jantaData';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 
 export function WhoItHelpsSection() {
   return (
     <section className="py-16 md:py-24 bg-[#F4EAE0] text-[#1E1510] border-b border-[#DFD1BE]">
+      <RestaurantVibeBackground variant="seva" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#1F5F4A] font-bold">
@@ -97,6 +99,7 @@ export function WhatIsProvidedSection() {
 
   return (
     <section className="relative py-16 md:py-24 bg-[#142921] text-[#FFFDF9] overflow-hidden">
+      <RestaurantVibeBackground variant="seva" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
@@ -205,6 +208,7 @@ export function WhatIsProvidedSection() {
 export function BehindJantaSection() {
   return (
     <section className="py-16 md:py-24 bg-[#FFFDF9] text-[#1E1510] border-b border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="founder" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Founder Portrait Showcase */}

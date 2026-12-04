@@ -6,6 +6,7 @@ import MagneticButton from '../motion/MagneticButton';
 import { BanquetWordReveal, ChandelierLightBackdrop } from './BanquetMotionPrimitives';
 import SequentialText from '../motion/SequentialText';
 import { VENUE_SPACES } from './banquetData';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 
 const HERO_GALLERY = [
   {
@@ -214,6 +215,7 @@ export function WhatIsBanquetSection() {
       id="discover-banquet"
       className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D6C3]"
     >
+      <RestaurantVibeBackground variant="heritage" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left: Editorial Clarity & Stated Capacity */}
         <div className="lg:col-span-6 space-y-5">
@@ -313,6 +315,7 @@ export function ExploreVenueSpacesSection() {
       id="explore-venue"
       className="py-16 md:py-24 bg-[#F4ECE0] text-[#1E1510] border-b border-[#E5D6C3]"
     >
+      <RestaurantVibeBackground variant="royal" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>

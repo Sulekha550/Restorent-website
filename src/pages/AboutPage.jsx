@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowRight, BadgeCheck, Briefcase, Flame, History, Instagram, MapPin, Sparkles, Utensils } from 'lucide-react';
 import KineticPageHero from '../components/motion/KineticPageHero';
 import SequentialText from '../components/motion/SequentialText';
+import RestaurantVibeBackground from '../components/RestaurantVibeBackground';
 import { BRAND_INFO } from '../data/restaurantData';
 
 function WordReveal({
@@ -323,6 +324,7 @@ export default function AboutPage() {
 
       {/* 2. INTERACTIVE EVOLUTION TIMELINE (SUNLIT CREAM PALETTE) */}
       <section id="our-chronicle" className="py-12 md:py-16 bg-[#FFF9F0] text-[#231812] border-b border-[#E7D4BC]">
+        <RestaurantVibeBackground variant="heritage" />
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
@@ -433,6 +435,7 @@ export default function AboutPage() {
 
       {/* 3. THREE GORAKHPUR DESTINATIONS – INTERACTIVE EXPANDING DECK */}
       <section className="py-12 md:py-16 bg-[#F6EFE4] text-[#231812]">
+        <RestaurantVibeBackground variant="botanical" />
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
           <div className="text-center max-w-3xl mx-auto mb-8">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#1F5F4A] font-bold">
@@ -525,6 +528,7 @@ export default function AboutPage() {
 
       {/* 4. CULINARY CRAFT & ARCHITECTURE – KINETIC PARALLAX STRIP */}
       <section ref={craftRef} className="py-12 md:py-16 bg-[#FAF5EB] text-[#231812] overflow-hidden border-y border-[#E7D4BC]">
+        <RestaurantVibeBackground variant="culinary" />
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
           <div className="text-center max-w-3xl mx-auto mb-8">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#C95B2B] font-bold">
@@ -597,6 +601,7 @@ export default function AboutPage() {
 
       {/* 5. FOUNDER & PHILOSOPHY – WARM EDITORIAL PORTRAIT */}
       <section className="relative py-12 md:py-16 bg-[#FFF9F0] text-[#231812] overflow-hidden border-b border-[#E7D4BC]">
+        <RestaurantVibeBackground variant="founder" />
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
             <motion.div
@@ -667,6 +672,7 @@ export default function AboutPage() {
 
       {/* 6. LEADERSHIP & VISION – ASHWANI (FOUNDER & MD) */}
       <section className="relative py-14 md:py-20 bg-[#1B120E] text-[#FAF5EC] overflow-hidden">
+        <RestaurantVibeBackground variant="concierge" dark />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#E5A93B]/10 blur-3xl"

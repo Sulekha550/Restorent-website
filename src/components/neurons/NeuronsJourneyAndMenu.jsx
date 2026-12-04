@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { MENU_PDF_URL } from '../../data/restaurantData';
 import SequentialText from '../motion/SequentialText';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 import {
   BEVERAGE_CATEGORIES,
   FOOD_EXPERIENCE_ITEMS,
@@ -37,6 +38,7 @@ export function ExploreExperienceSection() {
       id="neurons-experience"
       className="relative py-16 md:py-24 bg-[#1E0F12] text-white overflow-hidden border-y border-[#E5A93B]/20"
     >
+      <RestaurantVibeBackground variant="burgundy" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
@@ -159,6 +161,7 @@ export function FoodAndBeverageSections() {
     <>
       {/* 5A. FOOD EXPERIENCE SECTION (Sunlit Parchment Contrast) */}
       <section className="relative py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510]">
+        <RestaurantVibeBackground variant="culinary" />
         <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left: Large Food Photography Stage + Floating Detail */}
@@ -290,6 +293,7 @@ export function FoodAndBeverageSections() {
 
       {/* 5B. BEVERAGE EXPERIENCE SECTION (Moody Burgundy Bar Counter) */}
       <section className="relative py-16 md:py-24 bg-[#19080C] text-white overflow-hidden">
+        <RestaurantVibeBackground variant="burgundy" dark />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(229,169,59,0.14),transparent_52%)]"

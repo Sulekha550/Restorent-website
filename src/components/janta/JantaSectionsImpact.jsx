@@ -20,10 +20,12 @@ import { BRAND_INFO } from '../../data/restaurantData';
 import { AnimatedCounter, WordReveal } from './JantaMotionPrimitives';
 import SequentialText from '../motion/SequentialText';
 import { CONTRIBUTION_WAYS, EDITORIAL_JANTA_PHOTOS } from './jantaData';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 
 export function ImpactSection() {
   return (
     <section className="relative py-16 md:py-24 bg-[#240B12] text-[#FAF5EB] overflow-hidden">
+      <RestaurantVibeBackground variant="seva" dark />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(229,169,59,0.14),transparent_48%)]"
@@ -123,6 +125,7 @@ export function ImpactSection() {
 export function ContributeSection({ onSelectContribution }) {
   return (
     <section className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="botanical" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
@@ -214,6 +217,7 @@ export function PhotographicJourneySection() {
 
   return (
     <section className="py-16 md:py-24 bg-[#FFF9F0] text-[#1E1510] border-b border-[#E5D6C3] overflow-hidden">
+      <RestaurantVibeBackground variant="chronicles" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         {/* Section Header + Top Showcase Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -492,6 +496,7 @@ export function PhotographicJourneySection() {
 export function MissionAndVisionSection() {
   return (
     <section className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510]">
+      <RestaurantVibeBackground variant="heritage" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Mission Monument */}
         <motion.div
@@ -587,6 +592,7 @@ export function JantaParticipationSection({ preselectedInterest = PARTICIPATION_
       id="janta-participate"
       className="relative py-16 md:py-24 bg-[#163D30] text-[#FAF5EB] overflow-hidden"
     >
+      <RestaurantVibeBackground variant="concierge" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Left: Closing Humanitarian Call & Contact Channels */}
         <div className="lg:col-span-5 space-y-6">

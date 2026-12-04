@@ -1,13 +1,14 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowDown, Download, Search, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { ArrowDown, Download, Search, UtensilsCrossed } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
 import KineticPageHero from '../components/motion/KineticPageHero';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ChefSpecialSection from '../components/ChefSpecialSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
-import { BRAND_INFO, CELEBRATIONS, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
+import RestaurantVibeBackground from '../components/RestaurantVibeBackground';
+import { BRAND_INFO, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
 
 const MENU_GROUPS = ['All', 'Drinks & Shakes', 'Quick Bites & World', 'Tandoor & Kebabs', 'Chinese', 'Indian Mains', 'Breads, Biryani & Sweets'];
 
@@ -98,9 +99,10 @@ export default function RestaurantPage() {
       />
 
       {/* Compact Tabbed Full Menu & Celebrations Strip */}
-      <section id="menu-categories" className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-12 md:py-16 border-t border-[#EFE0C4]">
+      <section id="menu-categories" className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-8 md:py-12 border-t border-[#EFE0C4]">
+        <RestaurantVibeBackground variant="culinary" />
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E7D4B0]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-5 border-b border-[#E7D4B0]">
             <div>
               <span className="text-[11px] uppercase tracking-[0.3em] text-[#C95B2B] font-semibold">
                 Complete Restaurant Menu
@@ -121,7 +123,7 @@ export default function RestaurantPage() {
             </a>
           </div>
 
-          <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               {MENU_GROUPS.map((g) => (
                 <button
@@ -152,7 +154,7 @@ export default function RestaurantPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {visibleCats.map((cat, idx) => (
               <div
                 key={cat.title}
@@ -166,31 +168,6 @@ export default function RestaurantPage() {
                 />
               </div>
             ))}
-          </div>
-
-          {/* Rangrezza Celebrations Bar */}
-          <div className="mt-14 bg-[#FFF1D0] rounded-3xl p-6 sm:p-8 border border-[#E5CFA2] flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-[#C95B2B] shrink-0" />
-              <div>
-                <p className="text-xs uppercase tracking-[0.24em] text-[#C95B2B] font-bold">
-                  Rangrezza Celebrations
-                </p>
-                <p className="font-display text-2xl font-semibold text-[#231812]">
-                  Special Festive Gatherings
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {CELEBRATIONS.map((c) => (
-                <span
-                  key={c}
-                  className="bg-white px-4 py-2 rounded-full text-xs font-semibold text-[#1F5F4A] border border-[#E5CFA2]"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </section>

@@ -22,6 +22,7 @@ import MagneticButton from '../motion/MagneticButton';
 import SequentialText from '../motion/SequentialText';
 import { BRAND_INFO } from '../../data/restaurantData';
 import { BanquetWordReveal } from './BanquetMotionPrimitives';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 import {
   BANQUET_EVENTS,
   BANQUET_GALLERY_ITEMS,
@@ -164,6 +165,7 @@ export function DecorExperienceSection() {
 export function WhyChooseBanquetSection() {
   return (
     <section className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="royal" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="max-w-3xl mb-12">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#8E1C35] font-bold">
@@ -456,6 +458,7 @@ export function BanquetMasonryGallerySection() {
 export function BanquetLocationSection() {
   return (
     <section className="py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D6C3]">
+      <RestaurantVibeBackground variant="royal" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Address, Directions & Contact Details */}
         <motion.div
@@ -596,6 +599,7 @@ export function BanquetEnquirySection({ preselectedEvent = BANQUET_EVENTS[0].tit
       id="banquet-enquiry"
       className="py-16 md:py-24 bg-[#F4ECE0] text-[#1E1510]"
     >
+      <RestaurantVibeBackground variant="concierge" />
       <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden border border-[#DFD1BE] bg-[#FFFDF9] shadow-2xl">
           {/* Left Luxury Consultation Panel */}

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { AMBIENCE_GALLERY } from '../data/restaurantData';
 import FoodPhysicsCanvas from './motion/FoodPhysicsCanvas';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function AmbienceSection() {
   const stageRef = useRef(null);
@@ -25,6 +26,7 @@ export default function AmbienceSection() {
       id="ambience"
       className="relative overflow-hidden bg-[#FFF9F0] text-[#231812] py-12 md:py-16"
     >
+      <RestaurantVibeBackground variant="royal" />
       {/* Warm dark ambient glows */}
       <div className="absolute top-0 left-0 w-[600px] h-[400px] rounded-full bg-[#C95B2B]/10 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[350px] rounded-full bg-[#D4AF37]/8 blur-[100px] pointer-events-none" />

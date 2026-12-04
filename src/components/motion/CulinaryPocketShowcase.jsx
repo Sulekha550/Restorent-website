@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import FallingVegetablesCanvas from './FallingVegetablesCanvas';
+import RestaurantVibeBackground from '../RestaurantVibeBackground';
 
 const SPOTLIGHT_DISHES = [
   {
@@ -150,6 +151,7 @@ export default function CulinaryPocketShowcase() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-12 md:py-16">
+      <RestaurantVibeBackground variant="seva" dark />
       <FallingVegetablesCanvas count={14} />
 
       <div className="relative z-20 max-w-[1360px] mx-auto px-6 md:px-14">

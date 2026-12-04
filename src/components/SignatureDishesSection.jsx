@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, ChevronLeft, ChevronRight, Download, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { SIGNATURE_DISHES, MARQUEE_DISHES, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
 import SequentialText from './motion/SequentialText';
+import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 const CATEGORIES = ['All', 'Biryani', 'Tandoor', 'Mains', 'Desserts'];
 
@@ -61,6 +62,7 @@ export default function SignatureDishesSection() {
       id="signature"
       className="relative overflow-hidden bg-[#FAF5EB] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
+      <RestaurantVibeBackground variant="culinary" />
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Sticky Editorial Column (4 cols) */}
