@@ -66,18 +66,11 @@ export function CelebrationEventsSection({ onPlanEvent }) {
         {/* Full-Width Interactive Event Spotlight Viewer */}
         <div className="mb-10 rounded-[32px] overflow-hidden border border-[#DFD1BE] bg-[#190A0E] text-white shadow-2xl grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={spotlight.image}
-                src={spotlight.image}
-                alt={spotlight.title}
-                initial={{ opacity: 0.35, scale: 1.06 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.25 }}
-                transition={{ duration: 0.65 }}
-                className="w-full h-full object-cover img-vibrant"
-              />
-            </AnimatePresence>
+            <img
+              src={spotlight.image}
+              alt={spotlight.title}
+              className="w-full h-full object-cover img-vibrant"
+            />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190A0E]/85 via-transparent to-transparent" />
             <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#190A0E]/85 border border-[#E5A93B]/45 text-[11px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
               Event {spotlight.code} · {spotlight.group}
@@ -167,7 +160,7 @@ export function CelebrationEventsSection({ onPlanEvent }) {
                   src={ev.image}
                   alt={ev.title}
                   loading="lazy"
-                  className="w-12 h-12 rounded-xl object-cover img-vibrant shrink-0 rotate-180-lr-delayed"
+                  className="w-12 h-12 rounded-xl object-cover img-vibrant shrink-0"
                 />
                 <div className="min-w-0">
                   <span
@@ -192,16 +185,11 @@ export function CelebrationEventsSection({ onPlanEvent }) {
             const isSelected = ev.code === selectedCode;
             const isTallAccent = idx % 3 === 1;
             return (
-              <motion.article
+              <article
                 key={ev.code}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.06 }}
-                transition={{ duration: 0.5, delay: (idx % 4) * 0.06 }}
                 onMouseEnter={() => setSelectedCode(ev.code)}
                 onClick={() => setSelectedCode(ev.code)}
-                className={`group relative overflow-hidden border cursor-pointer transition-all flex flex-col justify-between ${
+                className={`group relative overflow-hidden border cursor-pointer flex flex-col justify-between ${
                   ev.cardSpan
                 } ${isTallAccent ? 'rounded-t-[72px] rounded-b-3xl' : 'rounded-3xl'} ${
                   isSelected
@@ -214,9 +202,7 @@ export function CelebrationEventsSection({ onPlanEvent }) {
                     src={ev.image}
                     alt={ev.title}
                     loading="lazy"
-                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                      idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                    }`}
+                    className="w-full h-full object-cover img-vibrant"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
                   <span className="absolute top-3.5 left-4 px-3 py-1 rounded-full bg-black/70 border border-[#E5A93B]/45 text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">
@@ -250,7 +236,7 @@ export function CelebrationEventsSection({ onPlanEvent }) {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

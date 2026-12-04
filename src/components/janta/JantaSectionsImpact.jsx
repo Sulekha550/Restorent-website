@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -32,7 +32,7 @@ export function ImpactSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
-            06 · Why Community Seva Matters
+            05 · Why Community Seva Matters
           </span>
           <WordReveal
             as="h2"
@@ -127,7 +127,7 @@ export function ContributeSection({ onSelectContribution }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#1F5F4A] font-bold">
-              07 · How You Can Help
+              06 · How You Can Help
             </span>
             <WordReveal
               as="h2"
@@ -184,78 +184,230 @@ export function ContributeSection({ onSelectContribution }) {
 }
 
 export function PhotographicJourneySection() {
+  const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState(null);
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const colShift = useTransform(scrollYProgress, [0, 1], ['-12px', '12px']);
 
+  const activeStory = EDITORIAL_JANTA_PHOTOS[activeIdx];
   const activePhoto = lightboxIdx !== null ? EDITORIAL_JANTA_PHOTOS[lightboxIdx] : null;
 
+  const goPrev = () =>
+    setActiveIdx((prev) => (prev - 1 + EDITORIAL_JANTA_PHOTOS.length) % EDITORIAL_JANTA_PHOTOS.length);
+  const goNext = () =>
+    setActiveIdx((prev) => (prev + 1) % EDITORIAL_JANTA_PHOTOS.length);
+
+  useEffect(() => {
+    if (lightboxIdx === null) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setLightboxIdx(null);
+      } else if (event.key === 'ArrowLeft') {
+        setLightboxIdx(
+          (prev) => (prev - 1 + EDITORIAL_JANTA_PHOTOS.length) % EDITORIAL_JANTA_PHOTOS.length
+        );
+      } else if (event.key === 'ArrowRight') {
+        setLightboxIdx((prev) => (prev + 1) % EDITORIAL_JANTA_PHOTOS.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx]);
+
   return (
-    <section
-      ref={sectionRef}
-      className="py-16 md:py-24 bg-[#FFF9F0] text-[#1E1510] border-b border-[#E5D6C3]"
-    >
+    <section className="py-16 md:py-24 bg-[#FFF9F0] text-[#1E1510] border-b border-[#E5D6C3] overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
-        <div className="max-w-3xl mb-12">
-          <span className="text-[11px] uppercase tracking-[0.28em] text-[#8E1C35] font-bold">
-            08 · Real Stories In Pictures
-          </span>
-          <WordReveal
-            as="h2"
-            text="A Photographic Journey Of Everyday Seva."
-            stagger={0.055}
-            className="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#1E1510]"
-          />
-          <WordReveal
-            as="p"
-            text="Real moments showing packed vegetarian boxes, essential groceries, volunteers, and community sharing around Gorakhpur."
-            delay={0.25}
-            stagger={0.02}
-            className="mt-4 text-base text-[#4E3D31] leading-relaxed"
-          />
+        {/* Section Header + Top Showcase Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <span className="text-[11px] uppercase tracking-[0.28em] text-[#8E1C35] font-bold">
+              07 · Real Stories In Pictures
+            </span>
+            <WordReveal
+              as="h2"
+              text="A Photographic Journey Of Everyday Seva."
+              stagger={0.055}
+              className="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#1E1510]"
+            />
+            <WordReveal
+              as="p"
+              text="Real moments showing packed vegetarian boxes, essential groceries, volunteers, and community sharing around Gorakhpur."
+              delay={0.2}
+              stagger={0.018}
+              className="mt-4 text-base text-[#4E3D31] leading-relaxed"
+            />
+          </div>
+
+          <div className="flex items-center gap-3 self-start lg:self-end">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#6B5748] font-semibold mr-1">
+              Frame {activeStory.code} / 0{EDITORIAL_JANTA_PHOTOS.length}
+            </span>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous showcase story"
+              className="w-11 h-11 rounded-full bg-white hover:bg-[#8E1C35] hover:text-white text-[#1E1510] border border-[#DFD1BE] flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next showcase story"
+              className="w-11 h-11 rounded-full bg-white hover:bg-[#8E1C35] hover:text-white text-[#1E1510] border border-[#DFD1BE] flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        {/* Asymmetrical Editorial Proportions Grid */}
+        {/* Main Interactive Editorial Spotlight Stage */}
         <motion.div
-          style={{ y: colShift }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-5 auto-rows-[230px] sm:auto-rows-[260px]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.55 }}
+          className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden bg-[#180A0D] text-[#FAF5EB] border border-[#E5A93B]/30 shadow-2xl"
         >
-          {EDITORIAL_JANTA_PHOTOS.map((photo, idx) => (
-            <motion.button
-              key={photo.id}
-              type="button"
-              onClick={() => setLightboxIdx(idx)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.55, delay: idx * 0.07 }}
-              className={`group relative overflow-hidden border border-[#DFD1BE] shadow-xl bg-[#1E1510] text-left cursor-pointer ${photo.gridClass} ${photo.shapeClass}`}
-            >
-              <img
-                src={photo.src}
-                alt={photo.title}
-                loading="lazy"
-                className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                  photo.id === 'jf3' ? 'object-top' : ''
-                } ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'}`}
+          {/* Left Featured Photograph */}
+          <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[450px] bg-[#120609] overflow-hidden group">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeStory.src}
+                src={activeStory.src}
+                alt={activeStory.title}
+                onClick={() => setLightboxIdx(activeIdx)}
+                initial={{ opacity: 0.35, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.3, scale: 0.98 }}
+                transition={{ duration: 0.5 }}
+                className="w-full h-full object-cover object-top img-vibrant cursor-pointer transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/15 to-transparent" />
-              <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#FFFDF9]/90 text-[#1E1510] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
-                <Maximize2 className="w-4 h-4 text-[#8E1C35]" />
-              </div>
-              <div className="absolute bottom-4 left-5 right-5 text-white">
-                <p className="font-display text-lg sm:text-xl font-medium leading-snug">
-                  {photo.title}
+            </AnimatePresence>
+
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
+
+            <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#120609]/85 backdrop-blur-sm border border-[#E5A93B]/45 text-[11px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">
+              {activeStory.code} · {activeStory.category}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(activeIdx)}
+              aria-label="Open fullscreen photo preview"
+              className="absolute top-4 right-4 px-3.5 py-2 rounded-full bg-[#FFFDF9]/95 hover:bg-[#E5A93B] text-[#1E1510] text-xs font-semibold flex items-center gap-1.5 shadow-lg transition-colors cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5 text-[#8E1C35]" />
+              <span>Full View</span>
+            </button>
+          </div>
+
+          {/* Right Narrative Story & Highlights Panel */}
+          <div className="lg:col-span-5 p-6 sm:p-9 lg:p-10 flex flex-col justify-between bg-gradient-to-br from-[#230C12] via-[#1B090E] to-[#120609]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStory.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.38 }}
+              >
+                <span className="text-[11px] uppercase tracking-[0.24em] text-[#E5A93B] font-bold">
+                  Story {activeStory.code} · {activeStory.category}
+                </span>
+
+                <h3 className="mt-3 font-display text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                  {activeStory.title}
+                </h3>
+
+                <p className="mt-2.5 text-sm font-medium text-[#E5A93B]/95">
+                  {activeStory.subtitle}
                 </p>
-                <p className="text-xs text-[#FAF5EB]/85 mt-0.5 line-clamp-1">{photo.subtitle}</p>
-              </div>
-            </motion.button>
-          ))}
+
+                <p className="mt-5 text-sm sm:text-base text-[#FAF5EB]/88 leading-relaxed">
+                  {activeStory.story}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {activeStory.highlights.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#E5A93B]/30 text-xs text-[#FAF5EB]"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#E5A93B]" />
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-8 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(activeIdx)}
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#E5A93B] hover:text-white font-semibold transition-colors cursor-pointer"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                Inspect In Fullscreen
+              </button>
+
+              <button
+                type="button"
+                onClick={goNext}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E5A93B] hover:bg-white text-[#180D0B] text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+              >
+                <span>Next Story</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         </motion.div>
+
+        {/* Interactive 6-Frame Visual Selector Strip */}
+        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          {EDITORIAL_JANTA_PHOTOS.map((photo, idx) => {
+            const isSelected = idx === activeIdx;
+            return (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                className={`group text-left rounded-2xl overflow-hidden border transition-all duration-300 cursor-pointer bg-white ${
+                  isSelected
+                    ? 'border-[#8E1C35] ring-2 ring-[#8E1C35]/80 shadow-xl -translate-y-0.5'
+                    : 'border-[#DFD1BE] hover:border-[#C58A28] hover:-translate-y-0.5 shadow-sm'
+                }`}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#180A0D]">
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    loading="lazy"
+                    className={`w-full h-full object-cover object-top img-vibrant transition-transform duration-500 ${
+                      isSelected ? 'scale-105' : 'group-hover:scale-105 opacity-90 group-hover:opacity-100'
+                    }`}
+                  />
+                  <span
+                    className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-[0.16em] uppercase ${
+                      isSelected
+                        ? 'bg-[#8E1C35] text-white'
+                        : 'bg-[#120609]/80 text-[#E5A93B]'
+                    }`}
+                  >
+                    {photo.code}
+                  </span>
+                </div>
+                <div className="p-2.5 sm:p-3">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#8E1C35] font-bold truncate">
+                    {photo.category}
+                  </p>
+                  <p className="mt-0.5 font-display text-sm font-semibold text-[#1E1510] line-clamp-1">
+                    {photo.title}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Fullscreen Lightbox */}
@@ -291,7 +443,10 @@ export function PhotographicJourneySection() {
 
               <div className="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10">
                 <div>
-                  <h3 className="font-display text-2xl text-white font-semibold">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
+                    {activePhoto.code} · {activePhoto.category}
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl text-white font-semibold">
                     {activePhoto.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#EEDCC8]/85 mt-1">
@@ -436,7 +591,7 @@ export function JantaParticipationSection({ preselectedInterest = PARTICIPATION_
         {/* Left: Closing Humanitarian Call & Contact Channels */}
         <div className="lg:col-span-5 space-y-6">
           <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
-            09 · Join Our Effort
+            08 · Join Our Effort
           </span>
           <WordReveal
             as="h2"

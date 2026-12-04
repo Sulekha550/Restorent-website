@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, Flame, HeartHandshake, History, Instagram, MapPin, Sparkles, Utensils } from 'lucide-react';
+import { ArrowDown, ArrowRight, BadgeCheck, Briefcase, Flame, History, Instagram, MapPin, Sparkles, Utensils } from 'lucide-react';
 import KineticPageHero from '../components/motion/KineticPageHero';
 import SequentialText from '../components/motion/SequentialText';
 import { BRAND_INFO } from '../data/restaurantData';
@@ -43,20 +43,22 @@ function WordReveal({
       className={className}
     >
       {words.map((word, idx) => (
-        <motion.span
-          key={`${word}-${idx}`}
-          variants={{
-            hidden: { opacity: 0, y: 18 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-            },
-          }}
-          className="inline-block mr-[0.28em]"
-        >
-          {word}
-        </motion.span>
+        <React.Fragment key={`${word}-${idx}`}>
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="inline-block"
+          >
+            {word}
+          </motion.span>
+          {idx < words.length - 1 ? ' ' : ''}
+        </React.Fragment>
       ))}
     </MotionTag>
   );
@@ -363,7 +365,7 @@ export default function AboutPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full h-full object-cover img-vibrant rotate-180-lr"
+                    className="w-full h-full object-cover img-vibrant"
                   />
                 </AnimatePresence>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
@@ -411,7 +413,7 @@ export default function AboutPage() {
                     <img
                       src={chapter.inset}
                       alt={chapter.highlight}
-                      className="w-20 h-16 rounded-xl object-cover shrink-0 border border-[#E7D4BC] img-vibrant rotate-180-ud"
+                      className="w-20 h-16 rounded-xl object-cover shrink-0 border border-[#E7D4BC] img-vibrant"
                     />
                     <div>
                       <span className="text-[10px] uppercase tracking-[0.22em] text-[#C95B2B] font-bold block">
@@ -552,9 +554,8 @@ export default function AboutPage() {
                       src={pillar.image}
                       alt={pillar.title}
                       loading="lazy"
-                      className={`w-full h-full object-cover img-vibrant hover:scale-105 transition-transform duration-700 ${
-                        idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                      }`}
+                      className={`w-full h-full object-cover img-vibrant hover:scale-105 transition-transform duration-700 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                        }`}
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col gap-2">
@@ -578,7 +579,7 @@ export default function AboutPage() {
               key={src}
               className="w-[240px] sm:w-[320px] shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E7D4BC] shadow-md"
             >
-              <img src={src} alt="Rangrezza Craft" loading="lazy" className={`w-full h-full object-cover img-vibrant ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'}`} />
+              <img src={src} alt="Rangrezza Craft" loading="lazy" className="w-full h-full object-cover img-vibrant" />
             </div>
           ))}
         </motion.div>
@@ -588,98 +589,38 @@ export default function AboutPage() {
               key={src}
               className="w-[240px] sm:w-[320px] shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E7D4BC] shadow-md"
             >
-              <img src={src} alt="Rangrezza Hospitality" loading="lazy" className={`w-full h-full object-cover img-vibrant ${idx % 2 === 0 ? 'rotate-180-ud-delayed' : 'rotate-180-lr-delayed'}`} />
+              <img src={src} alt="Rangrezza Hospitality" loading="lazy" className="w-full h-full object-cover img-vibrant" />
             </div>
           ))}
         </motion.div>
       </section>
 
-      {/* 5. HUMANITY IN ACTION – JANTA FRIDGE SPOTLIGHT */}
-      <section className="py-12 md:py-16 bg-[#163D30] text-[#FAF5EB]">
-        <div className="max-w-[1380px] mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-5">
-            <span className="inline-flex items-center gap-2 bg-white/10 border border-[#E5A93B]/40 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.26em] text-[#E5A93B] font-bold">
-              <HeartHandshake className="w-3.5 h-3.5" />
-              Janta Fridge · Humanity First
-            </span>
-            <WordReveal
-              as="h2"
-              text="Nourishing Our City With Dignity"
-              className="font-display text-3xl sm:text-5xl font-medium text-[#FFF8EE] leading-tight"
-            />
-            <SequentialText
-              as="p"
-              text="Started alongside our kitchens, Janta Fridge brings freshly cooked vegetarian meal packets, groceries, and volunteer care to families across Gorakhpur every single day."
-              className="text-sm sm:text-base text-[#D7E4DE] leading-relaxed"
-            />
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to="/janta-fridge"
-                className="inline-flex items-center gap-2 bg-[#E5A93B] hover:bg-[#F5B94E] text-[#1B120E] px-6 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-bold transition-colors"
-              >
-                <span>See Janta Fridge</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.65 }}
-              className="sm:col-span-2 relative rounded-3xl overflow-hidden border border-[#E5A93B]/35 aspect-[16/9] shadow-2xl"
-            >
-              <img src="/images/janta-distribution.jpg" alt="Community Meal Distribution" loading="lazy" className="w-full h-full object-cover img-vibrant rotate-180-lr" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <p className="absolute bottom-4 left-5 text-sm sm:text-base font-display text-white">
-                Daily Vegetarian Meal Distribution · @jantafridge
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
-              className="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3] shadow-xl"
-            >
-              <img src="/images/janta-packets.jpg" alt="Fresh Meal Packets" loading="lazy" className="w-full h-full object-cover img-vibrant rotate-180-ud" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.65, delay: 0.16 }}
-              className="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3] shadow-xl"
-            >
-              <img src="/images/janta-volunteers.jpg" alt="Community Volunteers" loading="lazy" className="w-full h-full object-cover img-vibrant rotate-180-lr-delayed" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FOUNDER & PHILOSOPHY – WARM EDITORIAL PORTRAIT */}
+      {/* 5. FOUNDER & PHILOSOPHY – WARM EDITORIAL PORTRAIT */}
       <section className="relative py-12 md:py-16 bg-[#FFF9F0] text-[#231812] overflow-hidden border-b border-[#E7D4BC]">
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 flex items-center justify-center relative">
+          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.75 }}
-              className="relative w-72 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden border border-[#DFD1BE] shadow-xl bg-[#1B120E]"
+              className="flex flex-col items-center w-full"
             >
-              <img
-                src="/images/founder-supriya.jpg"
-                alt="Supriya Dwivedi - Founder of Rangrezza"
-                className="w-full h-full object-cover object-top img-vibrant"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#231812]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="text-[10px] uppercase tracking-[0.26em] text-[#E5A93B] font-bold">
+              <div className="relative w-72 sm:w-80 aspect-square rounded-full p-2.5 bg-gradient-to-br from-[#C95B2B]/35 via-[#E5A93B]/35 to-[#DFD1BE] shadow-xl">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#FAF6EE]">
+                  <img
+                    src="/images/E.png"
+                    alt="Supriya Dwivedi - Founder of Rangrezza"
+                    className="w-full h-full object-cover origin-[50%_47.4%] scale-[1.16] img-vibrant"
+                  />
+                </div>
+                <span className="absolute bottom-5 right-5 w-10 h-10 rounded-full bg-[#1F5F4A] text-white flex items-center justify-center border-2 border-[#FFF9F0] shadow-lg">
+                  <BadgeCheck className="w-5 h-5" />
+                </span>
+              </div>
+
+              <div className="mt-[-18px] relative z-10 w-full max-w-xs bg-[#1B120E] border border-[#E5A93B]/35 rounded-2xl px-5 py-4 text-center shadow-2xl text-white">
+                <span className="text-[10px] uppercase tracking-[0.26em] text-[#E5A93B] font-bold block">
                   Founder &amp; Restaurateur
                 </span>
                 <p className="font-display text-2xl font-semibold mt-0.5">Supriya Dwivedi</p>
@@ -689,7 +630,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-7 space-y-5">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#1F5F4A] font-bold">
-              Chapter 05 · Founder’s Philosophy
+              Chapter 04 · Founder’s Philosophy
             </span>
             <WordReveal
               as="blockquote"
@@ -720,6 +661,162 @@ export default function AboutPage() {
                 <ArrowRight className="w-4 h-4 text-[#C95B2B]" />
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. LEADERSHIP & VISION – ASHWANI (FOUNDER & MD) */}
+      <section className="relative py-14 md:py-20 bg-[#1B120E] text-[#FAF5EC] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#E5A93B]/10 blur-3xl"
+        />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Leadership Profile & Details */}
+          <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
+            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
+              <Briefcase className="w-3.5 h-3.5" />
+              Chapter 05 · Founder &amp; Managing Director
+            </span>
+
+            <div>
+              <WordReveal
+                as="h2"
+                text="Ashwani"
+                className="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight"
+              />
+              <p className="mt-1.5 text-sm sm:text-base uppercase tracking-[0.2em] text-[#E5A93B] font-semibold">
+                Owner · Rangrezza Restaurant &nbsp;|&nbsp; Founder &amp; MD
+              </p>
+            </div>
+
+            <SequentialText
+              as="p"
+              text="Serving as Owner of Rangrezza Restaurant and Founder & Managing Director across Gorakhpur’s signature hospitality and community spaces, Ashwani brings executive discipline from his tenure as Ex-Sr. Branch Manager at HDFC Bank into every dining room and social initiative."
+              cursorClassName="bg-[#E5A93B]"
+              className="text-base text-[#EEDCC8]/90 leading-relaxed"
+            />
+
+            {/* Key Credentials Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+              {[
+                { label: 'Leadership Role', value: 'Founder & MD' },
+                { label: 'Past Background', value: 'Ex-Sr. BM @ HDFC Bank' },
+                { label: 'Social Community', value: '@ashwani_rangrezza' },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="p-4 rounded-2xl bg-white/[0.05] border border-[#E5A93B]/25"
+                >
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold block">
+                    {item.label}
+                  </span>
+                  <p className="font-display text-lg font-medium text-white mt-1">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Ventures Led */}
+            <div className="pt-1">
+              <span className="text-[10px] uppercase tracking-[0.24em] text-[#EEDCC8]/70 font-bold block mb-2.5">
+                Hospitality &amp; Community Brands Led
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { handle: '@rangrezzarestaurant', url: 'https://www.instagram.com/rangrezzarestaurant/' },
+                  { handle: '@rangrezza3.0', url: 'https://www.instagram.com/rangrezza3.0/' },
+                  { handle: '@neuronsrestrobar', url: 'https://www.instagram.com/neuronsrestrobar/' },
+                  { handle: '@jantafridge', url: 'https://www.instagram.com/jantafridge/' },
+                ].map((brand) => (
+                  <a
+                    key={brand.handle}
+                    href={brand.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-[#E5A93B] hover:text-[#1B120E] border border-white/15 text-xs text-[#FAF5EC] font-medium transition-colors"
+                  >
+                    <Instagram className="w-3.5 h-3.5 text-[#E5A93B] group-hover:text-[#1B120E]" />
+                    <span>{brand.handle}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="https://www.instagram.com/ashwani_rangrezza/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-[#E5A93B] hover:bg-[#F5B94E] text-[#1B120E] px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-bold transition-colors shadow-lg"
+              >
+                <Instagram className="w-4 h-4" />
+                <span>Follow @ashwani_rangrezza</span>
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 bg-white/[0.06] hover:bg-white/15 text-white border border-white/20 px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-bold transition-colors"
+              >
+                <span>Connect With Our Team</span>
+                <ArrowRight className="w-4 h-4 text-[#E5A93B]" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Executive Portrait Medallion (A.png) */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.75 }}
+              className="flex flex-col items-center w-full"
+            >
+              <div className="relative w-72 sm:w-80 aspect-square rounded-full p-2.5 bg-gradient-to-br from-[#E5A93B]/65 via-[#FAF5EC]/20 to-[#E5A93B]/35 shadow-2xl">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#120D0A]">
+                  <img
+                    src="/images/A.png"
+                    alt="Ashwani — Owner of Rangrezza Restaurant, Founder & MD"
+                    loading="lazy"
+                    className="w-full h-full object-cover origin-[50%_47.6%] scale-[1.12] img-vibrant"
+                  />
+                </div>
+                <span className="absolute bottom-5 right-5 w-10 h-10 rounded-full bg-[#1F5F4A] text-white flex items-center justify-center border-2 border-[#FAF5EC] shadow-lg">
+                  <BadgeCheck className="w-5 h-5" />
+                </span>
+              </div>
+
+              <div className="mt-[-18px] relative z-10 w-full max-w-xs bg-[#261A14] border border-[#E5A93B]/35 rounded-2xl px-5 py-4 text-center shadow-2xl">
+                <p className="font-display text-2xl font-semibold text-white leading-tight">
+                  Ashwani
+                </p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#E5A93B] font-semibold mt-1">
+                  Founder &amp; MD · Rangrezza
+                </p>
+                <div className="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
+                  <div>
+                    <span className="block text-sm font-bold text-white">197</span>
+                    <span className="block text-[10px] uppercase tracking-[0.14em] text-[#EEDCC8]/70">
+                      Posts
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-sm font-bold text-white">3,226</span>
+                    <span className="block text-[10px] uppercase tracking-[0.14em] text-[#EEDCC8]/70">
+                      Followers
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-sm font-bold text-white">1,094</span>
+                    <span className="block text-[10px] uppercase tracking-[0.14em] text-[#EEDCC8]/70">
+                      Following
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

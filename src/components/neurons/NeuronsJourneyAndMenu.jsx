@@ -202,7 +202,7 @@ export function FoodAndBeverageSections() {
                 <img
                   src="/images/rangrezza-sizzler-real.jpg"
                   alt="Kitchen sizzlers"
-                  className="w-14 h-12 rounded-xl object-cover img-vibrant shrink-0 rotate-180-ud"
+                  className="w-14 h-12 rounded-xl object-cover img-vibrant shrink-0"
                 />
                 <div>
                   <span className="text-[9px] uppercase tracking-[0.18em] text-[#B84A24] font-bold block">
@@ -327,7 +327,7 @@ export function FoodAndBeverageSections() {
                     alt={cat.title}
                     loading="lazy"
                     className={`w-full h-full object-cover img-vibrant group-hover:scale-105 transition-transform duration-700 ${
-                      idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                      idx % 2 === 0 ? 'rotate-180-lr' : ''
                     }`}
                   />
                 </div>

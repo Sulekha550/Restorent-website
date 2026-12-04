@@ -7,7 +7,6 @@ import {
 import {
   BehindJantaSection,
   WhatIsProvidedSection,
-  WhoItHelpsSection,
 } from '../components/janta/JantaSectionsMiddle';
 import {
   ContributeSection,
@@ -32,7 +31,6 @@ export default function JantaFridgePage() {
       <JantaIntroHero onJumpParticipate={() => scrollToParticipate('General Janta Fridge Enquiry')} />
       <WhyStartedSection />
       <HowItWorksSection />
-      <WhoItHelpsSection />
       <WhatIsProvidedSection />
       <BehindJantaSection />
       <ImpactSection />

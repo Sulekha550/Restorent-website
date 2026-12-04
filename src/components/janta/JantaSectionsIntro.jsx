@@ -115,7 +115,7 @@ export function JantaIntroHero({ onJumpParticipate }) {
         <img
           src="/images/janta-packets-table.jpg"
           alt="Vegetarian meal boxes"
-          className="w-12 h-12 rounded-xl object-cover img-vibrant shrink-0 rotate-180-lr"
+          className="w-12 h-12 rounded-xl object-cover img-vibrant shrink-0"
         />
         <div>
           <span className="text-[9px] uppercase tracking-[0.2em] text-[#1F5F4A] font-bold block">
@@ -130,11 +130,13 @@ export function JantaIntroHero({ onJumpParticipate }) {
         transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
         className="hidden xl:flex items-center gap-3 absolute bottom-24 right-10 z-10 bg-[#FAF6EE]/95 text-[#1E1510] p-2.5 pr-4 rounded-2xl border border-[#DFD1BE] shadow-2xl max-w-[240px]"
       >
-        <img
-          src="/images/founder-supriya.jpg"
-          alt="Supriya Dwivedi"
-          className="w-12 h-12 rounded-xl object-cover object-top img-vibrant shrink-0 rotate-180-ud"
-        />
+        <div className="w-12 h-12 rounded-full overflow-hidden border border-[#C58A28] shrink-0 bg-[#FAF6EE]">
+          <img
+            src="/images/E.png"
+            alt="Supriya Dwivedi"
+            className="w-full h-full object-cover origin-[50%_47%] scale-[1.2] img-vibrant"
+          />
+        </div>
         <div>
           <span className="text-[9px] uppercase tracking-[0.2em] text-[#8E1C35] font-bold block">
             Founded By
@@ -290,13 +292,14 @@ export function WhyStartedSection() {
                     className="w-full h-full object-cover img-vibrant"
                   />
                 </AnimatePresence>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/78 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-[#E5A93B] font-bold">
-                    Reason {current.code}
-                  </span>
-                  <p className="font-display text-2xl font-medium mt-0.5">{current.title}</p>
-                </div>
+              </div>
+              <div className="px-3 pt-3.5 pb-1.5">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#8E1C35] font-bold block">
+                  Reason {current.code}
+                </span>
+                <p className="font-display text-xl sm:text-2xl font-medium text-[#1E1510] mt-0.5 leading-snug">
+                  {current.title}
+                </p>
               </div>
             </div>
           </div>
@@ -437,7 +440,7 @@ export function HowItWorksSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0.25, x: -24 }}
                 transition={{ duration: 0.55 }}
-                className="w-full h-full object-cover img-vibrant"
+                className={`w-full h-full object-cover img-vibrant ${current.imgPosition || 'object-center'}`}
               />
             </AnimatePresence>
             <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#120609]/85 border border-[#E5A93B]/45 text-[11px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">

@@ -41,7 +41,7 @@ export function WhoItHelpsSection() {
               <img
                 src="/images/janta-volunteers.jpg"
                 alt="Volunteers serving local community families respectfully"
-                className="w-full h-full object-cover img-vibrant rotate-180-lr"
+                className="w-full h-full object-cover img-vibrant"
               />
             </motion.div>
 
@@ -55,7 +55,7 @@ export function WhoItHelpsSection() {
               <img
                 src="/images/janta-family-warmth.jpg"
                 alt="Community volunteer handing food packet respectfully"
-                className="w-full h-full object-cover img-vibrant rotate-180-ud"
+                className="w-full h-full object-cover img-vibrant"
               />
             </motion.div>
           </div>
@@ -101,7 +101,7 @@ export function WhatIsProvidedSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
-              04 · Direct Food Support
+              03 · Direct Food Support
             </span>
             <WordReveal
               as="h2"
@@ -120,7 +120,7 @@ export function WhatIsProvidedSection() {
 
         {/* Interactive 3-Tab Food & Essential Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-3.5">
+          <div className="lg:col-span-5 space-y-3">
             {PROVIDED_SUPPORT.map((item) => {
               const isSelected = item.id === selectedId;
               return (
@@ -128,7 +128,7 @@ export function WhatIsProvidedSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer ${
+                  className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#FFFDF9] text-[#1E1510] border-[#E5A93B] shadow-2xl'
                       : 'bg-white/[0.06] text-white border-white/15 hover:border-[#E5A93B]/60'
@@ -141,9 +141,9 @@ export function WhatIsProvidedSection() {
                   >
                     {item.tag}
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-semibold">{item.title}</h3>
+                  <h3 className="mt-1 font-display text-xl sm:text-2xl font-semibold">{item.title}</h3>
                   <p
-                    className={`mt-2 text-sm leading-relaxed ${
+                    className={`mt-1.5 text-xs sm:text-sm leading-relaxed line-clamp-2 ${
                       isSelected ? 'text-[#5C493C]' : 'text-[#D7E4DE]/85'
                     }`}
                   >
@@ -155,8 +155,8 @@ export function WhatIsProvidedSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-[#0F1F19] p-3.5 rounded-[32px] border border-[#E5A93B]/35 shadow-2xl">
-              <div className="relative aspect-[16/10] rounded-[24px] overflow-hidden">
+            <div className="bg-[#0F1F19] p-3 sm:p-4 rounded-[28px] sm:rounded-[32px] border border-[#E5A93B]/35 shadow-2xl">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#091410]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={active.image}
@@ -166,32 +166,32 @@ export function WhatIsProvidedSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.25 }}
                     transition={{ duration: 0.6 }}
-                    className="w-full h-full object-cover img-vibrant"
+                    className={`w-full h-full object-cover img-vibrant ${active.imgPosition || 'object-center'}`}
                   />
                 </AnimatePresence>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/15 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
-                      <Utensils className="w-3.5 h-3.5" />
-                      {active.tag}
-                    </span>
-                    <p className="font-display text-2xl sm:text-3xl font-medium text-white mt-0.5">
-                      {active.title}
-                    </p>
-                  </div>
+              </div>
 
-                  <div className="flex flex-wrap gap-2">
-                    {active.points.map((pt) => (
-                      <span
-                        key={pt}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] text-[#FFFDF9] border border-white/20"
-                      >
-                        <ShieldCheck className="w-3 h-3 text-[#E5A93B]" />
-                        {pt}
-                      </span>
-                    ))}
-                  </div>
+              <div className="pt-4 px-2 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
+                    <Utensils className="w-3.5 h-3.5" />
+                    {active.tag}
+                  </span>
+                  <p className="font-display text-xl sm:text-2xl font-medium text-white mt-0.5 leading-snug">
+                    {active.title}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 sm:justify-end">
+                  {active.points.map((pt) => (
+                    <span
+                      key={pt}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] text-[11px] text-[#FFFDF9] border border-white/15"
+                    >
+                      <ShieldCheck className="w-3 h-3 text-[#E5A93B] shrink-0" />
+                      {pt}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -207,50 +207,32 @@ export function BehindJantaSection() {
     <section className="py-16 md:py-24 bg-[#FFFDF9] text-[#1E1510] border-b border-[#E5D6C3]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Founder & Team Framed Visuals */}
+          {/* Founder Portrait Showcase */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 grid grid-cols-12 gap-4 items-end"
+            className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="col-span-7 bg-[#FAF6EE] p-2.5 rounded-[28px] border border-[#DFD1BE] shadow-xl">
-              <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden">
+            <div className="w-64 sm:w-80 bg-[#FAF6EE] p-2.5 rounded-full border border-[#E5A93B]/60 shadow-xl relative">
+              <div className="relative aspect-square rounded-full overflow-hidden">
                 <img
-                  src="/images/founder-supriya.jpg"
+                  src="/images/E.png"
                   alt="Supriya Dwivedi — Founder Behind Janta Fridge & Rangrezza"
-                  className="w-full h-full object-cover object-top img-vibrant rotate-180-lr-delayed"
-                />
-                <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-[#1F5F4A] text-white flex items-center justify-center border border-white">
-                  <BadgeCheck className="w-4 h-4" />
-                </span>
-              </div>
-            </div>
-
-            <div className="col-span-5 space-y-4">
-              <div className="bg-[#FAF6EE] p-2 rounded-2xl border border-[#DFD1BE] shadow-lg">
-                <img
-                  src="/images/rangrezza-story-main.jpg"
-                  alt="Rangrezza Hospitality Organization"
-                  className="w-full aspect-square rounded-xl object-cover img-vibrant rotate-180-ud-delayed"
+                  className="w-full h-full object-cover origin-[50%_47.4%] scale-[1.16] img-vibrant"
                 />
               </div>
-              <div className="p-4 rounded-2xl bg-[#2A0D14] text-white">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold block">
-                  Est. 2018
-                </span>
-                <p className="text-xs text-[#FAF5EB]/90 mt-1 leading-relaxed">
-                  Rooted in Gorakhpur by House of Rangrezza.
-                </p>
-              </div>
+              <span className="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-[#1F5F4A] text-white flex items-center justify-center border-2 border-white shadow-md">
+                <BadgeCheck className="w-4 h-4" />
+              </span>
             </div>
           </motion.div>
 
           {/* Story, Founder & Purpose */}
           <div className="lg:col-span-7">
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#8E1C35] font-bold">
-              05 · Founders &amp; Organization
+              04 · Founders &amp; Organization
             </span>
             <WordReveal
               as="h2"

@@ -49,20 +49,19 @@ export default function usePageAnimations(containerRef) {
         const imgs = sec.querySelectorAll('img');
         if (imgs.length && sec.id !== 'testimonials') {
           imgs.forEach((img, imgIdx) => {
-            gsap.set(img.parentElement || img, { transformPerspective: 1200 });
             gsap.fromTo(
               img,
-              { rotateY: -180, scale: 0.94 },
+              { scale: 0.97, opacity: 0.85 },
               {
-                rotateY: 0,
                 scale: 1,
-                duration: 0.9,
-                delay: Math.min(imgIdx * 0.05, 0.25),
-                ease: 'power3.out',
-                clearProps: 'transform',
+                opacity: 1,
+                duration: 0.65,
+                delay: Math.min(imgIdx * 0.03, 0.15),
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
                 scrollTrigger: {
-                  trigger: sec,
-                  start: 'top 92%',
+                  trigger: img,
+                  start: 'top 95%',
                   once: true,
                 },
               }

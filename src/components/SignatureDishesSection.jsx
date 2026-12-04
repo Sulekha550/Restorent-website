@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, ChevronLeft, ChevronRight, Download, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { SIGNATURE_DISHES, MARQUEE_DISHES, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
@@ -177,7 +178,7 @@ export default function SignatureDishesSection() {
                         src={dish.image}
                         alt={dish.name}
                         loading="lazy"
-                        className={`w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                        className={`w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : ''
                           }`}
                       />
                     </div>
@@ -259,8 +260,7 @@ export default function SignatureDishesSection() {
                     src={dish.image}
                     alt={dish.name}
                     loading="lazy"
-                    className={`w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-ud-delayed' : 'rotate-180-lr-delayed'
-                      }`}
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1E1510]/80 via-transparent to-transparent" />
                   <p className="absolute bottom-2.5 left-2.5 right-2.5 font-display text-sm text-white font-medium leading-tight">
@@ -274,15 +274,17 @@ export default function SignatureDishesSection() {
       </div>
 
       {/* Interactive Order Bag Modal */}
-      <AnimatePresence>
-        {bagOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
-            onClick={() => setBagOpen(false)}
-          >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {bagOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[130] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+                onClick={() => setBagOpen(false)}
+              >
             <motion.div
               initial={{ scale: 0.94, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -354,26 +356,32 @@ export default function SignatureDishesSection() {
                 </>
               )}
             </motion.div>
-          </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
 
       {/* Complete Menu Modal */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#231812]/65 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
-          >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.94, opacity: 0, y: 20 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-5xl max-h-[88vh] overflow-y-auto bg-[#FFFDF9] rounded-3xl border border-[#E7D4B0] p-6 md:p-12 text-[#231812] shadow-2xl"
-            >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {menuOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setMenuOpen(false)}
+                className="fixed inset-0 z-[130] bg-[#231812]/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-8"
+              >
+                <motion.div
+                  initial={{ scale: 0.94, opacity: 0, y: 20 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.94, opacity: 0, y: 20 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-5xl max-h-[88dvh] overflow-y-auto bg-[#FFFDF9] rounded-3xl border border-[#E7D4B0] p-5 sm:p-6 md:p-12 text-[#231812] shadow-2xl"
+                >
               <button
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close Full Menu"
@@ -422,9 +430,11 @@ export default function SignatureDishesSection() {
                 ))}
               </div>
             </motion.div>
-          </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

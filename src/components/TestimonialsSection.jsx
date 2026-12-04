@@ -43,18 +43,16 @@ export default function TestimonialsSection() {
               key={item.author}
               type="button"
               onClick={() => setIndex(idx)}
-              className={`relative w-full max-w-[300px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-2xl overflow-hidden p-1.5 transition-all cursor-pointer border ${
-                idx === index
-                  ? 'bg-[#FFFDF9] border-[#B84A24] shadow-lg'
-                  : 'bg-[#FFFDF9] border-[#DFD1BE] opacity-70 hover:opacity-100'
-              }`}
+              className={`relative w-full max-w-[300px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-2xl overflow-hidden p-1.5 transition-all cursor-pointer border ${idx === index
+                ? 'bg-[#FFFDF9] border-[#B84A24] shadow-lg'
+                : 'bg-[#FFFDF9] border-[#DFD1BE] opacity-70 hover:opacity-100'
+                }`}
             >
               <img
                 src={item.image}
                 alt={item.occasion}
-                className={`w-full h-full object-cover rounded-xl img-vibrant ${
-                  idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                }`}
+                className={`w-full h-full object-cover rounded-xl img-vibrant ${idx % 2 === 0 ? 'rotate-180-lr' : ''
+                  }`}
               />
             </button>
           ))}

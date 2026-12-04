@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Clock, MapPin, Phone, CalendarDays, Sparkles } from 'lucide-react';
 import { BRAND_INFO } from '../data/restaurantData';
@@ -14,8 +14,13 @@ const DINING_SPACES = [
   'Private Banquet',
 ];
 
-export default function ReservationSection({ tightTop = false }) {
+export default function ReservationSection({ tightTop = false, preselectedSpace = '' }) {
   const [space, setSpace] = useState(DINING_SPACES[0]);
+
+  useEffect(() => {
+    if (!preselectedSpace) return;
+    setSpace(preselectedSpace);
+  }, [preselectedSpace]);
   const [form, setForm] = useState({
     name: '',
     mobile: '',
@@ -60,6 +65,7 @@ export default function ReservationSection({ tightTop = false }) {
                 alt="Rangrezza 3.0 Dining Room at 2nd Floor Arbit 30"
                 aspectClass="aspect-[16/11] lg:aspect-[4/3]"
                 reveal="zoom-out"
+                flip="none"
               />
               <div
                 aria-hidden="true"
@@ -153,7 +159,12 @@ export default function ReservationSection({ tightTop = false }) {
                     Choose Dining Space
                   </label>
                   <div className="flex flex-wrap gap-2">
-                    {DINING_SPACES.map((item) => (
+                    {[
+                      ...(preselectedSpace && !DINING_SPACES.includes(preselectedSpace)
+                        ? [preselectedSpace]
+                        : []),
+                      ...DINING_SPACES,
+                    ].map((item) => (
                       <button
                         key={item}
                         type="button"

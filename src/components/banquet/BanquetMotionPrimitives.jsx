@@ -49,20 +49,22 @@ export function BanquetWordReveal({
       className={className}
     >
       {words.map((word, idx) => (
-        <motion.span
-          key={`${word}-${idx}`}
-          variants={{
-            hidden: { opacity: 0, y: 16 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-            },
-          }}
-          className="inline-block mr-[0.26em]"
-        >
-          {word}
-        </motion.span>
+        <React.Fragment key={`${word}-${idx}`}>
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="inline-block"
+          >
+            {word}
+          </motion.span>
+          {idx < words.length - 1 ? ' ' : ''}
+        </React.Fragment>
       ))}
     </MotionTag>
   );

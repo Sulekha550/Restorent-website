@@ -60,8 +60,7 @@ export default function HeroSection({ onOpenReservation }) {
                   <img
                     src={item.src}
                     alt={item.title}
-                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                      }`}
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                   />
                 </button>
               ))}
@@ -85,8 +84,7 @@ export default function HeroSection({ onOpenReservation }) {
                   <img
                     src={item.src}
                     alt={item.title}
-                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                      }`}
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                   />
                 </button>
               ))}
@@ -110,8 +108,7 @@ export default function HeroSection({ onOpenReservation }) {
                   <img
                     src={item.src}
                     alt={item.title}
-                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                      }`}
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                   />
                 </button>
               ))}

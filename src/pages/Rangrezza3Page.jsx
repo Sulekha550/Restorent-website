@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowDown, Calendar, MapPin, Phone } from 'lucide-react';
 import DiningPodsShowcase from '../components/DiningPodsShowcase';
-import ExperienceSection from '../components/ExperienceSection';
-import AmbienceSection from '../components/AmbienceSection';
+import SignatureDishesSection from '../components/SignatureDishesSection';
+import ReservationSection from '../components/ReservationSection';
 import MagneticButton from '../components/motion/MagneticButton';
 import NeuronNetworkCanvas from '../components/motion/NeuronNetworkCanvas';
 import SequentialText from '../components/motion/SequentialText';
@@ -53,6 +53,7 @@ export default function Rangrezza3Page() {
   const navigate = useNavigate();
   const [activeFrameIdx, setActiveFrameIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [selectedDiningSpace, setSelectedDiningSpace] = useState('');
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -226,7 +227,7 @@ export default function Rangrezza3Page() {
             as="p"
             immediate
             delay={0.28}
-            text="Curved timber sanctuaries tuned for intimate lunches, celebratory evenings, and tranquil acoustic privacy in Gorakhpur."
+            text="Cozy curved wooden seats made for quiet couple dinners, happy family meals, and comfortable group gatherings in Gorakhpur."
             className="mt-5 text-base md:text-lg leading-relaxed text-[#EEDCC8]/95 max-w-2xl mx-auto"
           />
 
@@ -298,7 +299,7 @@ export default function Rangrezza3Page() {
                   src={item.src}
                   alt={item.label}
                   className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
+                    idx % 2 === 0 ? 'rotate-180-lr' : ''
                   }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
@@ -345,10 +346,10 @@ export default function Rangrezza3Page() {
       </section>
 
       <div id="pods-showcase">
-        <DiningPodsShowcase />
+        <DiningPodsShowcase onSelectSpace={setSelectedDiningSpace} />
       </div>
-      <ExperienceSection onOpenReservation={() => navigate('/contact#reservation')} />
-      <AmbienceSection />
+      <SignatureDishesSection />
+      <ReservationSection tightTop preselectedSpace={selectedDiningSpace} />
     </div>
   );
 }

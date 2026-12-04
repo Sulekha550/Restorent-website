@@ -153,7 +153,7 @@ export default function ExperienceSection({ onOpenReservation }) {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.55 }}
-                    className="w-full h-full object-cover object-center img-vibrant rotate-180-ud"
+                    className="w-full h-full object-cover object-center img-vibrant"
                   />
                 </AnimatePresence>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E1510]/65 via-transparent to-transparent pointer-events-none" />
@@ -173,7 +173,7 @@ export default function ExperienceSection({ onOpenReservation }) {
                   src={nextItem.image}
                   alt={nextItem.title}
                   loading="lazy"
-                  className="w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-105 rotate-180-lr-delayed"
+                  className="w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="flex-1 min-w-0">

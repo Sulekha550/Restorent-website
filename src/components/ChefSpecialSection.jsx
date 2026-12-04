@@ -37,6 +37,7 @@ export default function ChefSpecialSection({ onOpenReservation }) {
                   alt={CHEF_SPECIAL.title}
                   aspectClass="aspect-[4/3]"
                   reveal="perspective-3d"
+                  flip="none"
                 />
                 <span className="absolute top-4 left-4 bg-[#C95B2B] text-white px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.24em] font-semibold flex items-center gap-2 shadow-md">
                   <Award className="w-3.5 h-3.5" />
@@ -93,6 +94,7 @@ export default function ChefSpecialSection({ onOpenReservation }) {
                     containerClass="rounded-xl"
                     reveal="zoom-out"
                     delay={idx * 0.1}
+                    flip="none"
                   />
                   <p className="mt-2.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#C95B2B]">
                     {item.label}

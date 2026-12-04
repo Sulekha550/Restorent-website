@@ -25,19 +25,22 @@ export default function AboutPhilosophy() {
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          <div className="relative max-w-sm mx-auto aspect-square rounded-3xl overflow-hidden border border-[#E5A93B]/30 shadow-2xl">
-            <img
-              src="/images/founder-supriya.jpg"
-              alt="Supriya Dwivedi · Founder of Rangrezza"
-              className="w-full h-full object-cover object-top img-vibrant"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#122E24]/85 via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#E5A93B] font-semibold">
+          <div className="max-w-sm mx-auto flex flex-col items-center">
+            <div className="relative w-full aspect-square rounded-full p-2.5 bg-gradient-to-br from-[#E5A93B]/60 via-[#FAF5EC]/20 to-[#E5A93B]/35 shadow-2xl">
+              <div className="w-full h-full rounded-full overflow-hidden bg-[#122E24]">
+                <img
+                  src="/images/E.png"
+                  alt="Supriya Dwivedi · Founder of Rangrezza"
+                  className="w-full h-full object-cover origin-[50%_47.4%] scale-[1.16] img-vibrant"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div className="mt-[-18px] relative z-10 w-full max-w-xs bg-[#122E24] border border-[#E5A93B]/35 rounded-2xl px-5 py-3.5 text-center shadow-xl">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] font-semibold block">
                 Founder &amp; Restaurateur · @supriya_rangrezza
               </span>
-              <p className="font-display text-3xl text-[#FAF5EC] mt-1">Supriya Dwivedi</p>
+              <p className="font-display text-2xl text-[#FAF5EC] mt-0.5">Supriya Dwivedi</p>
             </div>
           </div>
         </motion.div>

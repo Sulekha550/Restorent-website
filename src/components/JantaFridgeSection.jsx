@@ -35,6 +35,7 @@ export default function JantaFridgeSection() {
                 aspectClass="aspect-[4/3]"
                 containerClass="rounded-2xl"
                 reveal="curtain"
+                flip="none"
               />
             </div>
             <div className="bg-white p-2.5 rounded-3xl shadow-xl border border-[#C6ECE7] sm:mt-8 animate-image-ud-slow">
@@ -46,6 +47,7 @@ export default function JantaFridgeSection() {
                 imgClass="object-center"
                 reveal="curtain"
                 delay={0.15}
+                flip="none"
               />
             </div>
           </div>

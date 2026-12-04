@@ -359,7 +359,7 @@ export function BanquetMasonryGallerySection() {
                   alt={item.title}
                   loading="lazy"
                   className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-ud-delayed' : 'rotate-180-lr-delayed'
+                    idx % 2 === 0 ? '' : 'rotate-180-lr-delayed'
                   }`}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />

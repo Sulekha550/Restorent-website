@@ -65,9 +65,7 @@ export default function AmbienceSection() {
                 src={item.image}
                 alt={item.title}
                 loading="lazy"
-                className={`w-full h-full object-cover img-vibrant contrast-[1.12] saturate-[1.22] brightness-[1.04] transition-transform duration-500 group-hover:scale-105 ${
-                  idx % 2 === 0 ? 'rotate-180-lr-delayed' : 'rotate-180-ud-delayed'
-                }`}
+                className="w-full h-full object-cover img-vibrant contrast-[1.12] saturate-[1.22] brightness-[1.04] transition-transform duration-500 group-hover:scale-105"
               />
             </motion.button>
           ))}

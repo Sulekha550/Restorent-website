@@ -22,12 +22,14 @@ export default function FounderSection() {
         <div className="bg-[#FFFDF9] rounded-3xl border border-[#DFD1BE] p-7 sm:p-10 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Museum-Framed Portrait */}
           <div className="lg:col-span-4 flex flex-col items-center text-center">
-            <div className="relative w-64 sm:w-72 aspect-[4/5] rounded-2xl overflow-hidden border border-[#DFD1BE] shadow-md bg-[#1E1510]">
-              <img
-                src="/images/founder-supriya.jpg"
-                alt="Supriya Dwivedi — Restaurateur & Founder of Rangrezza"
-                className="w-full h-full object-cover object-top img-vibrant rotate-180-lr"
-              />
+            <div className="relative w-64 sm:w-72 aspect-square rounded-full p-2 border border-[#E5A93B]/60 shadow-md bg-[#FAF6EE]">
+              <div className="w-full h-full rounded-full overflow-hidden">
+                <img
+                  src="/images/E.png"
+                  alt="Supriya Dwivedi — Restaurateur & Founder of Rangrezza"
+                  className="w-full h-full object-cover origin-[50%_47%] scale-[1.18] img-vibrant"
+                />
+              </div>
               <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#1F5F4A] text-white flex items-center justify-center shadow-md border border-white">
                 <BadgeCheck className="w-4 h-4" />
               </span>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, CalendarDays, Phone } from 'lucide-react';
 import { BRAND_INFO } from '../data/restaurantData';
@@ -129,54 +130,70 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[75] bg-[#FFF8F0]/98 backdrop-blur-2xl lg:hidden overflow-y-auto flex flex-col justify-between px-8 pt-24 pb-10">
-          <div className="flex flex-col gap-4">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-[#C95B2B] font-semibold">
-              Rangrezza 3.0
-            </span>
-            {NAV_LINKS.map((item, idx) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `font-display text-3xl transition-colors flex items-baseline gap-4 ${
-                    isActive ? 'text-[#C95B2B] font-semibold' : 'text-[#231812] hover:text-[#C95B2B]'
-                  }`
-                }
-              >
-                <span className="text-xs font-sans-clean text-[#1F5F4A] font-semibold">
-                  {String(idx + 1).padStart(2, '0')}
+      {/* Mobile Navigation Drawer (portaled to body so overflow/transform containers never clip it) */}
+      {mobileOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div className="fixed inset-0 z-[120] bg-[#FFF8F0] lg:hidden overflow-y-auto flex flex-col justify-between px-6 sm:px-8 pt-5 pb-10">
+            <div>
+              <div className="flex items-center justify-between pb-5 mb-5 border-b border-[#E6D6C5]">
+                <span className="text-[11px] uppercase tracking-[0.28em] text-[#C95B2B] font-bold">
+                  Rangrezza 3.0 · Menu
                 </span>
-                <span>{item.label}</span>
-              </NavLink>
-            ))}
-          </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close Menu"
+                  className="w-10 h-10 rounded-full bg-[#FFFDF9] border border-[#DFD1BE] text-[#231812] hover:bg-[#C95B2B] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-          <div className="border-t border-[#E6D6C5] pt-6 mt-6 flex flex-col gap-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                navigate('/contact');
-              }}
-              className="w-full py-3.5 bg-[#C95B2B] text-white rounded-full text-xs uppercase tracking-[0.22em] font-semibold cursor-pointer"
-            >
-              Book Your Table
-            </button>
-            <a
-              href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
-              className="flex items-center justify-center gap-2 text-xs tracking-[0.18em] text-[#5C4636]"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#1F5F4A]" />
-              {BRAND_INFO.phone}
-            </a>
-          </div>
-        </div>
-      )}
+              <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
+                {NAV_LINKS.map((item, idx) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `font-display text-2xl sm:text-3xl py-1 transition-colors flex items-baseline gap-4 ${
+                        isActive ? 'text-[#C95B2B] font-semibold' : 'text-[#231812] hover:text-[#C95B2B]'
+                      }`
+                    }
+                  >
+                    <span className="text-xs font-sans-clean text-[#1F5F4A] font-semibold">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </nav>
+            </div>
+
+            <div className="border-t border-[#E6D6C5] pt-6 mt-6 flex flex-col gap-3.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  navigate('/contact');
+                }}
+                className="w-full py-3.5 bg-[#C95B2B] text-white rounded-full text-xs uppercase tracking-[0.22em] font-semibold cursor-pointer shadow-md"
+              >
+                Book Your Table
+              </button>
+              <a
+                href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
+                className="flex items-center justify-center gap-2 text-xs tracking-[0.18em] text-[#5C4636]"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#1F5F4A]" />
+                {BRAND_INFO.phone}
+              </a>
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }

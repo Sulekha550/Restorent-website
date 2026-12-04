@@ -162,9 +162,7 @@ export default function RestaurantPage() {
                   src={cat.image}
                   alt={cat.title}
                   loading="lazy"
-                  className={`w-full h-auto object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.02] ${
-                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                  }`}
+                  className="w-full h-auto object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
             ))}

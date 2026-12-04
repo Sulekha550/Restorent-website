@@ -5,7 +5,8 @@ export const JANTA_PROCESS_STEPS = [
     headline: 'Focus on Essential, Vegetarian Nourishment',
     description:
       'Janta Fridge concentrates on everyday essentials — freshly packed vegetarian meals and staple food items prepared to help people get through their day.',
-    image: '/images/janta-grocery-basket.jpg',
+    image: '/images/gal-sandwiches.jpg',
+    imgPosition: 'object-center',
     detail: 'Vegetarian food parcels & everyday grocery essentials',
   },
   {
@@ -14,7 +15,8 @@ export const JANTA_PROCESS_STEPS = [
     headline: 'Prepared With Cleanliness Alongside Rangrezza',
     description:
       'Clean vegetarian meal boxes are cooked and packed alongside staple food items contributed by Rangrezza teams, supporters, and community volunteers.',
-    image: '/images/janta-kitchen-prep.jpg',
+    image: '/images/about-chef.jpg',
+    imgPosition: 'object-[50%_18%]',
     detail: 'Responsible cooking that channels abundance instead of waste',
   },
   {
@@ -23,7 +25,8 @@ export const JANTA_PROCESS_STEPS = [
     headline: 'Organized Ready-to-Share Food Parcels',
     description:
       'Food boxes and groceries are neatly organized and made accessible during Janta Fridge community drives in Gorakhpur so help reaches people smoothly.',
-    image: '/images/janta-packets.jpg',
+    image: '/images/rangrezza-soups-real.jpg',
+    imgPosition: 'object-center',
     detail: 'Neat parcels prepared for immediate daily pickup',
   },
   {
@@ -33,6 +36,7 @@ export const JANTA_PROCESS_STEPS = [
     description:
       'Individuals and families facing hardship can receive free vegetarian food boxes and essentials respectfully, without paperwork, conditions, or judgment.',
     image: '/images/janta-distribution.jpg',
+    imgPosition: 'object-[50%_22%]',
     detail: 'Shared face-to-face with warmth and human dignity',
   },
   {
@@ -41,7 +45,8 @@ export const JANTA_PROCESS_STEPS = [
     headline: 'Growing A Culture Of Everyday Kindness',
     description:
       'Every shared drive brings citizens, patrons, and volunteers together — showing that caring for neighbors is a responsibility anyone can join.',
-    image: '/images/janta-volunteers.jpg',
+    image: '/images/rangrezza-story-inset.jpg',
+    imgPosition: 'object-center',
     detail: 'Led with @rangrezzarestaurant & @supriya_rangrezza',
   },
 ];
@@ -103,7 +108,8 @@ export const PROVIDED_SUPPORT = [
     title: 'Free Vegetarian Meals',
     summary:
       'Clean, freshly prepared vegetarian food packets distributed free of cost so recipients can enjoy a comforting cooked meal.',
-    image: '/images/janta-packets-table.jpg',
+    image: '/images/rangrezza-indian-main.jpg',
+    imgPosition: 'object-center',
     points: ['100% Vegetarian preparation', 'Clean parcel packaging', 'Given free with dignity'],
   },
   {
@@ -112,7 +118,8 @@ export const PROVIDED_SUPPORT = [
     title: 'Essential Food Items',
     summary:
       'Practical grocery essentials and food items arranged with community help to give struggling households steady nourishment.',
-    image: '/images/janta-grocery-basket.jpg',
+    image: '/images/janta-packets.jpg',
+    imgPosition: 'object-center',
     points: ['Daily household staples', 'Grouped for practical use', 'Curated via community drives'],
   },
   {
@@ -121,7 +128,8 @@ export const PROVIDED_SUPPORT = [
     title: 'Direct Food Assistance For In-Need Families',
     summary:
       'Volunteers personally connect with families and individuals across community drives in Gorakhpur so support reaches real people directly.',
-    image: '/images/janta-distribution.jpg',
+    image: '/images/janta-family-warmth.jpg',
+    imgPosition: 'object-top',
     points: ['Zero barrier or paperwork', 'Human-first respectful service', 'Led in Gorakhpur'],
   },
 ];
@@ -160,50 +168,68 @@ export const CONTRIBUTION_WAYS = [
 export const EDITORIAL_JANTA_PHOTOS = [
   {
     id: 'jf1',
-    src: '/images/janta-distribution.jpg',
-    title: 'Community Meal & Essential Grocery Sharing',
-    subtitle: 'Respectful direct distribution with neighbors across Gorakhpur.',
-    gridClass: 'md:col-span-7 md:row-span-2',
-    shapeClass: 'rounded-[32px]',
+    code: '01',
+    category: 'Packed Meal Boxes',
+    src: '/images/janta-packets.jpg',
+    title: 'Freshly Packed Vegetarian Food Parcels',
+    subtitle: 'Dal, steamed rice, seasonal sabzi, fresh rotis, and clean staple pouches.',
+    story:
+      'Clean brown food boxes are lined up and packed alongside weighed pouches of rice, moong dal, and masoor dal so neighbors receive comforting, home-style vegetarian food right away.',
+    highlights: ['100% Vegetarian Meals', 'Clean Sealed Boxes', 'Freshly Prepared Daily'],
   },
   {
     id: 'jf2',
+    code: '02',
+    category: 'Kitchen Preparation',
     src: '/images/janta-kitchen-prep.jpg',
-    title: 'Morning Sunlit Meal Box Preparation',
-    subtitle: 'Fresh vegetarian dal, rice, sabzi & rotis packed in clean kraft boxes.',
-    gridClass: 'md:col-span-5 md:row-span-1',
-    shapeClass: 'rounded-t-[100px] rounded-b-3xl',
+    title: 'Morning Sunlit Vegetarian Kitchen Prep',
+    subtitle: 'Volunteers ladling warm yellow dal, vegetables, and fresh chapatis cleanly.',
+    story:
+      'Every morning starts with careful, hygienic vegetarian cooking — fresh dal, mixed seasonal vegetables, steamed rice, and whole-wheat rotis portioned neatly before drives begin.',
+    highlights: ['Clean Kitchen Standards', 'Nutritious Home-Style Food', 'Packed With Care'],
   },
   {
     id: 'jf3',
-    src: '/images/janta-family-warmth.jpg',
-    title: 'Serving Families & Elders With Dignity',
-    subtitle: 'Direct doorstep kindness shared warmly without barriers.',
-    gridClass: 'md:col-span-5 md:row-span-1',
-    shapeClass: 'rounded-[28px]',
+    code: '03',
+    category: 'Essential Groceries',
+    src: '/images/janta-grocery-basket.jpg',
+    title: 'Daily Grains, Lentils & Fresh Produce',
+    subtitle: 'Whole wheat, dal, rice, bananas, and fresh vegetables organized for households.',
+    story:
+      'Along with cooked boxes, Janta Fridge gathers everyday household groceries — pulses, rice, grains, potatoes, tomatoes, greens, and fresh fruit — to support families steadily.',
+    highlights: ['Practical Pantry Rations', 'Fresh Vegetables & Fruit', 'Balanced Household Support'],
   },
   {
     id: 'jf4',
-    src: '/images/janta-grocery-basket.jpg',
-    title: 'Essential Lentils, Grains & Fresh Produce',
-    subtitle: 'Nutritious vegetarian staples arranged cleanly for households.',
-    gridClass: 'md:col-span-4 md:row-span-1',
-    shapeClass: 'rounded-[30px]',
+    code: '04',
+    category: 'Gorakhpur Drives',
+    src: '/images/janta-distribution.jpg',
+    title: 'Neighborhood Meal & Ration Sharing',
+    subtitle: 'Direct community distribution across Gorakhpur courtyards without barriers.',
+    story:
+      'Volunteers set up orderly community tables in local neighborhoods so residents can collect both packed food boxes and essential grain bags calmly and respectfully.',
+    highlights: ['Open Access For All', 'Zero Paperwork Needed', 'Direct Neighborhood Reach'],
   },
   {
     id: 'jf5',
-    src: '/images/janta-packets-table.jpg',
-    title: 'Rows Of Freshly Packed Food Parcels',
-    subtitle: 'Ready vegetarian food boxes prepared before neighborhood drives.',
-    gridClass: 'md:col-span-4 md:row-span-1',
-    shapeClass: 'rounded-t-[90px] rounded-b-3xl',
+    code: '05',
+    category: 'Dignity First',
+    src: '/images/janta-family-warmth.jpg',
+    title: 'Warm Doorstep Support For Families & Elders',
+    subtitle: 'Respectful food and grocery sharing that honors every recipient.',
+    story:
+      'We believe food help should always feel welcoming and neighborly — handed personally with warmth and genuine respect for elders, mothers, and children alike.',
+    highlights: ['Respectful Service', 'Elders & Families', 'Everyday Kindness'],
   },
   {
     id: 'jf6',
+    code: '06',
+    category: 'Volunteer Team',
     src: '/images/janta-volunteers.jpg',
-    title: 'Volunteers Serving Gorakhpur Neighborhoods',
-    subtitle: 'Friendly faces ensuring everyone is welcomed without hesitation.',
-    gridClass: 'md:col-span-4 md:row-span-1',
-    shapeClass: 'rounded-[30px]',
+    title: 'Community Volunteers Serving Together',
+    subtitle: 'Local citizens and supporters bringing everyday seva onto Gorakhpur streets.',
+    story:
+      'Each drive brings together locals, patrons, and helpers smiling side by side — turning simple generosity into reliable community care across the city.',
+    highlights: ['Community-Driven Seva', 'Open Volunteering', 'Gorakhpur Unity'],
   },
 ];

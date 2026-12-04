@@ -60,6 +60,29 @@ export default function CulinaryPocketShowcase() {
   const vegRefs = useRef([]);
   const [burstCount, setBurstCount] = useState(0);
   const [spotIdx, setSpotIdx] = useState(0);
+  const [cardWidth, setCardWidth] = useState(540);
+
+  useEffect(() => {
+    const el = pocketRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      if (pocketRef.current) {
+        setCardWidth(pocketRef.current.clientWidth);
+      }
+    };
+
+    updateSize();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(updateSize);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -74,13 +97,21 @@ export default function CulinaryPocketShowcase() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
+    const isCompact = cardWidth < 460;
+    const spreadScale = isCompact ? 0.84 : 1;
+    const radiusScale = isCompact ? Math.max(0.62, Math.min(0.8, (cardWidth - 86) / 315)) : 1;
+    const maxX = Math.max(84, cardWidth / 2 - (isCompact ? 38 : 54));
+    const maxY = isCompact ? 156 : 215;
+    const floatOffset = isCompact ? 8 : 14;
+
     const ctx = gsap.context(() => {
       vegRefs.current.forEach((el, idx) => {
         if (!el) return;
         const item = POCKET_VEG[idx];
-        const rad = (item.angle * Math.PI) / 180;
-        const tx = Math.sin(rad) * item.dist;
-        const ty = -Math.cos(rad) * item.dist;
+        const rad = (item.angle * spreadScale * Math.PI) / 180;
+        const dist = item.dist * radiusScale;
+        const tx = Math.max(-maxX, Math.min(maxX, Math.sin(rad) * dist));
+        const ty = -Math.min(maxY, Math.cos(rad) * dist);
 
         gsap.fromTo(
           el,
@@ -90,14 +121,14 @@ export default function CulinaryPocketShowcase() {
             y: ty,
             scale: 1,
             opacity: 1,
-            rotation: idx % 2 === 0 ? 22 : -22,
+            rotation: idx % 2 === 0 ? 18 : -18,
             duration: 1.15,
             delay: idx * 0.08,
             ease: 'back.out(1.6)',
             onComplete: () => {
               gsap.to(el, {
-                y: ty + 14,
-                rotation: idx % 2 === 0 ? -12 : 12,
+                y: ty + floatOffset,
+                rotation: idx % 2 === 0 ? -10 : 10,
                 duration: 2.2 + idx * 0.2,
                 repeat: -1,
                 yoyo: true,
@@ -109,8 +140,13 @@ export default function CulinaryPocketShowcase() {
       });
     }, pocketRef);
 
-    return () => ctx.revert();
-  }, [burstCount]);
+    return () => {
+      vegRefs.current.forEach((el) => {
+        if (el) gsap.killTweensOf(el);
+      });
+      ctx.revert();
+    };
+  }, [burstCount, cardWidth]);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-12 md:py-16">
@@ -155,7 +191,7 @@ export default function CulinaryPocketShowcase() {
 
           {/* Center Spotlighted Floating Dish */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-72 sm:w-88 rounded-[32px] p-2.5 bg-white/10 backdrop-blur-md border border-[#E5A93B]/45 shadow-[0_30px_80px_rgba(0,0,0,0.55)] animate-image-ud">
+            <div className="relative w-full max-w-[290px] sm:max-w-[352px] rounded-[32px] p-2.5 bg-white/10 backdrop-blur-md border border-[#E5A93B]/45 shadow-[0_30px_80px_rgba(0,0,0,0.55)] animate-image-ud">
               <img
                 src={spot.image}
                 alt={spot.title}
@@ -165,7 +201,7 @@ export default function CulinaryPocketShowcase() {
           </div>
 
           {/* Right Minimalist Price & Tag */}
-          <div className="lg:col-span-3 flex lg:flex-col items-start lg:items-end justify-between gap-4">
+          <div className="lg:col-span-3 flex flex-wrap lg:flex-col items-start lg:items-end justify-between gap-4">
             <div className="lg:text-right">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] font-bold">
                 Crafted Fresh
@@ -189,12 +225,12 @@ export default function CulinaryPocketShowcase() {
           <div
             ref={pocketRef}
             onClick={() => setBurstCount((c) => c + 1)}
-            className="relative h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-[#190B0E] flex flex-col items-center justify-end pb-10 cursor-pointer shadow-2xl"
+            className="relative h-[390px] sm:h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-[#190B0E] flex flex-col items-center justify-end pb-8 sm:pb-10 cursor-pointer shadow-2xl"
           >
             {/* Warm Spotlight Cone */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 w-[320px] h-[280px] bg-gradient-to-t from-[#E5A93B]/35 via-[#E5A93B]/10 to-transparent blur-xl"
+              className="pointer-events-none absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 w-[260px] sm:w-[320px] h-[250px] sm:h-[280px] bg-gradient-to-t from-[#E5A93B]/35 via-[#E5A93B]/10 to-transparent blur-xl"
               style={{ clipPath: 'polygon(25% 100%, 75% 100%, 100% 0%, 0% 0%)' }}
             />
 
@@ -206,31 +242,31 @@ export default function CulinaryPocketShowcase() {
                   ref={(el) => {
                     vegRefs.current[idx] = el;
                   }}
-                  className="absolute w-16 h-16 rounded-2xl bg-white p-1 shadow-xl border-2 border-[#E5A93B]/60 overflow-hidden"
+                  className="absolute w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-white p-1 shadow-xl border-2 border-[#E5A93B]/60 overflow-hidden"
                 >
                   <img
                     src={v.src}
                     alt={v.label}
-                    className="w-full h-full object-cover rounded-xl img-vibrant"
+                    className="w-full h-full object-cover rounded-lg sm:rounded-xl img-vibrant"
                   />
                 </div>
               ))}
             </div>
 
             {/* Velvet Culinary Pocket */}
-            <div className="relative z-30 w-52 h-32 rounded-b-3xl rounded-t-lg bg-gradient-to-b from-[#9E1F14] to-[#6B100A] border-2 border-[#E5A93B]/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center">
-              <div className="w-full h-3 bg-[#E5A93B]/25 border-b border-[#E5A93B]/40 absolute top-0" />
-              <span className="font-display text-xl font-bold tracking-wider text-[#FFF8EE]">
+            <div className="relative z-30 w-44 h-28 sm:w-52 sm:h-32 rounded-b-3xl rounded-t-lg bg-gradient-to-b from-[#9E1F14] to-[#6B100A] border-2 border-[#E5A93B]/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center px-3 text-center">
+              <div className="w-full h-3 bg-[#E5A93B]/25 border-b border-[#E5A93B]/40 absolute top-0 left-0" />
+              <span className="font-display text-lg sm:text-xl font-bold tracking-wider text-[#FFF8EE]">
                 RANGREZZA
               </span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] mt-1">
+              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#E5A93B] mt-1">
                 Click to Burst Freshness
               </span>
             </div>
           </div>
 
           {/* Card 2: Spotlight Dish with Falling Vegetables Above */}
-          <div className="relative h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-[#160E0A] flex items-center justify-center shadow-2xl">
+          <div className="relative h-[390px] sm:h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-[#160E0A] flex items-center justify-center px-4 shadow-2xl">
             <FallingVegetablesCanvas count={12} />
 
             {/* Radial Spotlight */}
@@ -239,11 +275,11 @@ export default function CulinaryPocketShowcase() {
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,169,59,0.22)_0%,transparent_65%)]"
             />
 
-            <div className="relative z-20 w-64 sm:w-72 bg-white/10 backdrop-blur-md p-2.5 rounded-3xl border border-[#E5A93B]/40 shadow-2xl">
+            <div className="relative z-20 w-full max-w-[260px] sm:max-w-[288px] bg-white/10 backdrop-blur-md p-2.5 rounded-3xl border border-[#E5A93B]/40 shadow-2xl">
               <img
                 src="/images/dish-biryani.jpg"
                 alt="Rangrezza Special Dum Biryani"
-                className="w-full aspect-[4/3] object-cover rounded-2xl img-vibrant rotate-180-ud"
+                className="w-full aspect-[4/3] object-cover rounded-2xl img-vibrant"
               />
               <div className="pt-2.5 pb-1 px-2 flex items-center justify-between">
                 <span className="font-display text-base font-semibold text-white">

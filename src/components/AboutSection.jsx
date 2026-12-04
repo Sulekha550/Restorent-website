@@ -48,11 +48,13 @@ export default function AboutSection() {
           />
 
           <div className="mt-6 inline-flex items-center gap-3.5 bg-[#FFFDF9] px-5 py-2.5 rounded-full border border-[#DFD1BE] shadow-sm">
-            <img
-              src="/images/founder-supriya.jpg"
-              alt="Supriya Dwivedi - Founder of Rangrezza"
-              className="w-10 h-10 rounded-full object-cover object-top border border-[#B84A24] rotate-180-lr"
-            />
+            <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B84A24] shrink-0 bg-[#FFFDF9]">
+              <img
+                src="/images/E.png"
+                alt="Supriya Dwivedi - Founder of Rangrezza"
+                className="w-full h-full object-cover origin-[50%_47%] scale-[1.2] img-vibrant"
+              />
+            </div>
             <div className="text-left">
               <p className="font-display text-base font-bold text-[#1E1510] leading-none">
                 Supriya Dwivedi
