@@ -8,11 +8,11 @@ import SequentialText from './motion/SequentialText';
 import { BRAND_INFO } from '../data/restaurantData';
 
 const HOME_ROW_ONE = [
-  { src: '/images/bright-hero.jpg', title: 'Sculptural Bamboo Dining Pods', tag: 'Rangrezza 3.0' },
+  { src: '/images/bright-hero.jpg', title: 'Rangrezza Sunlit Sanctuary', tag: 'Rangrezza 3.0' },
   { src: '/images/ambience-rooftop.jpg', title: 'Ruhani Evening Terrace', tag: 'Open-Air Sky' },
   { src: '/images/hero-interior.jpg', title: 'Grand Banquet Hall', tag: 'Up To 500 Guests' },
   { src: '/images/rangrezza-dining-real.jpg', title: 'Sunlit Travertine Salon', tag: 'Arbit 30 Flagship' },
-  { src: '/images/rangrezza-pods-2.jpg', title: 'Curved Timber Sanctuaries', tag: 'Private Dining' },
+  { src: '/images/rangrezza-art-dining.jpg', title: 'Warm Architectural Dining', tag: 'Signature Interiors' },
 ];
 
 const HOME_ROW_TWO = [
@@ -178,7 +178,7 @@ export default function HeroSection({ onOpenReservation }) {
           </div>
 
           <h1 className="font-display text-5xl sm:text-6xl md:text-7xl font-medium leading-[1.02] text-[#FFF8EE]">
-            Dining, Pods{' '}
+            Fine Dining{' '}
             <span className="italic font-normal text-[#E5A93B]">&amp; Celebrations</span>
           </h1>
 
@@ -186,7 +186,7 @@ export default function HeroSection({ onOpenReservation }) {
             as="p"
             immediate
             delay={0.25}
-            text="Sculptural bamboo dining pods, copper-handi Awadhi biryanis, open-air rooftop lanterns, and 500-guest gala halls at Arbit 30, Gorakhpur."
+            text="Authentic Awadhi dum biryanis, live-charcoal tandoors, open-air rooftop evenings, and 500-guest gala halls across Gorakhpur."
             className="mt-4 text-sm sm:text-base text-[#EEDCC8]/90 leading-relaxed max-w-lg mx-auto"
           />
 
