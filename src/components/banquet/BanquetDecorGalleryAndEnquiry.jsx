@@ -195,9 +195,7 @@ export function WhyChooseBanquetSection() {
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                  }`}
+                  className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#2A0C14]/90 text-[#E5A93B] text-[10px] font-bold tracking-[0.2em]">
                   {item.code}

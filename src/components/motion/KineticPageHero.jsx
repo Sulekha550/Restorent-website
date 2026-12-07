@@ -9,7 +9,11 @@ import SequentialText from './SequentialText';
  * animated architecture alongside shared parallax, canvas particles,
  * counter-gliding filmstrips, and interactive showcase.
  */
-function VariantGeometry({ variant, accentColor, secondaryAccent }) {
+function VariantGeometry() {
+  return null;
+}
+
+function LegacyVariantGeometry({ variant, accentColor, secondaryAccent }) {
   if (variant === 'chandelier') {
     return (
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[1]">

@@ -713,12 +713,12 @@ export default function AboutPage() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="p-4 rounded-2xl bg-white/[0.05] border border-[#E5A93B]/25"
+                  className="p-4 rounded-2xl bg-white/[0.05] border border-[#E5A93B]/25 min-w-0"
                 >
                   <span className="text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold block">
                     {item.label}
                   </span>
-                  <p className="font-display text-lg font-medium text-white mt-1">
+                  <p className="font-display text-base sm:text-[15px] xl:text-base font-medium text-white mt-1 break-words">
                     {item.value}
                   </p>
                 </div>

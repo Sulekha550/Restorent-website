@@ -182,9 +182,7 @@ export function CelebrationsSection({ onSelectPurpose }) {
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                  }`}
+                  className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
 
@@ -217,6 +215,7 @@ export function CelebrationsSection({ onSelectPurpose }) {
 
 export function EditorialGallerySection() {
   const [filter, setFilter] = useState('All');
+  const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
   const visibleItems =
@@ -224,18 +223,20 @@ export function EditorialGallerySection() {
       ? EDITORIAL_GALLERY
       : EDITORIAL_GALLERY.filter((item) => item.category === filter);
 
+  const safeIdx = activeIdx < visibleItems.length ? activeIdx : 0;
+  const featured = visibleItems[safeIdx] || visibleItems[0];
   const openItem = lightboxIdx !== null ? visibleItems[lightboxIdx] : null;
 
   return (
-    <section id="neurons-gallery" className="relative py-16 md:py-24 bg-[#16080B] text-white">
+    <section id="neurons-gallery" className="relative py-14 md:py-20 bg-[#16080B] text-white">
       <RestaurantVibeBackground variant="burgundy" dark />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div>
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
               07 · Visual Story Gallery
             </span>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl font-semibold text-white">
+            <h2 className="mt-2.5 font-display text-4xl sm:text-5xl font-semibold text-white">
               Moments Inside <span className="italic font-normal text-[#E5A93B]">Neurons</span>
             </h2>
           </div>
@@ -249,6 +250,7 @@ export function EditorialGallerySection() {
                   type="button"
                   onClick={() => {
                     setFilter(cat);
+                    setActiveIdx(0);
                     setLightboxIdx(null);
                   }}
                   className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer border ${
@@ -264,50 +266,118 @@ export function EditorialGallerySection() {
           </div>
         </div>
 
-        {/* Asymmetrical Bento Masonry Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[220px] sm:auto-rows-[240px]"
-        >
-          <AnimatePresence mode="popLayout">
-            {visibleItems.map((item, idx) => (
-              <motion.button
-                layout
-                key={item.id}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4 }}
-                className={`group relative rounded-2xl overflow-hidden border border-[#E5A93B]/25 hover:border-[#E5A93B] bg-[#240C12] text-left cursor-pointer ${
-                  filter === 'All' ? item.span : 'md:col-span-2 md:row-span-1'
-                }`}
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-ud-delayed' : 'rotate-180-lr-delayed'
-                  }`}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                <div className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Maximize2 className="w-4 h-4 text-[#E5A93B]" />
-                </div>
-                <div className="absolute bottom-3.5 left-4 right-4">
-                  <span className="text-[9px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold block">
-                    {item.category}
-                  </span>
-                  <p className="font-display text-base sm:text-lg text-white font-medium truncate">
-                    {item.title}
+        {/* Clean Split Gallery: Featured Moment + Uniform Thumbnail Grid (Zero Gaps, No 180° Rotation) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left: Interactive Featured Frame */}
+          {featured && (
+            <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-[#E5A93B]/30 bg-[#220B11] shadow-2xl flex flex-col justify-between">
+              <div className="relative aspect-[4/3] bg-[#120508] overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={featured.image}
+                    src={featured.image}
+                    alt={featured.title}
+                    initial={{ opacity: 0.35, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.3 }}
+                    transition={{ duration: 0.45 }}
+                    className="w-full h-full object-cover img-vibrant"
+                  />
+                </AnimatePresence>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#220B11] via-transparent to-black/25" />
+
+                <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#16080B]/85 border border-[#E5A93B]/45 text-[10px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
+                  {featured.category}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(safeIdx)}
+                  aria-label="Open fullscreen view"
+                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#16080B]/80 hover:bg-[#E5A93B] hover:text-[#16080B] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-6 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                    {featured.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#EEDCC8]/85 leading-relaxed">
+                    {featured.caption}
                   </p>
                 </div>
-              </motion.button>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+
+                {visibleItems.length > 1 && (
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveIdx((prev) => (prev - 1 + visibleItems.length) % visibleItems.length)
+                      }
+                      aria-label="Previous moment"
+                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#E5A93B] hover:text-[#16080B] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveIdx((prev) => (prev + 1) % visibleItems.length)}
+                      aria-label="Next moment"
+                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#E5A93B] hover:text-[#16080B] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Right: Uniform Thumbnail Selector Grid */}
+          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3 content-start">
+            {visibleItems.map((item, idx) => {
+              const isSelected = idx === safeIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    if (isSelected) {
+                      setLightboxIdx(idx);
+                    } else {
+                      setActiveIdx(idx);
+                    }
+                  }}
+                  className={`group relative rounded-2xl overflow-hidden border text-left transition-all cursor-pointer aspect-[4/3] ${
+                    isSelected
+                      ? 'border-[#E5A93B] ring-2 ring-[#E5A93B]/60 shadow-xl'
+                      : 'border-white/15 bg-[#240C12] opacity-85 hover:opacity-100 hover:border-[#E5A93B]/60'
+                  }`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                  <div className="absolute bottom-2.5 left-3 right-3">
+                    <span className="text-[9px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold block">
+                      {item.category}
+                    </span>
+                    <p className="font-display text-xs sm:text-sm text-white font-medium truncate">
+                      {item.title}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Full-Screen Editorial Lightbox */}

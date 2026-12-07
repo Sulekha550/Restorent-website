@@ -52,12 +52,7 @@ export default function BanquetAndRooftopSection({ onOpenReservation }) {
       id="banquet"
       className="relative overflow-hidden bg-gradient-to-br from-[#EFE2FF] via-[#E7D5FE] to-[#F5EAFF] text-[#221833] py-12 md:py-16"
     >
-      {/* Animated Moroccan Star-Tile Pattern + Floating Orbs + Restaurant Vibes */}
-      <div className="absolute inset-0 bg-moroccan-stars opacity-60 animate-bg-drift pointer-events-none" />
-      <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-[#7C4DFF]/18 blur-3xl animate-float-orb pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-[#E5A93B]/25 blur-3xl animate-float-orb-reverse pointer-events-none" />
       <RestaurantVibeBackground variant="lavender" />
-      <FloatingFoodLayer />
 
       <div className="relative z-10 max-w-[1380px] mx-auto px-6 md:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

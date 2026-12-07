@@ -74,31 +74,5 @@ export function BanquetWordReveal({
  * Subtle animated golden chandelier concentric aura for banquet sections.
  */
 export function ChandelierLightBackdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[1]">
-      <motion.div
-        animate={{ scale: [0.95, 1.05, 0.95], opacity: [0.2, 0.38, 0.2] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-36 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full border border-dashed border-[#E5A93B]/45"
-      />
-      <motion.div
-        animate={{ scale: [1.05, 0.96, 1.05], opacity: [0.14, 0.28, 0.14] }}
-        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-52 left-1/2 -translate-x-1/2 w-[820px] h-[820px] rounded-full border border-[#E5A93B]/30"
-      />
-      {[12, 26, 74, 88].map((leftPct, i) => (
-        <motion.div
-          key={leftPct}
-          animate={{ rotate: i % 2 === 0 ? [-1.2, 1.2, -1.2] : [1.2, -1.2, 1.2] }}
-          transition={{ duration: 7 + i, repeat: Infinity, ease: 'easeInOut' }}
-          style={{
-            left: `${leftPct}%`,
-            transformOrigin: 'top center',
-            background: 'linear-gradient(to bottom, rgba(229,169,59,0.35), transparent)',
-          }}
-          className="hidden sm:block absolute top-0 w-px h-[58%]"
-        />
-      ))}
-    </div>
-  );
+  return null;
 }

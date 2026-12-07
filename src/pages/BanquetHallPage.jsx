@@ -1,22 +1,12 @@
 import React, { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { BanquetHero } from '../components/banquet/BanquetIntroAndVenue';
 import {
-  BanquetHero,
-  ExploreVenueSpacesSection,
-  WhatIsBanquetSection,
-} from '../components/banquet/BanquetIntroAndVenue';
-import {
-  BookingJourneySection,
-  CelebrationEventsSection,
-} from '../components/banquet/BanquetEventsAndBooking';
-import {
-  BanquetEnquirySection,
-  BanquetFinalBanner,
-  BanquetLocationSection,
-  BanquetMasonryGallerySection,
-  DecorExperienceSection,
-  WhyChooseBanquetSection,
-} from '../components/banquet/BanquetDecorGalleryAndEnquiry';
+  BanquetBookingAndEnquirySection,
+  BanquetCelebrationsSection,
+  BanquetDecorGallerySection,
+  BanquetSpacesOverviewSection,
+} from '../components/banquet/BanquetStorySections';
 
 export default function BanquetHallPage() {
   const [selectedEventType, setSelectedEventType] = useState('Marriage & Wedding');
@@ -32,16 +22,10 @@ export default function BanquetHallPage() {
     <MotionConfig reducedMotion="user">
       <div className="bg-[#120A07] text-[#FAF5EB] overflow-x-clip">
         <BanquetHero onPlanClick={() => scrollToEnquiry('Marriage & Wedding')} />
-        <WhatIsBanquetSection />
-        <ExploreVenueSpacesSection />
-        <CelebrationEventsSection onPlanEvent={scrollToEnquiry} />
-        <BookingJourneySection />
-        <DecorExperienceSection />
-        <WhyChooseBanquetSection />
-        <BanquetMasonryGallerySection />
-        <BanquetLocationSection />
-        <BanquetEnquirySection preselectedEvent={selectedEventType} />
-        <BanquetFinalBanner onEnquireClick={() => scrollToEnquiry()} />
+        <BanquetSpacesOverviewSection />
+        <BanquetCelebrationsSection onPlanEvent={scrollToEnquiry} />
+        <BanquetDecorGallerySection />
+        <BanquetBookingAndEnquirySection preselectedEvent={selectedEventType} />
       </div>
     </MotionConfig>
   );

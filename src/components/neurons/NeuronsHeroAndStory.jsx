@@ -107,21 +107,7 @@ export function NeuronsHero() {
         }}
       />
 
-      {/* Ambient Floating Gradient Lights */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: ['-12%', '12%', '-12%'], y: ['-8%', '8%', '-8%'] }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-20 -left-24 w-[460px] h-[460px] rounded-full blur-[110px]"
-        style={{ background: 'radial-gradient(circle, rgba(229,169,59,0.22), transparent 70%)' }}
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: ['10%', '-10%', '10%'], y: ['8%', '-8%', '8%'] }}
-        transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute bottom-10 -right-24 w-[480px] h-[480px] rounded-full blur-[120px]"
-        style={{ background: 'radial-gradient(circle, rgba(158,31,54,0.34), transparent 70%)' }}
-      />
+      {/* Clean Editorial Backdrop (No AI orbs) */}
 
       {/* Animated Particle Light Network */}
       <div className="pointer-events-none absolute inset-0 z-[1] opacity-85">
@@ -439,9 +425,7 @@ export function WhatCanYouDoSection() {
                     src={card.image}
                     alt={card.title}
                     loading="lazy"
-                    className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                      idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                    }`}
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#220B11] via-transparent to-black/25" />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#16070B]/85 backdrop-blur-sm border border-[#E5A93B]/40 text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">

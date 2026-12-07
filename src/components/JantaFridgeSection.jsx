@@ -18,10 +18,6 @@ export default function JantaFridgeSection() {
       id="janta-fridge"
       className="relative overflow-hidden bg-[#E4F6F4] text-[#112A28] py-12 md:py-16"
     >
-      {/* Aqua Wave Pattern + Floating Orbs + Restaurant Vibes */}
-      <div className="absolute inset-0 bg-aqua-waves animate-bg-wave pointer-events-none" />
-      <div className="absolute top-12 left-12 w-80 h-80 rounded-full bg-[#0D9488]/15 blur-3xl animate-float-orb pointer-events-none" />
-      <div className="absolute bottom-12 right-12 w-80 h-80 rounded-full bg-[#C95B2B]/12 blur-3xl animate-float-orb-reverse pointer-events-none" />
       <RestaurantVibeBackground variant="emerald" />
 
       <div className="relative z-10 max-w-[1380px] mx-auto px-6 md:px-14">

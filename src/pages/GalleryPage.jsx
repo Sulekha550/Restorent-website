@@ -115,29 +115,10 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        {/* Background Layer 2: Living Neuron Network (fires an intro burst on load/reload) */}
-        <div className="pointer-events-none absolute inset-0 z-[1]">
-          <NeuronNetworkCanvas />
-        </div>
-
-        {/* Background Layer 3: Drifting Architectural Lattice + Warm Atmospheric Lighting */}
+        {/* Background Layer 2: Warm Architectural Vignette */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(27,18,14,0.82)_0%,rgba(27,18,14,0.45)_55%,rgba(27,18,14,0.85)_100%)]"
-        />
-
-        {/* Subtle Moving Ambient Warm Lighting Orbs */}
-        <motion.div
-          aria-hidden="true"
-          animate={{ x: ['-15%', '15%', '-15%'], y: ['-10%', '12%', '-10%'] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute top-1/4 left-1/4 w-[420px] h-[420px] rounded-full bg-[#C95B2B]/20 blur-[110px]"
-        />
-        <motion.div
-          aria-hidden="true"
-          animate={{ x: ['15%', '-15%', '15%'], y: ['10%', '-12%', '10%'] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute bottom-1/4 right-1/4 w-[420px] h-[420px] rounded-full bg-[#E5A93B]/18 blur-[110px]"
         />
 
         {/* Animated Architectural Corner Hairlines */}

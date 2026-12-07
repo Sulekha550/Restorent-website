@@ -1,25 +1,11 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { AMBIENCE_GALLERY } from '../data/restaurantData';
-import FoodPhysicsCanvas from './motion/FoodPhysicsCanvas';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function AmbienceSection() {
-  const stageRef = useRef(null);
   const [selected, setSelected] = useState(null);
-  const [burstSignal, setBurstSignal] = useState(0);
-  const [clickPoint, setClickPoint] = useState(null);
-
-  const handleStageClick = (e) => {
-    const rect = stageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setClickPoint({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-    setBurstSignal((s) => s + 1);
-  };
 
   return (
     <section
@@ -27,28 +13,8 @@ export default function AmbienceSection() {
       className="relative overflow-hidden bg-[#FFF9F0] text-[#231812] py-12 md:py-16"
     >
       <RestaurantVibeBackground variant="royal" />
-      {/* Warm dark ambient glows */}
-      <div className="absolute top-0 left-0 w-[600px] h-[400px] rounded-full bg-[#C95B2B]/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[350px] rounded-full bg-[#D4AF37]/8 blur-[100px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] rounded-full bg-[#1F5F4A]/6 blur-[150px] pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-14">
-
-        {/* Dedicated Interactive Square Food Stage (Not in background) */}
-        <div
-          ref={stageRef}
-          onClick={handleStageClick}
-          className="relative h-[480px] sm:h-[600px] w-full rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-br from-[#1A130D] via-[#120D09] to-[#1D1510] shadow-2xl mb-14 cursor-pointer"
-        >
-          <FoodPhysicsCanvas
-            mode="unified"
-            burstSignal={burstSignal}
-            clickPoint={clickPoint}
-          />
-          <div className="absolute bottom-4 left-5 z-20 pointer-events-none inline-flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#EEDCC8]">
-            <span>Interactive Dish Stage · Click to Converge</span>
-          </div>
-        </div>
 
         {/* Clean 3-Column Image-Only Grid (Explore Every Category style) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

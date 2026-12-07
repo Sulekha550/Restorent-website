@@ -1,20 +1,12 @@
 import React, { useState } from 'react';
+import { JantaIntroHero } from '../components/janta/JantaSectionsIntro';
 import {
-  HowItWorksSection,
-  JantaIntroHero,
-  WhyStartedSection,
-} from '../components/janta/JantaSectionsIntro';
-import {
-  BehindJantaSection,
-  WhatIsProvidedSection,
-} from '../components/janta/JantaSectionsMiddle';
-import {
-  ContributeSection,
-  ImpactSection,
-  JantaParticipationSection,
-  MissionAndVisionSection,
-  PhotographicJourneySection,
-} from '../components/janta/JantaSectionsImpact';
+  FoundersVisionSection,
+  ImpactAndCommunitySection,
+  JantaInActionSection,
+  WhatIsJantaFridgeSection,
+  WhyWeStartedSection,
+} from '../components/janta/JantaStorySections';
 
 export default function JantaFridgePage() {
   const [selectedInterest, setSelectedInterest] = useState('Contribute Vegetarian Food Items');
@@ -29,15 +21,14 @@ export default function JantaFridgePage() {
   return (
     <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
       <JantaIntroHero onJumpParticipate={() => scrollToParticipate('General Janta Fridge Enquiry')} />
-      <WhyStartedSection />
-      <HowItWorksSection />
-      <WhatIsProvidedSection />
-      <BehindJantaSection />
-      <ImpactSection />
-      <ContributeSection onSelectContribution={scrollToParticipate} />
-      <PhotographicJourneySection />
-      <MissionAndVisionSection />
-      <JantaParticipationSection preselectedInterest={selectedInterest} />
+      <WhatIsJantaFridgeSection />
+      <FoundersVisionSection />
+      <WhyWeStartedSection />
+      <JantaInActionSection />
+      <ImpactAndCommunitySection
+        selectedInterest={selectedInterest}
+        onSelectInterest={setSelectedInterest}
+      />
     </div>
   );
 }
