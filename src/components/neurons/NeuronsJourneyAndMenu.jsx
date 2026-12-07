@@ -173,17 +173,17 @@ export function FoodAndBeverageSections() {
               className="lg:col-span-6 relative"
             >
               <div className="bg-[#FFFDF9] p-3 sm:p-4 rounded-[32px] border border-[#DFD1BE] shadow-2xl">
-                <div className="relative aspect-[4/3.6] rounded-[24px] overflow-hidden bg-[#1E1510]">
+                <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden bg-[#1E1510]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentFood.image}
                       src={currentFood.image}
                       alt={currentFood.name}
-                      initial={{ opacity: 0.35, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0.35 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0.25 }}
-                      transition={{ duration: 0.6 }}
-                      className="w-full h-full object-cover img-vibrant"
+                      transition={{ duration: 0.5 }}
+                      className="w-full h-full object-cover object-center img-vibrant"
                     />
                   </AnimatePresence>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -325,14 +325,12 @@ export function FoodAndBeverageSections() {
                 transition={{ duration: 0.65, delay: idx * 0.12 }}
                 className="group rounded-[28px] overflow-hidden bg-[#240C12] border border-[#E5A93B]/30 shadow-2xl grid grid-cols-1 sm:grid-cols-12"
               >
-                <div className="sm:col-span-5 relative aspect-[4/3] sm:aspect-auto overflow-hidden">
+                <div className="sm:col-span-5 relative aspect-[4/3] self-center sm:m-3 sm:rounded-2xl overflow-hidden bg-[#16070B]">
                   <img
                     src={cat.image}
                     alt={cat.title}
                     loading="lazy"
-                    className={`w-full h-full object-cover img-vibrant group-hover:scale-105 transition-transform duration-700 ${
-                      idx % 2 === 0 ? 'rotate-180-lr' : ''
-                    }`}
+                    className="w-full h-full object-cover object-center img-vibrant group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
                 <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">

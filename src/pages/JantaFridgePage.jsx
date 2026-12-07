@@ -3,10 +3,10 @@ import { JantaIntroHero } from '../components/janta/JantaSectionsIntro';
 import {
   FoundersVisionSection,
   ImpactAndCommunitySection,
-  JantaInActionSection,
   WhatIsJantaFridgeSection,
   WhyWeStartedSection,
 } from '../components/janta/JantaStorySections';
+import JantaRealImpactGallery from '../components/janta/JantaRealImpactGallery';
 
 export default function JantaFridgePage() {
   const [selectedInterest, setSelectedInterest] = useState('Contribute Vegetarian Food Items');
@@ -24,7 +24,7 @@ export default function JantaFridgePage() {
       <WhatIsJantaFridgeSection />
       <FoundersVisionSection />
       <WhyWeStartedSection />
-      <JantaInActionSection />
+      <JantaRealImpactGallery />
       <ImpactAndCommunitySection
         selectedInterest={selectedInterest}
         onSelectInterest={setSelectedInterest}

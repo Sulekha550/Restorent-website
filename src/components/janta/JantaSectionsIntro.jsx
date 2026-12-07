@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowDown,
   ChevronLeft,
@@ -38,6 +38,8 @@ export function JantaIntroHero({ onJumpParticipate }) {
   const mouseY = useMotionValue(0);
   const parallaxX = useSpring(mouseX, { stiffness: 45, damping: 18 });
   const parallaxY = useSpring(mouseY, { stiffness: 45, damping: 18 });
+  const bgTiltY = useTransform(parallaxX, [-18, 18], [3, -3]);
+  const bgTiltX = useTransform(parallaxY, [-12, 12], [-2.5, 2.5]);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -61,24 +63,31 @@ export function JantaIntroHero({ onJumpParticipate }) {
         mouseX.set(0);
         mouseY.set(0);
       }}
+      style={{ perspective: 1400 }}
       className="relative min-h-screen w-full overflow-hidden bg-[#21110D] text-[#FFFDF9] flex flex-col justify-between pt-24 pb-8"
     >
-      {/* Full-Bleed Crossfading Humanitarian Photography */}
+      {/* Full-Bleed Crossfading Humanitarian Photography with Subtle 3D Depth Tilt */}
       <motion.div
-        style={{ x: parallaxX, y: parallaxY }}
-        animate={{ scale: [1, 1.06, 1] }}
+        style={{
+          x: parallaxX,
+          y: parallaxY,
+          rotateY: bgTiltY,
+          rotateX: bgTiltX,
+          transformStyle: 'preserve-3d',
+        }}
+        animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -inset-4"
+        className="pointer-events-none absolute -inset-6"
       >
         <AnimatePresence mode="wait">
           <motion.img
             key={scene.src}
             src={scene.src}
             alt={scene.caption}
-            initial={{ scale: 1.07, opacity: 0.4 }}
-            animate={{ scale: 1, opacity: 0.78 }}
-            exit={{ opacity: 0.3 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ scale: 1.06, opacity: 0.45 }}
+            animate={{ scale: 1, opacity: 0.8 }}
+            exit={{ opacity: 0.35 }}
+            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
             className="w-full h-full object-cover img-vibrant"
           />
         </AnimatePresence>
@@ -90,7 +99,7 @@ export function JantaIntroHero({ onJumpParticipate }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(33,17,13,0.74) 0%, rgba(42,13,20,0.48) 50%, rgba(24,12,10,0.92) 100%)',
+            'linear-gradient(to bottom, rgba(33,17,13,0.72) 0%, rgba(42,13,20,0.46) 50%, rgba(24,12,10,0.9) 100%)',
         }}
       />
 
@@ -107,9 +116,17 @@ export function JantaIntroHero({ onJumpParticipate }) {
         />
       </div>
 
-      {/* Gentle Floating Visual Story Plaques */}
+      {/* Subtle 3D Floating Concentric Brass Halo Behind Content */}
       <motion.div
-        animate={{ y: [-6, 6, -6] }}
+        aria-hidden="true"
+        animate={{ rotateZ: [0, 360] }}
+        transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] rounded-full border border-[#E5A93B]/15 z-[1]"
+      />
+
+      {/* Gentle Floating 3D-Tilted Visual Story Plaques */}
+      <motion.div
+        animate={{ y: [-6, 6, -6], rotateY: [-6, 6, -6] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
         className="hidden xl:flex items-center gap-3 absolute top-32 left-10 z-10 bg-[#FAF6EE]/95 text-[#1E1510] p-2.5 pr-4 rounded-2xl border border-[#DFD1BE] shadow-2xl max-w-[230px]"
       >
@@ -127,7 +144,7 @@ export function JantaIntroHero({ onJumpParticipate }) {
       </motion.div>
 
       <motion.div
-        animate={{ y: [6, -6, 6] }}
+        animate={{ y: [6, -6, 6], rotateY: [6, -6, 6] }}
         transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
         className="hidden xl:flex items-center gap-3 absolute bottom-24 right-10 z-10 bg-[#FAF6EE]/95 text-[#1E1510] p-2.5 pr-4 rounded-2xl border border-[#DFD1BE] shadow-2xl max-w-[240px]"
       >

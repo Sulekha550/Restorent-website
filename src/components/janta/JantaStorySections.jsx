@@ -39,7 +39,7 @@ const WHAT_IS_TABS = [
     badge: 'Community Sharing Station',
     title: 'Open Neighborhood Janta Fridge',
     summary:
-      'Think of Janta Fridge as a welcoming community refrigerator and sharing table — stocked with sealed vegetarian meal boxes and fresh fruit so anyone hungry can take food freely with dignity.',
+      'A clean, accessible community refrigerator right outside Rangrezza — stocked with sealed vegetarian meal parcels and fresh fruit so anyone in need can take a meal respectfully.',
     image: '/images/janta-fridge-unit.jpg',
     points: ['Open access for all', 'Zero paperwork or barriers', 'Cleanly maintained daily'],
     icon: Utensils,
@@ -49,7 +49,7 @@ const WHAT_IS_TABS = [
     badge: 'Cooked Fresh Daily',
     title: 'Wholesome Vegetarian Nourishment',
     summary:
-      'Clean, freshly cooked vegetarian meals — saffron rice, paneer, dal, and fresh breads — prepared hygienically for anyone who needs a warm meal.',
+      'Nutritious, home-style vegetarian meals — steamed rice, dal, seasonal sabzi, and fresh rotis — packed hygienically every day with the same care we serve our guests.',
     image: '/images/bright-feast.jpg',
     points: ['100% Vegetarian preparation', 'Freshly cooked daily', 'Zero cost or conditions'],
     icon: Leaf,
@@ -59,7 +59,7 @@ const WHAT_IS_TABS = [
     badge: 'Household Essentials',
     title: 'Everyday Grains & Staples',
     summary:
-      'Alongside cooked food boxes, essential dry rations — rice, lentils, wheat, and fresh produce — are shared with struggling families across Gorakhpur.',
+      'Beyond cooked meals, essential dry rations — rice, lentils, flour, and fresh produce — help support families across Gorakhpur through difficult weeks.',
     image: '/images/janta-grocery-basket.jpg',
     points: ['Dal, rice & wheat staples', 'Fresh fruits & vegetables', 'Supports entire households'],
     icon: Package,
@@ -96,7 +96,7 @@ export function WhatIsJantaFridgeSection() {
           <div className="lg:col-span-5">
             <SequentialText
               as="p"
-              text="Think of Janta Fridge as a shared neighborhood table. Freshly cooked vegetarian meal parcels and daily groceries are organized with community support so anyone going through a difficult day can receive food freely — with zero paperwork or hesitation."
+              text="Janta Fridge works like a warm neighborhood sharing station — stocked daily with freshly cooked vegetarian meal boxes and essential groceries so anyone facing a tough day can take food freely, without hesitation or paperwork."
               cursorClassName="bg-[#1F5F4A]"
               className="text-sm sm:text-base text-[#4E3D31] leading-relaxed"
             />
@@ -182,7 +182,7 @@ export function WhatIsJantaFridgeSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.25 }}
                     transition={{ duration: 0.55 }}
-                    className="w-full h-full object-cover img-vibrant"
+                    className="w-full h-full object-cover object-top img-vibrant"
                   />
                 </AnimatePresence>
               </div>
@@ -392,22 +392,22 @@ export function FoundersVisionSection() {
    -------------------------------------------------------------------------- */
 const PROBLEM_PILLARS = [
   {
-    code: '01 · THE GAP',
-    title: 'Abundance Beside Scarcity',
-    desc: 'Across cities every evening, edible food goes unused while daily earners and struggling families silently skip warm meals.',
-    image: '/images/janta-surplus-kitchen.jpg',
+    code: '01 · SHARING OUTSIDE',
+    title: 'Direct Community Tables At Rangrezza',
+    desc: 'Instead of letting good resources sit idle, Supriya Dwivedi and our team organize open distribution tables right outside Rangrezza with fresh packets and essentials.',
+    image: '/images/i11.jpg',
   },
   {
-    code: '02 · HUNGER',
-    title: 'Meals Should Never Be A Luxury',
-    desc: 'Unexpected hardship or low daily wages often force households to compromise on basic staples and warm cooked nourishment.',
-    image: '/images/janta-hunger-gap.jpg',
+    code: '02 · YOUNG SMILES',
+    title: 'Nourishing Care For Every Child',
+    desc: 'No child or young family should feel left behind; every snack and meal parcel shared at Janta Fridge brings comfort and a genuine smile.',
+    image: '/images/i12.jpg',
   },
   {
-    code: '03 · THE BRIDGE',
-    title: 'Channeling Care Into Daily Parcels',
-    desc: 'By organizing surplus effort and fresh kitchen preparation into clean packets, generosity prevents waste while feeding real neighbors.',
-    image: '/images/janta-bridge-care.jpg',
+    code: '03 · ELDER DIGNITY',
+    title: 'Respectful Support For Hardworking Elders',
+    desc: 'Elders, daily-wage earners, and families are served directly with warmth and complete respect — turning community care into everyday nourishment.',
+    image: '/images/i13.jpg',
   },
 ];
 
@@ -466,15 +466,15 @@ export function WhyWeStartedSection() {
                 idx === 1 ? 'sm:ml-8' : ''
               }`}
             >
-              <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:h-full min-h-[200px] overflow-hidden">
+              <div className="sm:col-span-4 h-44 sm:h-48 m-3 rounded-2xl overflow-hidden bg-[#F4EAE0]">
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full h-full object-cover img-vibrant"
+                  className="w-full h-full object-cover object-top img-vibrant"
                 />
               </div>
-              <div className="sm:col-span-7 p-6 sm:p-7">
+              <div className="sm:col-span-8 p-5 sm:p-6">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-[#B84A24] font-bold block">
                   {item.code}
                 </span>
@@ -726,80 +726,7 @@ export function ImpactAndCommunitySection({ selectedInterest, onSelectInterest }
     >
       <RestaurantVibeBackground variant="concierge" dark />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-14">
-        {/* Part A: Factual Impact Metrics + Awareness Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
-              <Heart className="w-3.5 h-3.5" />
-              <span>05 · Our Impact &amp; Community</span>
-            </span>
-
-            <WordReveal
-              as="h2"
-              text="Small Acts Of Kindness Create Lasting Dignity."
-              stagger={0.045}
-              className="font-display text-4xl sm:text-5xl font-semibold text-white leading-[1.08]"
-            />
-
-            <p className="text-sm sm:text-base text-[#EEDCC8]/85 leading-relaxed">
-              From reducing avoidable food waste to inspiring everyday citizens to share vegetarian meals and groceries, Janta Fridge turns simple compassion into a movement across Gorakhpur.
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              {[
-                { val: '91+', label: 'Community Drives' },
-                { val: '100%', label: 'Vegetarian Meals' },
-                { val: 'Zero', label: 'Paperwork Needed' },
-                { val: 'Daily', label: 'Gorakhpur Care' },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl bg-white/[0.06] border border-white/15 p-4 text-center"
-                >
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#E5A93B]">
-                    <AnimatedCounter value={stat.val} />
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#EEDCC8]/80 mt-1">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Dual Photographic Community & Hospitality Framing */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="rounded-3xl overflow-hidden border border-[#E5A93B]/35 bg-[#2A0E15] p-2 shadow-xl">
-              <div className="aspect-[4/4.2] rounded-2xl overflow-hidden">
-                <img
-                  src="/images/janta-impact-smiles.jpg"
-                  alt="Families, elders, and volunteers sharing vegetarian meals in community courtyard"
-                  loading="lazy"
-                  className="w-full h-full object-cover img-vibrant"
-                />
-              </div>
-              <p className="pt-3 pb-1 px-2 text-xs text-[#EEDCC8]/90 font-medium">
-                Community unity &amp; dignified sharing
-              </p>
-            </div>
-
-            <div className="mt-6 rounded-3xl overflow-hidden border border-[#E5A93B]/35 bg-[#2A0E15] p-2 shadow-xl">
-              <div className="aspect-[4/4.2] rounded-2xl overflow-hidden">
-                <img
-                  src="/images/rangrezza-indian-main.jpg"
-                  alt="Wholesome vegetarian food crafted by Rangrezza kitchens"
-                  loading="lazy"
-                  className="w-full h-full object-cover img-vibrant"
-                />
-              </div>
-              <p className="pt-3 pb-1 px-2 text-xs text-[#EEDCC8]/90 font-medium">
-                100% Vegetarian care from Rangrezza
-              </p>
-            </div>
-          </div>
-        </div>
-
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-12">
         {/* Part B: 4 Contribution Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {CONTRIBUTION_WAYS.map((way) => (

@@ -78,17 +78,17 @@ export function AtmosphereParallaxSection() {
 
         {/* Cinematic Parallax Visual Frame */}
         <div className="relative rounded-[32px] overflow-hidden border border-[#E5A93B]/30 bg-[#1B080B] shadow-2xl min-h-[380px] sm:min-h-[480px] flex items-end">
-          <motion.div style={{ y: bgY }} className="pointer-events-none absolute -inset-6">
+          <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0">
             <AnimatePresence mode="wait">
               <motion.img
                 key={scene.image}
                 src={scene.image}
                 alt={scene.title}
-                initial={{ opacity: 0.35, scale: 1.06 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0.35 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0.25 }}
-                transition={{ duration: 0.8 }}
-                className="w-full h-full object-cover img-vibrant"
+                transition={{ duration: 0.7 }}
+                className="w-full h-full object-cover object-center img-vibrant"
               />
             </AnimatePresence>
           </motion.div>
@@ -271,17 +271,17 @@ export function EditorialGallerySection() {
           {/* Left: Interactive Featured Frame */}
           {featured && (
             <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-[#E5A93B]/30 bg-[#220B11] shadow-2xl flex flex-col justify-between">
-              <div className="relative aspect-[4/3] bg-[#120508] overflow-hidden">
+              <div className="relative aspect-[16/10] bg-[#120508] overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={featured.image}
                     src={featured.image}
                     alt={featured.title}
-                    initial={{ opacity: 0.35, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0.35 }}
+                    animate={{ opacity: 1 }}
                     exit={{ opacity: 0.3 }}
                     transition={{ duration: 0.45 }}
-                    className="w-full h-full object-cover img-vibrant"
+                    className="w-full h-full object-cover object-center img-vibrant"
                   />
                 </AnimatePresence>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#220B11] via-transparent to-black/25" />

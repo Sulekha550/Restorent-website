@@ -6,7 +6,7 @@ import EditorialTicker from '../components/EditorialTicker';
 import AboutSection from '../components/AboutSection';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
-import CinematicImageSlider from '../components/motion/CinematicImageSlider';
+import Scroll3DFolioShowcase from '../components/motion/Scroll3DFolioShowcase';
 import ExperienceSection from '../components/ExperienceSection';
 import FounderSection from '../components/FounderSection';
 import TestimonialsSection from '../components/TestimonialsSection';
@@ -22,14 +22,7 @@ export default function HomePage() {
       <HeroSection onOpenReservation={() => navigate('/contact')} />
       <EditorialTicker />
       <AboutSection />
-      <CinematicImageSlider
-        effect="slide-left"
-        slides={[
-          { eyebrow: 'Rangrezza 3.0', title: 'Sculptural Timber Dining Pods', subtitle: 'Intimate curved architecture at Arbit 30, Gorakhpur.', image: '/images/bright-hero.jpg' },
-          { eyebrow: 'World Kitchen', title: 'Copper-Handi Awadhi Dum Biryani', subtitle: 'Slow-sealed saffron basmati & charcoal-kissed kebabs.', image: '/images/dish-biryani.jpg' },
-          { eyebrow: 'Ruhani Rooftop', title: 'Open-Air Twilight Terrace', subtitle: 'Brass pendant lanterns beneath Gorakhpur’s evening sky.', image: '/images/ambience-rooftop.jpg' },
-        ]}
-      />
+      <Scroll3DFolioShowcase />
       <SignatureDishesSection />
       <CulinaryPocketShowcase />
       <ExperienceSection onOpenReservation={() => navigate('/contact')} />

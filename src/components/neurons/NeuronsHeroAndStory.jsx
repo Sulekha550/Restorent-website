@@ -343,17 +343,17 @@ export function WhatIsNeuronsSection() {
           {/* Right: Illustrated Live Venue Photo Preview */}
           <div className="lg:col-span-6">
             <div className="relative bg-[#FFFDF9] p-3 sm:p-4 rounded-[32px] border border-[#DFD1BE] shadow-2xl">
-              <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden bg-[#1B080B]">
+              <div className="relative aspect-[16/10] rounded-[24px] overflow-hidden bg-[#1B080B]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={active.image}
                     src={active.image}
                     alt={`${active.word} — ${active.tagline}`}
-                    initial={{ opacity: 0.35, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0.35 }}
+                    animate={{ opacity: 1 }}
                     exit={{ opacity: 0.25 }}
-                    transition={{ duration: 0.6 }}
-                    className="w-full h-full object-cover img-vibrant rotate-180-lr"
+                    transition={{ duration: 0.5 }}
+                    className="w-full h-full object-cover object-center img-vibrant"
                   />
                 </AnimatePresence>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16070B]/85 via-transparent to-transparent" />
