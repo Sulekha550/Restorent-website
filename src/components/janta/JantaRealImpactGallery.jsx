@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, HeartHandshake, Sparkles, X } from 'lucide-react';
 
@@ -11,7 +11,7 @@ const JANTA_REAL_MOMENTS = [
     caption:
       'Rangrezza chefs step straight outside the kitchen to hand fresh, foil-packed hot meals directly to neighbors.',
     image: '/images/I1.jpeg',
-    objectPos: 'object-top',
+    objectPos: 'object-[50%_22%]',
   },
   {
     id: 'i2',
@@ -95,60 +95,30 @@ const JANTA_REAL_MOMENTS = [
   },
 ];
 
-const FILTERS = ['All 9 Moments', 'Meal & Ration Seva', 'Children & Community', 'City Honors'];
-
 export default function JantaRealImpactGallery() {
-  const [activeFilter, setActiveFilter] = useState('All 9 Moments');
   const [lightboxItem, setLightboxItem] = useState(null);
-
-  const visibleMoments = useMemo(() => {
-    if (activeFilter === 'All 9 Moments') return JANTA_REAL_MOMENTS;
-    return JANTA_REAL_MOMENTS.filter((item) => item.category === activeFilter);
-  }, [activeFilter]);
 
   return (
     <section className="relative overflow-hidden bg-[#FAF6EE] text-[#1E1510] py-16 md:py-24 border-t border-[#E5D6C3]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-10">
-        {/* Header + Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-2.5">
-            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#1F5F4A] font-bold">
-              <HeartHandshake className="w-3.5 h-3.5 text-[#B84A24]" />
-              <span>Real Ground Work · Janta Fridge In Gorakhpur</span>
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#1E1510] leading-[1.06]">
-              How We Serve Our{' '}
-              <span className="italic font-normal text-[#B84A24]">Community Every Day</span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#4E3D31] leading-relaxed">
-              Real photographs showing how Janta Fridge works on the ground — from chefs handing out fresh hot meals and hosting children inside Rangrezza to community ration drives and civic honors.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {FILTERS.map((filter) => {
-              const active = activeFilter === filter;
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#1F5F4A] border-[#1F5F4A] text-white shadow-md'
-                      : 'bg-white border-[#DFD1BE] text-[#4E3D31] hover:border-[#1F5F4A]'
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
+        {/* Header */}
+        <div className="max-w-2xl space-y-2.5">
+          <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#1F5F4A] font-bold">
+            <HeartHandshake className="w-3.5 h-3.5 text-[#B84A24]" />
+            <span>Real Ground Work · Janta Fridge In Gorakhpur</span>
+          </span>
+          <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#1E1510] leading-[1.06]">
+            How We Serve Our{' '}
+            <span className="italic font-normal text-[#B84A24]">Community Every Day</span>
+          </h2>
+          <p className="text-sm sm:text-base text-[#4E3D31] leading-relaxed">
+            Real photographs showing how Janta Fridge works on the ground — from chefs handing out fresh hot meals and hosting children inside Rangrezza to community ration drives and civic honors.
+          </p>
         </div>
 
         {/* 3-Column Crisp HD Photographic Grid (380px-410px tiles for tack-sharp clarity) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleMoments.map((item, idx) => (
+          {JANTA_REAL_MOMENTS.map((item, idx) => (
             <motion.button
               key={item.id}
               type="button"
@@ -160,7 +130,7 @@ export default function JantaRealImpactGallery() {
               whileHover={{ y: -5 }}
               className="group text-left rounded-[26px] overflow-hidden bg-white border border-[#E5D6C3] shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col"
             >
-              <div className="relative h-48 w-full overflow-hidden bg-[#EFE7DA]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE7DA]">
                 <img
                   src={item.image}
                   alt={item.title}

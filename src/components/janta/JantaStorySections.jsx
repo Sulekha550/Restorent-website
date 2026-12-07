@@ -40,7 +40,7 @@ const WHAT_IS_TABS = [
     title: 'Open Neighborhood Janta Fridge',
     summary:
       'A clean, accessible community refrigerator right outside Rangrezza — stocked with sealed vegetarian meal parcels and fresh fruit so anyone in need can take a meal respectfully.',
-    image: '/images/janta-fridge-unit.jpg',
+    image: '/images/i14.jpg',
     points: ['Open access for all', 'Zero paperwork or barriers', 'Cleanly maintained daily'],
     icon: Utensils,
   },
@@ -50,7 +50,7 @@ const WHAT_IS_TABS = [
     title: 'Wholesome Vegetarian Nourishment',
     summary:
       'Nutritious, home-style vegetarian meals — steamed rice, dal, seasonal sabzi, and fresh rotis — packed hygienically every day with the same care we serve our guests.',
-    image: '/images/bright-feast.jpg',
+    image: '/images/i15.jpeg',
     points: ['100% Vegetarian preparation', 'Freshly cooked daily', 'Zero cost or conditions'],
     icon: Leaf,
   },
@@ -60,7 +60,7 @@ const WHAT_IS_TABS = [
     title: 'Everyday Grains & Staples',
     summary:
       'Beyond cooked meals, essential dry rations — rice, lentils, flour, and fresh produce — help support families across Gorakhpur through difficult weeks.',
-    image: '/images/janta-grocery-basket.jpg',
+    image: '/images/i16.jpeg',
     points: ['Dal, rice & wheat staples', 'Fresh fruits & vegetables', 'Supports entire households'],
     icon: Package,
   },
@@ -68,11 +68,22 @@ const WHAT_IS_TABS = [
 
 export function WhatIsJantaFridgeSection() {
   const [activeTab, setActiveTab] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const current = WHAT_IS_TABS[activeTab];
+
+  React.useEffect(() => {
+    if (isPaused) return undefined;
+    const timer = setInterval(() => {
+      setActiveTab((prev) => (prev + 1) % WHAT_IS_TABS.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   return (
     <section
       id="how-it-works"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
       className="relative py-16 md:py-24 bg-[#FAF6EE] text-[#1E1510] border-b border-[#E5D6C3] overflow-hidden"
     >
       <RestaurantVibeBackground variant="seva" />
@@ -147,6 +158,34 @@ export function WhatIsJantaFridgeSection() {
                   >
                     {item.summary}
                   </p>
+
+                  {/* Mobile Inline Visual Preview (all 3 visible one by one) */}
+                  <div className="lg:hidden mt-4 space-y-2.5">
+                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#190F0B] border border-white/15">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover object-center img-vibrant"
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.points.map((pt) => (
+                        <span
+                          key={pt}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium ${
+                            isSelected
+                              ? 'bg-white/15 text-[#FAF6EE]'
+                              : 'bg-[#FAF6EE] border border-[#DFD1BE] text-[#3B2C22]'
+                          }`}
+                        >
+                          <ShieldCheck
+                            className={`w-3 h-3 ${isSelected ? 'text-[#E5A93B]' : 'text-[#1F5F4A]'}`}
+                          />
+                          {pt}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </motion.button>
               );
             })}
@@ -169,8 +208,8 @@ export function WhatIsJantaFridgeSection() {
             </div>
           </div>
 
-          {/* Right: Editorial Overlapping Visual Frame */}
-          <div className="lg:col-span-7 relative">
+          {/* Right: Desktop Editorial Overlapping Visual Frame */}
+          <div className="hidden lg:block lg:col-span-7 relative">
             <div className="bg-[#FFFDF9] p-3 sm:p-4 rounded-[32px] border border-[#DFD1BE] shadow-xl">
               <div className="relative aspect-[16/11] rounded-[24px] overflow-hidden bg-[#190F0B]">
                 <AnimatePresence mode="wait">
@@ -182,7 +221,7 @@ export function WhatIsJantaFridgeSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.25 }}
                     transition={{ duration: 0.55 }}
-                    className="w-full h-full object-cover object-top img-vibrant"
+                    className="w-full h-full object-cover object-center img-vibrant"
                   />
                 </AnimatePresence>
               </div>
@@ -345,7 +384,7 @@ export function FoundersVisionSection() {
                 <img
                   src="/images/A.png"
                   alt="Ashwani — Owner, Rangrezza Restaurant | Founder & MD"
-                  className="w-full h-full object-cover object-top img-vibrant"
+                  className="w-full h-full object-cover object-center img-vibrant"
                 />
               </div>
               <span className="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-[#1F5F4A] text-white flex items-center justify-center border-2 border-[#1B120E] shadow">
@@ -394,20 +433,23 @@ const PROBLEM_PILLARS = [
   {
     code: '01 · SHARING OUTSIDE',
     title: 'Direct Community Tables At Rangrezza',
-    desc: 'Instead of letting good resources sit idle, Supriya Dwivedi and our team organize open distribution tables right outside Rangrezza with fresh packets and essentials.',
+    desc: 'Instead of letting good resources sit idle, Supriya Dwivedi and our team organize open distribution tables right outside Rangrezza with freshly packed meals, festive treats, and everyday essentials for neighbors in need.',
     image: '/images/i11.jpg',
+    pos: 'object-[50%_62%]',
   },
   {
     code: '02 · YOUNG SMILES',
     title: 'Nourishing Care For Every Child',
-    desc: 'No child or young family should feel left behind; every snack and meal parcel shared at Janta Fridge brings comfort and a genuine smile.',
+    desc: 'No child or young family should ever feel left behind on a difficult day; every snack pack and wholesome meal shared at Janta Fridge brings comfort, nutrition, and a genuine smile to young faces.',
     image: '/images/i12.jpg',
+    pos: 'object-[50%_45%]',
   },
   {
     code: '03 · ELDER DIGNITY',
     title: 'Respectful Support For Hardworking Elders',
-    desc: 'Elders, daily-wage earners, and families are served directly with warmth and complete respect — turning community care into everyday nourishment.',
+    desc: 'Elders, daily-wage earners, and visiting families are welcomed with folded hands and quiet dignity — turning community care from our kitchen into reliable, everyday nourishment across Gorakhpur.',
     image: '/images/i13.jpg',
+    pos: 'object-[50%_28%]',
   },
 ];
 
@@ -466,22 +508,24 @@ export function WhyWeStartedSection() {
                 idx === 1 ? 'sm:ml-8' : ''
               }`}
             >
-              <div className="sm:col-span-4 h-44 sm:h-48 m-3 rounded-2xl overflow-hidden bg-[#F4EAE0]">
+              <div className="sm:col-span-3 m-3 rounded-2xl overflow-hidden bg-[#F4EAE0]">
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top img-vibrant"
+                  className={`w-full h-40 sm:h-44 object-cover ${item.pos} img-vibrant block`}
                 />
               </div>
-              <div className="sm:col-span-8 p-5 sm:p-6">
+              <div className="sm:col-span-9 p-5 sm:p-6">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-[#B84A24] font-bold block">
                   {item.code}
                 </span>
-                <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#1E1510]">
+                <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-semibold text-[#1E1510]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#5C493C] leading-relaxed">{item.desc}</p>
+                <p className="mt-2.5 text-sm sm:text-[15px] text-[#5C493C] leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             </motion.article>
           ))}
@@ -594,7 +638,7 @@ export function JantaInActionSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.25 }}
                 transition={{ duration: 0.55 }}
-                className="w-full h-full object-cover img-vibrant"
+                className="w-full h-full object-cover object-center img-vibrant"
               />
             </AnimatePresence>
             <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#190F0B]/85 border border-[#E5A93B]/45 text-[10px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
