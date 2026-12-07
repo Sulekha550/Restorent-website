@@ -343,7 +343,7 @@ export function WhatIsNeuronsSection() {
           {/* Right: Illustrated Live Venue Photo Preview */}
           <div className="lg:col-span-6">
             <div className="relative bg-[#FFFDF9] p-3 sm:p-4 rounded-[32px] border border-[#DFD1BE] shadow-2xl">
-              <div className="relative aspect-[16/10] rounded-[24px] overflow-hidden bg-[#1B080B]">
+              <div className="relative aspect-[4/3.6] sm:aspect-[4/3] rounded-[24px] overflow-hidden bg-[#1B080B]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={active.image}
@@ -357,15 +357,15 @@ export function WhatIsNeuronsSection() {
                   />
                 </AnimatePresence>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16070B]/85 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-[#E5A93B] font-bold">
+                <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">
                     {active.word} = {active.tagline}
                   </span>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {active.highlights.map((h) => (
                       <span
                         key={h}
-                        className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] text-[#FAF5EB] border border-white/20"
+                        className="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md text-[10px] text-[#FAF5EB] border border-white/20"
                       >
                         {h}
                       </span>
@@ -420,12 +420,12 @@ export function WhatCanYouDoSection() {
                 whileHover={{ y: -8 }}
                 className="group rounded-[26px] overflow-hidden bg-[#220B11] border border-[#E5A93B]/25 hover:border-[#E5A93B] transition-colors shadow-2xl flex flex-col"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#16070B]">
                   <img
                     src={card.image}
                     alt={card.title}
                     loading="lazy"
-                    className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#220B11] via-transparent to-black/25" />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#16070B]/85 backdrop-blur-sm border border-[#E5A93B]/40 text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">

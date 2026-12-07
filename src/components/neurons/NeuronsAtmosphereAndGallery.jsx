@@ -77,8 +77,8 @@ export function AtmosphereParallaxSection() {
         </div>
 
         {/* Cinematic Parallax Visual Frame */}
-        <div className="relative rounded-[32px] overflow-hidden border border-[#E5A93B]/30 bg-[#1B080B] shadow-2xl min-h-[380px] sm:min-h-[480px] flex items-end">
-          <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0">
+        <div className="relative rounded-[32px] overflow-hidden border border-[#E5A93B]/30 bg-[#1B080B] shadow-2xl sm:min-h-[480px] flex flex-col sm:flex-row sm:items-end">
+          <motion.div style={{ y: bgY }} className="pointer-events-none relative aspect-[16/10] w-full sm:aspect-auto sm:absolute sm:inset-0">
             <AnimatePresence mode="wait">
               <motion.img
                 key={scene.image}
@@ -95,10 +95,10 @@ export function AtmosphereParallaxSection() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120609] via-[#120609]/40 to-transparent"
+            className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120609] via-[#120609]/40 to-transparent"
           />
 
-          <div className="relative z-10 w-full p-6 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="relative z-10 w-full p-5 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 bg-[#1B080B] sm:bg-transparent">
             <div className="max-w-2xl">
               <span className="inline-block text-[11px] uppercase tracking-[0.26em] text-[#E5A93B] font-bold mb-2">
                 {scene.label}

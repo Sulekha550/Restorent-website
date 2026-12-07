@@ -202,7 +202,7 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF6EE] text-[#1E1510] py-16 md:py-24 border-t border-[#E5D6C3]">
+    <section className="relative overflow-hidden bg-[#FFF9F0] text-[#231812] py-16 md:py-24 border-t border-[#E7D4BC]">
       <RestaurantVibeBackground variant="botanical" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-10">
@@ -415,8 +415,8 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
             )}
           </div>
 
-          {/* Right: Warm Sunlit Colorful Architectural Dossier */}
-          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 bg-gradient-to-br from-[#FFFDF8] via-[#FFF6E9] to-[#FCEBD2] text-[#1E1510] border-t lg:border-t-0 lg:border-l border-[#E5D6C3]">
+          {/* Right: About-Page Sunlit Cream & Terracotta Architectural Dossier */}
+          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 bg-[#FFF9F0] text-[#231812] border-t lg:border-t-0 lg:border-l border-[#E7D4BC]">
             <div className="flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-[0.26em] text-[#C84B24] font-bold">
                 Space Dossier · 0{activeIdx + 1} / 0{visibleItems.length}
@@ -460,22 +460,22 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
                       icon: LampFloor,
                       label: 'Lighting',
                       text: activeItem.ambienceLighting,
-                      accent: 'text-[#C84B24]',
-                      bg: 'bg-[#FFF3E0]/85 border-[#F2C68D]',
+                      accent: 'text-[#C95B2B]',
+                      bg: 'bg-white border-[#E7D4BC]',
                     },
                     {
                       icon: Users,
                       label: 'Best For',
                       text: activeItem.suitableOccasions,
-                      accent: 'text-[#1F6B52]',
-                      bg: 'bg-[#EEF9F3]/90 border-[#B7E1CC]',
+                      accent: 'text-[#C95B2B]',
+                      bg: 'bg-white border-[#E7D4BC]',
                     },
                     {
                       icon: ShieldCheck,
                       label: 'Privacy',
                       text: activeItem.privacyExperience,
-                      accent: 'text-[#9E2A4B]',
-                      bg: 'bg-[#FDF0F4]/90 border-[#EDC2D0]',
+                      accent: 'text-[#B87314]',
+                      bg: 'bg-white border-[#E7D4BC]',
                     },
                   ].map((spec, sIdx) => {
                     const SpecIcon = spec.icon;
@@ -509,7 +509,7 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => handleBookSpace(activeItem)}
-                className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#C84B24] via-[#D96B27] to-[#E5A93B] hover:brightness-110 text-white px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-bold shadow-lg transition-all cursor-pointer"
+                className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-bold shadow-lg shadow-[#C95B2B]/25 transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Reserve This Space</span>
@@ -527,9 +527,9 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
           </div>
         </div>
 
-        {/* 2. Architectural Archway Deck (7 Curved Dome Silhouettes) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 pt-1">
-          {visibleItems.map((item, idx) => {
+        {/* 2. Architectural Archway Deck (6 Larger Curved Dome Silhouettes) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-1">
+          {visibleItems.slice(0, 6).map((item, idx) => {
             const isSelected = item.id === activeItem.id;
             return (
               <motion.button
@@ -559,7 +559,7 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
                   />
                 )}
 
-                <div className="relative aspect-[4/5] rounded-t-[74px] rounded-b-xl overflow-hidden bg-[#190F0B]">
+                <div className="relative aspect-[4/5.2] rounded-t-[90px] rounded-b-xl overflow-hidden bg-[#190F0B]">
                   <img
                     src={item.primaryImage}
                     alt={item.name}

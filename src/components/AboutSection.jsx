@@ -84,9 +84,7 @@ export default function AboutSection() {
                   src={card.src}
                   alt={card.alt}
                   loading="lazy"
-                  className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                  }`}
+                  className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="pt-3 pb-1 px-2 text-center">

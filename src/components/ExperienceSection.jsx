@@ -45,13 +45,13 @@ export default function ExperienceSection({ onOpenReservation }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFDF9] p-1 rounded-full border border-[#DFD1BE]">
+            <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFDF9] p-1.5 sm:p-1 rounded-2xl sm:rounded-full border border-[#DFD1BE]">
               {EXPERIENCES.map((exp, idx) => (
                 <button
                   key={exp.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                     idx === activeIdx
                       ? 'bg-[#1F5F4A] text-white'
                       : 'text-[#4E3D31] hover:bg-[#FAF5EB]'

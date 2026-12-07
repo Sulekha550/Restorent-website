@@ -117,7 +117,7 @@ export default function Rangrezza3Page() {
             <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-semibold leading-[1.0] text-[#1E1510]">
               Sculptural{' '}
               <span className="italic font-normal text-[#C84B24]">Dining</span>{' '}
-              <span className="text-[#1F6B52]">Pods</span>
+              <span className="text-[#C95B2B]">Pods</span>
             </h1>
 
             <p className="text-sm sm:text-base text-[#4E3D31] leading-relaxed max-w-xl">
@@ -127,7 +127,7 @@ export default function Rangrezza3Page() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <MagneticButton
                 onClick={() => navigate('/contact#reservation')}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#C84B24] via-[#D96B27] to-[#E5A93B] hover:brightness-105 text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-bold shadow-lg transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-bold shadow-lg shadow-[#C95B2B]/25 transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Reserve a Dining Pod</span>
@@ -173,7 +173,7 @@ export default function Rangrezza3Page() {
                       {item.label}
                     </span>
                   </div>
-                  <MapPin className="w-4 h-4 text-[#1F6B52] shrink-0 mr-1" />
+                  <MapPin className="w-4 h-4 text-[#C95B2B] shrink-0 mr-1" />
 
                   {isActive && (
                     <motion.span
@@ -182,7 +182,7 @@ export default function Rangrezza3Page() {
                       animate={{ scaleX: isPaused ? 0.35 : 1 }}
                       transition={{ duration: isPaused ? 0.2 : 5.2, ease: 'linear' }}
                       style={{ transformOrigin: 'left' }}
-                      className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#C84B24] via-[#E5A93B] to-[#1F6B52]"
+                      className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#C95B2B] to-[#E5A93B]"
                     />
                   )}
                 </button>

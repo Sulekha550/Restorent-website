@@ -186,41 +186,28 @@ export function BanquetSpacesOverviewSection() {
    13 Bespoke Celebration Cards paired with Dark Burgundy Spotlight
    -------------------------------------------------------------------------- */
 export function BanquetCelebrationsSection({ onPlanEvent }) {
-  const [groupFilter, setGroupFilter] = useState('All 13 Occasions');
+  const [groupFilter, setGroupFilter] = useState('All Occasions');
   const [selectedCode, setSelectedCode] = useState(BANQUET_EVENTS[0].code);
 
   const visibleEvents =
-    groupFilter === 'All 13 Occasions'
+    groupFilter === 'All Occasions' || groupFilter === 'All 13 Occasions'
       ? BANQUET_EVENTS
       : BANQUET_EVENTS.filter((e) => e.group === groupFilter);
-
-  const spotlight =
-    visibleEvents.find((e) => e.code === selectedCode) || visibleEvents[0] || BANQUET_EVENTS[0];
-
-  const currentIdx = Math.max(
-    0,
-    visibleEvents.findIndex((e) => e.code === spotlight.code)
-  );
-
-  const stepSpotlight = (dir) => {
-    if (!visibleEvents.length) return;
-    const nextIdx = (currentIdx + dir + visibleEvents.length) % visibleEvents.length;
-    setSelectedCode(visibleEvents[nextIdx].code);
-  };
 
   return (
     <section className="relative py-14 md:py-20 bg-[#190A0E] text-white overflow-hidden">
       <RestaurantVibeBackground variant="royal" dark />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
-              02 · Every Milestone Under One Roof
+            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#E5A93B] font-bold">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>02 · Event For Booking · Signature Occasions</span>
             </span>
             <BanquetWordReveal
               as="h2"
-              text="Which Events Can You Celebrate Here?"
+              text="Celebrate Every Special Occasion"
               stagger={0.045}
               className="mt-2.5 font-display text-3xl sm:text-5xl font-semibold text-white"
             />
@@ -233,155 +220,92 @@ export function BanquetCelebrationsSection({ onPlanEvent }) {
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => {
-                    setGroupFilter(cat);
-                    const nextList =
-                      cat === 'All 13 Occasions'
-                        ? BANQUET_EVENTS
-                        : BANQUET_EVENTS.filter((e) => e.group === cat);
-                    if (nextList[0]) setSelectedCode(nextList[0].code);
-                  }}
-                  className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer border ${
+                  onClick={() => setGroupFilter(cat)}
+                  className={`relative px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#E5A93B] border-[#E5A93B] text-[#190A0E]'
+                      ? 'text-[#190A0E] border-[#E5A93B]'
                       : 'bg-white/[0.06] border-white/15 text-[#EEDCC8] hover:border-[#E5A93B]'
                   }`}
                 >
-                  {cat}
+                  {active && (
+                    <motion.span
+                      layoutId="banquet-event-filter"
+                      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-[#E5A93B]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Split Spotlight + Compact 2-Column Selector */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-7 rounded-[28px] overflow-hidden border border-[#E5A93B]/35 bg-[#240D13] shadow-2xl flex flex-col justify-between">
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={spotlight.image}
-                  src={spotlight.image}
-                  alt={spotlight.title}
-                  initial={{ opacity: 0.4, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0.3 }}
-                  transition={{ duration: 0.45 }}
-                  className="w-full h-full object-cover img-vibrant"
-                />
-              </AnimatePresence>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#240D13] via-[#240D13]/20 to-transparent" />
-              <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#190A0E]/85 border border-[#E5A93B]/45 text-[10px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
-                Event {spotlight.code} · {spotlight.group}
-              </span>
-
-              <div className="absolute top-4 right-4 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => stepSpotlight(-1)}
-                  aria-label="Previous event"
-                  className="w-9 h-9 rounded-full bg-[#190A0E]/80 hover:bg-[#E5A93B] hover:text-[#190A0E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepSpotlight(1)}
-                  aria-label="Next event"
-                  className="w-9 h-9 rounded-full bg-[#190A0E]/80 hover:bg-[#E5A93B] hover:text-[#190A0E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={spotlight.code}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-[#E5A93B] font-semibold">
-                    <Crown className="w-3.5 h-3.5" />
-                    {spotlight.highlight}
-                  </span>
-                  <h3 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-white">
-                    {spotlight.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm sm:text-base text-[#EEDCC8]/90 leading-relaxed">
-                    {spotlight.description}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => onPlanEvent(spotlight.title)}
-                  className="inline-flex items-center gap-2 bg-[#E5A93B] hover:bg-[#D4972A] text-[#190A0E] px-6 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-bold transition-colors cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>Enquire For {spotlight.title}</span>
-                </button>
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[#EEDCC8]/70 font-semibold">
-                  {currentIdx + 1} / {visibleEvents.length} Celebrations
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 content-start">
-            {visibleEvents.map((ev) => {
-              const isSelected = ev.code === spotlight.code;
-              return (
-                <button
-                  key={ev.code}
-                  type="button"
-                  onMouseEnter={() => setSelectedCode(ev.code)}
-                  onClick={() => setSelectedCode(ev.code)}
-                  className={`group text-left p-2.5 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#FFFDF9] border-[#E5A93B] text-[#1E1510] shadow-xl'
-                      : 'bg-white/[0.06] border-white/15 text-white hover:border-[#E5A93B]/60'
+        {/* Responsive 13-Event Grid (13th card spans cleanly to avoid empty gaps) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          {visibleEvents.map((ev, idx) => {
+            const isSelected = ev.code === selectedCode;
+            const isLastFeatured = visibleEvents.length === 13 && idx === 12;
+            return (
+              <motion.button
+                key={ev.code}
+                type="button"
+                onClick={() => {
+                  setSelectedCode(ev.code);
+                  onPlanEvent?.(ev.title);
+                }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.45, delay: (idx % 4) * 0.05 }}
+                whileHover={{ y: -6 }}
+                className={`group text-left rounded-[24px] overflow-hidden border transition-all cursor-pointer flex flex-col justify-between shadow-xl ${
+                  isSelected
+                    ? 'bg-[#2C1018] border-[#E5A93B] ring-1 ring-[#E5A93B]/60'
+                    : 'bg-[#240D13]/95 border-[#E5A93B]/25 hover:border-[#E5A93B]/75'
+                } ${
+                  isLastFeatured
+                    ? 'sm:col-span-2 lg:col-span-3 xl:col-span-4 md:flex-row md:items-center'
+                    : ''
+                }`}
+              >
+                <div
+                  className={`relative overflow-hidden bg-[#14070A] ${
+                    isLastFeatured
+                      ? 'aspect-[16/10] md:w-2/5 md:aspect-[16/10] shrink-0'
+                      : 'aspect-[16/10] w-full'
                   }`}
                 >
                   <img
                     src={ev.image}
                     alt={ev.title}
                     loading="lazy"
-                    className="w-14 h-14 rounded-xl object-cover img-vibrant shrink-0"
+                    className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="min-w-0 flex-1">
-                    <span
-                      className={`block text-[10px] font-bold tracking-[0.18em] ${
-                        isSelected ? 'text-[#8E1C35]' : 'text-[#E5A93B]'
-                      }`}
-                    >
-                      {ev.code}
-                    </span>
-                    <span className="block font-display text-base font-semibold leading-tight truncate">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190A0E]/85 via-transparent to-black/20" />
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#190A0E]/85 backdrop-blur-sm border border-[#E5A93B]/45 text-[10px] uppercase tracking-[0.2em] text-[#E5A93B] font-bold">
+                    {ev.code} · {ev.group}
+                  </span>
+                </div>
+
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-white group-hover:text-[#E5A93B] transition-colors">
                       {ev.title}
-                    </span>
-                    <span
-                      className={`block text-[11px] truncate mt-0.5 ${
-                        isSelected ? 'text-[#5C493C]' : 'text-[#EEDCC8]/70'
-                      }`}
-                    >
-                      {ev.group}
-                    </span>
+                    </h3>
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#EEDCC8]/80 leading-relaxed line-clamp-2">
+                      {ev.description}
+                    </p>
                   </div>
-                  <ArrowRight
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                      isSelected ? 'text-[#8E1C35]' : 'text-[#E5A93B]/70'
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
+
+                  <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] font-bold text-[#E5A93B]">
+                    <span>Select For Enquiry</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
     </section>

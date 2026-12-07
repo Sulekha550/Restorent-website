@@ -113,8 +113,8 @@ const TIMELINE_CHAPTERS = [
     summary:
       'Born from a vision to gift Gorakhpur unhurried dining rooted in authentic copper-handi recipes and heartfelt warmth.',
     highlight: 'First Heritage Dining Room & Family Table Sanctuary',
-    image: '/images/rangrezza-story-main.jpg',
-    inset: '/images/rangrezza-dining-real.jpg',
+    image: '/images/i16.jpeg',
+    inset: '/images/i14.jpg',
   },
   {
     year: '2020',
@@ -124,8 +124,8 @@ const TIMELINE_CHAPTERS = [
     summary:
       'Beyond fine dining, Rangrezza established a zero-barrier daily food initiative sharing freshly prepared meals and essentials.',
     highlight: 'Volunteer-Powered Meal Packets Served With Dignity',
-    image: '/images/janta-distribution.jpg',
-    inset: '/images/janta-packets.jpg',
+    image: '/images/i3.jpeg',
+    inset: '/images/i15.jpeg',
   },
   {
     year: '2022',
@@ -135,8 +135,8 @@ const TIMELINE_CHAPTERS = [
     summary:
       'Introducing moody burgundy acoustics, craft mocktails, wood-fired plates, and vibrant evening energy under the Rangrezza house.',
     highlight: 'Adding Elements to Gorakhpur RestroBar Culture',
-    image: '/images/neurons-burgundy.jpg',
-    inset: '/images/experience-cocktail.jpg',
+    image: '/images/i11.jpg',
+    inset: '/images/i14.jpg',
   },
   {
     year: '2024',
@@ -146,8 +146,8 @@ const TIMELINE_CHAPTERS = [
     summary:
       'Sculptural bamboo dining pods, sunlit travertine walls, the open-air Ruhani Rooftop, and a 500-guest luxury banquet hall.',
     highlight: 'Pods, Sunset Terrace & Pillarless Gala Hall Under One Roof',
-    image: '/images/bright-hero.jpg',
-    inset: '/images/bright-rooftop.jpg',
+    image: '/images/i5.jpeg',
+    inset: '/images/i8.jpeg',
   },
 ];
 
@@ -357,30 +357,32 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <TiltFrame3D className="rounded-[2rem] border border-[#E2D2B8] shadow-2xl aspect-[16/10] bg-[#1B120E]">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={chapter.image}
-                    src={chapter.image}
-                    alt={chapter.title}
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full h-full object-cover img-vibrant"
-                  />
-                </AnimatePresence>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <div className="pointer-events-none absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
+              <TiltFrame3D className="rounded-[2rem] border border-[#E2D2B8] shadow-2xl bg-[#1B120E] overflow-hidden">
+                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={chapter.image}
+                      src={chapter.image}
+                      alt={chapter.title}
+                      initial={{ opacity: 0, scale: 1.05 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                      className="w-full h-full object-cover object-center img-vibrant"
+                    />
+                  </AnimatePresence>
+                  <div className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                </div>
+                <div className="relative sm:pointer-events-none sm:absolute sm:bottom-5 sm:left-6 sm:right-6 p-4 sm:p-0 flex items-end justify-between gap-4 bg-[#1B120E] sm:bg-transparent">
                   <div>
-                    <span className="text-[11px] uppercase tracking-[0.26em] text-[#E5A93B] font-bold">
+                    <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E5A93B] font-bold">
                       {chapter.era}
                     </span>
-                    <p className="font-display text-2xl sm:text-3xl text-white font-semibold mt-0.5">
+                    <p className="font-display text-xl sm:text-3xl text-white font-semibold mt-0.5">
                       {chapter.location}
                     </p>
                   </div>
-                  <span className="font-display text-4xl sm:text-5xl font-bold text-[#E5A93B]/90">
+                  <span className="font-display text-3xl sm:text-5xl font-bold text-[#E5A93B]/90">
                     {chapter.year}
                   </span>
                 </div>
@@ -472,27 +474,27 @@ export default function AboutPage() {
                   }}
                   layout
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className={`relative rounded-[2rem] overflow-hidden cursor-pointer border border-[#E7D4BC] shadow-xl transition-all duration-500 ${isOpen ? 'lg:flex-[2.4] h-[320px] lg:h-full' : 'lg:flex-[1] h-[110px] lg:h-full'
+                  className={`relative rounded-[2rem] overflow-hidden cursor-pointer border border-[#E7D4BC] bg-[#1B120E] shadow-xl transition-all duration-500 flex flex-col lg:block ${isOpen ? 'lg:flex-[2.4] lg:h-full' : 'lg:flex-[1] h-[132px] lg:h-full'
                     }`}
                 >
                   <img
                     src={place.image}
                     alt={place.name}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover img-vibrant"
+                    className={`w-full object-cover img-vibrant ${isOpen ? 'aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-0 lg:h-full' : 'absolute inset-0 h-full'}`}
                   />
                   <div
-                    className={`absolute inset-0 transition-opacity duration-400 ${isOpen
-                      ? 'bg-gradient-to-t from-[#1B120E]/92 via-[#1B120E]/40 to-transparent'
-                      : 'bg-[#1B120E]/65'
+                    className={`pointer-events-none transition-opacity duration-400 ${isOpen
+                      ? 'hidden lg:block lg:absolute lg:inset-0 bg-gradient-to-t from-[#1B120E]/92 via-[#1B120E]/40 to-transparent'
+                      : 'absolute inset-0 bg-[#1B120E]/55'
                       }`}
                   />
 
-                  <div className="absolute inset-x-6 bottom-6 z-10 flex flex-col gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.24em] text-[#E5A93B] font-bold">
+                  <div className={`relative z-10 flex flex-col gap-1.5 ${isOpen ? 'p-4 lg:p-0 lg:absolute lg:inset-x-6 lg:bottom-6' : 'absolute inset-x-5 bottom-4'}`}>
+                    <span className="text-[9px] uppercase tracking-[0.22em] text-[#E5A93B] font-bold">
                       {place.tag}
                     </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
                       {place.name}
                     </h3>
 
@@ -501,17 +503,17 @@ export default function AboutPage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3 }}
-                        className="space-y-3 pt-1"
+                        className="space-y-2 pt-0.5"
                       >
-                        <p className="flex items-center gap-1.5 text-xs sm:text-sm text-[#FBE8D3]">
-                          <MapPin className="w-3.5 h-3.5 text-[#E5A93B] shrink-0" />
+                        <p className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#FBE8D3]">
+                          <MapPin className="w-3 h-3 text-[#E5A93B] shrink-0" />
                           <span>{place.address}</span>
                         </p>
-                        <p className="text-xs sm:text-sm text-white/80">{place.detail}</p>
+                        <p className="text-[11px] sm:text-xs text-white/80 leading-snug">{place.detail}</p>
                         <Link
                           to={place.to}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-2 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-5 py-2.5 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-[#C95B2B] hover:bg-[#B0491E] text-white px-4 py-2 rounded-full text-[10px] uppercase tracking-[0.18em] font-semibold transition-colors"
                         >
                           <span>{place.cta}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -577,21 +579,21 @@ export default function AboutPage() {
         </div>
 
         {/* Counter-Gliding Photo Reels */}
-        <motion.div style={{ x: track1X }} className="flex gap-4 px-4 mb-4 justify-center">
-          {CRAFT_TRACK_1.map((src, idx) => (
+        <motion.div style={{ x: track1X }} className="grid grid-cols-2 sm:flex gap-3 sm:gap-4 px-4 mb-3 sm:mb-4 sm:justify-center">
+          {CRAFT_TRACK_1.map((src) => (
             <div
               key={src}
-              className="w-[240px] sm:w-[320px] shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E7D4BC] shadow-md"
+              className="w-full sm:w-[320px] sm:shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E7D4BC] shadow-md"
             >
               <img src={src} alt="Rangrezza Craft" loading="lazy" className="w-full h-full object-cover img-vibrant" />
             </div>
           ))}
         </motion.div>
-        <motion.div style={{ x: track2X }} className="flex gap-4 px-4 justify-center">
-          {CRAFT_TRACK_2.map((src, idx) => (
+        <motion.div style={{ x: track2X }} className="grid grid-cols-2 sm:flex gap-3 sm:gap-4 px-4 sm:justify-center">
+          {CRAFT_TRACK_2.map((src) => (
             <div
               key={src}
-              className="w-[240px] sm:w-[320px] shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E7D4BC] shadow-md"
+              className="w-full sm:w-[320px] sm:shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E7D4BC] shadow-md"
             >
               <img src={src} alt="Rangrezza Hospitality" loading="lazy" className="w-full h-full object-cover img-vibrant" />
             </div>
