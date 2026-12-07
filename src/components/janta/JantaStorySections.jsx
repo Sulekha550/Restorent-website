@@ -35,34 +35,34 @@ import { CONTRIBUTION_WAYS } from './jantaData';
    -------------------------------------------------------------------------- */
 const WHAT_IS_TABS = [
   {
-    id: 'fridge',
-    badge: 'Community Sharing Station',
-    title: 'Open Neighborhood Janta Fridge',
+    id: 'kitchen',
+    badge: 'Cooked Fresh Daily',
+    title: 'Fresh Vegetarian Kitchen Dishes',
     summary:
-      'A clean, accessible community refrigerator right outside Rangrezza — stocked with sealed vegetarian meal parcels and fresh fruit so anyone in need can take a meal respectfully.',
+      'Hygienically prepared vegetarian starters and warm dishes from Rangrezza’s kitchen — cooked fresh with the exact same quality we serve our dining guests.',
     image: '/images/i14.jpg',
-    points: ['Open access for all', 'Zero paperwork or barriers', 'Cleanly maintained daily'],
+    points: ['100% Vegetarian kitchen', 'Freshly prepared daily', 'Served with care'],
     icon: Utensils,
   },
   {
-    id: 'meals',
-    badge: 'Cooked Fresh Daily',
-    title: 'Wholesome Vegetarian Nourishment',
+    id: 'fridge',
+    badge: 'Community Sharing Station',
+    title: 'Stocking The Open Janta Fridge',
     summary:
-      'Nutritious, home-style vegetarian meals — steamed rice, dal, seasonal sabzi, and fresh rotis — packed hygienically every day with the same care we serve our guests.',
+      'Supriya Dwivedi and our team regularly refill the Janta Fridge cabinet with sealed food boxes and snack packets so anyone in need can take food with dignity.',
     image: '/images/i15.jpeg',
-    points: ['100% Vegetarian preparation', 'Freshly cooked daily', 'Zero cost or conditions'],
-    icon: Leaf,
+    points: ['Open access for all', 'Zero paperwork or barriers', 'Refilled & cleaned daily'],
+    icon: Package,
   },
   {
-    id: 'groceries',
-    badge: 'Household Essentials',
-    title: 'Everyday Grains & Staples',
+    id: 'festive',
+    badge: 'Festive Joy & Hospitality',
+    title: 'Sharing Festive Sweets & Celebrations',
     summary:
-      'Beyond cooked meals, essential dry rations — rice, lentils, flour, and fresh produce — help support families across Gorakhpur through difficult weeks.',
+      'During festivals and special occasions, Ashwani and the Rangrezza family share traditional Indian sweets, festive plates, and warmth across the community.',
     image: '/images/i16.jpeg',
-    points: ['Dal, rice & wheat staples', 'Fresh fruits & vegetables', 'Supports entire households'],
-    icon: Package,
+    points: ['Festive sweets & treats', 'Led by our founders', 'Community celebration'],
+    icon: Leaf,
   },
 ];
 
@@ -127,34 +127,30 @@ export function WhatIsJantaFridgeSection() {
                   type="button"
                   onClick={() => setActiveTab(idx)}
                   whileHover={{ x: 4 }}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#1F5F4A] text-white border-[#1F5F4A] shadow-xl'
-                      : 'bg-[#FFFDF9] text-[#1E1510] border-[#DFD1BE] hover:border-[#1F5F4A]/50'
-                  }`}
+                  className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer ${isSelected
+                    ? 'bg-[#1F5F4A] text-white border-[#1F5F4A] shadow-xl'
+                    : 'bg-[#FFFDF9] text-[#1E1510] border-[#DFD1BE] hover:border-[#1F5F4A]/50'
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] font-bold ${
-                        isSelected ? 'text-[#E5A93B]' : 'text-[#B84A24]'
-                      }`}
+                      className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] font-bold ${isSelected ? 'text-[#E5A93B]' : 'text-[#B84A24]'
+                        }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       {item.badge}
                     </span>
                     <span
-                      className={`text-xs font-mono ${
-                        isSelected ? 'text-white/75' : 'text-[#7A6352]'
-                      }`}
+                      className={`text-xs font-mono ${isSelected ? 'text-white/75' : 'text-[#7A6352]'
+                        }`}
                     >
                       0{idx + 1}
                     </span>
                   </div>
                   <h3 className="mt-1.5 font-display text-2xl font-semibold">{item.title}</h3>
                   <p
-                    className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
-                      isSelected ? 'text-[#E5F0EB]' : 'text-[#5C493C]'
-                    }`}
+                    className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${isSelected ? 'text-[#E5F0EB]' : 'text-[#5C493C]'
+                      }`}
                   >
                     {item.summary}
                   </p>
@@ -172,11 +168,10 @@ export function WhatIsJantaFridgeSection() {
                       {item.points.map((pt) => (
                         <span
                           key={pt}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium ${
-                            isSelected
-                              ? 'bg-white/15 text-[#FAF6EE]'
-                              : 'bg-[#FAF6EE] border border-[#DFD1BE] text-[#3B2C22]'
-                          }`}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium ${isSelected
+                            ? 'bg-white/15 text-[#FAF6EE]'
+                            : 'bg-[#FAF6EE] border border-[#DFD1BE] text-[#3B2C22]'
+                            }`}
                         >
                           <ShieldCheck
                             className={`w-3 h-3 ${isSelected ? 'text-[#E5A93B]' : 'text-[#1F5F4A]'}`}
@@ -504,9 +499,8 @@ export function WhyWeStartedSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className={`bg-[#FFFDF9] rounded-[28px] border border-[#DFD1BE] shadow-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-center ${
-                idx === 1 ? 'sm:ml-8' : ''
-              }`}
+              className={`bg-[#FFFDF9] rounded-[28px] border border-[#DFD1BE] shadow-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-center ${idx === 1 ? 'sm:ml-8' : ''
+                }`}
             >
               <div className="sm:col-span-3 m-3 rounded-2xl overflow-hidden bg-[#F4EAE0]">
                 <img
@@ -692,11 +686,10 @@ export function JantaInActionSection() {
                 key={item.code}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`group text-left rounded-2xl overflow-hidden border transition-all cursor-pointer flex flex-col ${
-                  isSelected
-                    ? 'bg-[#240B12] text-white border-[#240B12] shadow-xl -translate-y-1'
-                    : 'bg-[#FFFDF9] text-[#1E1510] border-[#DFD1BE] hover:border-[#B84A24]'
-                }`}
+                className={`group text-left rounded-2xl overflow-hidden border transition-all cursor-pointer flex flex-col ${isSelected
+                  ? 'bg-[#240B12] text-white border-[#240B12] shadow-xl -translate-y-1'
+                  : 'bg-[#FFFDF9] text-[#1E1510] border-[#DFD1BE] hover:border-[#B84A24]'
+                  }`}
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
@@ -708,9 +701,8 @@ export function JantaInActionSection() {
                 </div>
                 <div className="p-4">
                   <span
-                    className={`text-[10px] uppercase tracking-[0.2em] font-bold block ${
-                      isSelected ? 'text-[#E5A93B]' : 'text-[#B84A24]'
-                    }`}
+                    className={`text-[10px] uppercase tracking-[0.2em] font-bold block ${isSelected ? 'text-[#E5A93B]' : 'text-[#B84A24]'
+                      }`}
                   >
                     {item.code} · {item.stage}
                   </span>
