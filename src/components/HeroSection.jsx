@@ -165,8 +165,8 @@ export default function HeroSection({ onOpenReservation }) {
           </motion.div>
 
           {/* Staggered Masked Line-by-Line Reveal */}
-          <h1 className="font-display text-5xl sm:text-6xl xl:text-[4.65rem] font-semibold leading-[0.98] text-[#1E1510]">
-            <span className="block overflow-hidden">
+          <h1 className="font-display text-5xl sm:text-6xl xl:text-[4.5rem] font-semibold leading-[1.1] text-[#1E1510]">
+            <span className="block overflow-hidden pb-1">
               <motion.span
                 className="block"
                 initial={{ y: '105%' }}
@@ -176,7 +176,7 @@ export default function HeroSection({ onOpenReservation }) {
                 Where Indian
               </motion.span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-1">
               <motion.span
                 className="block"
                 initial={{ y: '105%' }}
@@ -186,7 +186,7 @@ export default function HeroSection({ onOpenReservation }) {
                 Heritage Meets
               </motion.span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-2 pr-2">
               <motion.span
                 className="block italic font-normal bg-gradient-to-r from-[#C84B24] via-[#D97724] to-[#1F6B52] bg-clip-text text-transparent"
                 initial={{ y: '105%' }}

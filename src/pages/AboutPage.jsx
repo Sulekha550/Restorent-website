@@ -560,8 +560,7 @@ export default function AboutPage() {
                       src={pillar.image}
                       alt={pillar.title}
                       loading="lazy"
-                      className={`w-full h-full object-cover img-vibrant hover:scale-105 transition-transform duration-700 ${idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                        }`}
+                      className="w-full h-full object-cover img-vibrant hover:scale-105 transition-transform duration-700"
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col gap-2">
@@ -673,7 +672,7 @@ export default function AboutPage() {
       </section>
 
       {/* 6. LEADERSHIP & VISION – ASHWANI (FOUNDER & MD) */}
-      <section className="relative py-14 md:py-20 bg-[#1B120E] text-[#FAF5EC] overflow-hidden">
+      <section className="relative py-10 md:py-14 bg-[#1B120E] text-[#FAF5EC] overflow-hidden">
         <RestaurantVibeBackground variant="concierge" dark />
         <div
           aria-hidden="true"

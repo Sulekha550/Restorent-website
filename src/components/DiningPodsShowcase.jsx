@@ -202,7 +202,7 @@ export default function DiningPodsShowcase({ onSelectSpace }) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FFF9F0] text-[#231812] py-16 md:py-24 border-t border-[#E7D4BC]">
+    <section className="relative overflow-hidden bg-[#FFF9F0] text-[#231812] py-10 md:py-14 border-t border-[#E7D4BC]">
       <RestaurantVibeBackground variant="botanical" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-10">

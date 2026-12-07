@@ -265,7 +265,7 @@ export default function Scroll3DFolioShowcase() {
         ptrX.set(0);
         ptrY.set(0);
       }}
-      className="relative overflow-hidden bg-gradient-to-b from-[#EDF4FA] via-[#FAF6EE] to-[#FFFDF9] text-[#172338] py-16 md:py-24 border-y border-[#E3D8C8]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#EDF4FA] via-[#FAF6EE] to-[#FFFDF9] text-[#172338] py-10 md:py-14 border-y border-[#E3D8C8]"
     >
       {/* Soft Illustrated Blue Sky & Cloud Atmospheric Layers */}
       <div
@@ -277,7 +277,7 @@ export default function Scroll3DFolioShowcase() {
         className="pointer-events-none absolute top-16 right-10 w-[420px] h-[180px] rounded-full bg-white/70 blur-3xl"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 space-y-8">
         {/* Editorial Chapter Header + Reading Fallback Toggle */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2.5">
@@ -319,62 +319,6 @@ export default function Scroll3DFolioShowcase() {
               reducedMotion={isFlat}
             />
           ))}
-        </div>
-
-        {/* Muted Shelf Wood Base Rail + Active Chapter Story Excerpt */}
-        <div className="rounded-3xl bg-[#FFFDF9]/95 border border-[#DFD1BE] shadow-[0_18px_50px_rgba(23,35,56,0.08)] overflow-hidden">
-          {/* Subtle Warm Shelf Edge Accent */}
-          <div className="h-2 w-full bg-gradient-to-r from-[#C69C6D] via-[#B48352] to-[#C69C6D]" />
-
-          <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeChapter.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
-                className="max-w-2xl space-y-2"
-              >
-                <span className="text-[10px] uppercase tracking-[0.24em] text-[#B84A24] font-bold block">
-                  {activeChapter.eyebrow}
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#172338]">
-                  {activeChapter.title}
-                </h3>
-                <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed">
-                  {activeChapter.excerpt}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] p-1 rounded-full border border-[#E3D8C8]">
-                {FOLIO_CHAPTERS.map((ch, idx) => (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => setSelectedIdx(idx)}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
-                      idx === selectedIdx
-                        ? 'bg-[#172338] text-white'
-                        : 'text-[#4A5568] hover:text-[#172338]'
-                    }`}
-                  >
-                    {ch.vol}
-                  </button>
-                ))}
-              </div>
-
-              <Link
-                to={activeChapter.route}
-                className="inline-flex items-center gap-2 bg-[#B84A24] hover:bg-[#993B1A] text-white px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-bold shadow-md transition-colors"
-              >
-                <span>{activeChapter.cta}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
         </div>
       </div>
     </section>
