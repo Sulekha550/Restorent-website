@@ -7,6 +7,7 @@ import {
   WhyWeStartedSection,
 } from '../components/janta/JantaStorySections';
 import JantaRealImpactGallery from '../components/janta/JantaRealImpactGallery';
+import JantaFridge3DShowcase from '../components/janta/JantaFridge3DShowcase';
 import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import SectionBackdrop from '../components/motion/SectionBackdrop';
 
@@ -24,6 +25,7 @@ export default function JantaFridgePage() {
     <div className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
       <EditorialDepthBackdrop />
       <JantaIntroHero onJumpParticipate={() => scrollToParticipate('General Janta Fridge Enquiry')} />
+      <JantaFridge3DShowcase />
       <div className="relative overflow-hidden">
         <SectionBackdrop variant="heritage" />
         <WhatIsJantaFridgeSection />

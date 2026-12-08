@@ -4,6 +4,7 @@ import { ArrowDown, Download, Search, UtensilsCrossed } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
 import KineticPageHero from '../components/motion/KineticPageHero';
 import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
+import SectionBackdrop from '../components/motion/SectionBackdrop';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ChefSpecialSection from '../components/ChefSpecialSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
@@ -90,7 +91,10 @@ export default function RestaurantPage() {
         ]}
       />
 
-      <SignatureDishesSection />
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="spices" />
+        <SignatureDishesSection />
+      </div>
       <CinematicImageSlider
         effect="slide-right"
         slides={[
@@ -101,7 +105,8 @@ export default function RestaurantPage() {
       />
 
       {/* Compact Tabbed Full Menu & Celebrations Strip */}
-      <section id="menu-categories" className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-8 md:py-12 border-t border-[#EFE0C4]">
+      <section id="menu-categories" className="relative overflow-hidden bg-gradient-to-b from-[#FAF0DF] via-[#FFF6E6] to-[#F7E8D0] text-[#231812] py-8 md:py-12 border-t border-[#EFE0C4]">
+        <SectionBackdrop variant="heritage" />
         <RestaurantVibeBackground variant="culinary" />
         <div className="max-w-[1380px] mx-auto px-6 md:px-14">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-5 border-b border-[#E7D4B0]">
@@ -175,7 +180,10 @@ export default function RestaurantPage() {
       </section>
 
       <CulinaryPocketShowcase />
-      <ChefSpecialSection onOpenReservation={() => navigate('/contact')} />
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="ambience" />
+        <ChefSpecialSection onOpenReservation={() => navigate('/contact')} />
+      </div>
     </div>
   );
 }

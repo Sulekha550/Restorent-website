@@ -1,5 +1,11 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import SequentialText from './motion/SequentialText';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 
@@ -26,10 +32,61 @@ const STORY_CARDS = [
   },
 ];
 
+function StoryCard({ card, idx, scrollProgress, reducedMotion }) {
+  // Pull cards together into an overlapping center stack, then spread apart on scroll
+  const convergeX = [140, 48, -48, -140][idx] ?? 0;
+  const convergeRotate = [-9, -3, 3, 9][idx] ?? 0;
+
+  const x = useTransform(scrollProgress, [0.08, 0.45], [convergeX, 0]);
+  const rotate = useTransform(scrollProgress, [0.08, 0.45], [convergeRotate, 0]);
+  const scale = useTransform(scrollProgress, [0.08, 0.45], [0.92, 1]);
+
+  return (
+    <motion.div
+      style={
+        reducedMotion
+          ? undefined
+          : {
+              x,
+              rotate,
+              scale,
+              zIndex: idx + 1,
+            }
+      }
+      whileHover={reducedMotion ? undefined : { y: -8, scale: 1.02 }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="group relative bg-[#FFFDF9] p-2 rounded-2xl shadow-md border border-[#DFD1BE] will-change-transform"
+    >
+      <div className="aspect-[3/4] overflow-hidden rounded-xl">
+        <img
+          src={card.src}
+          alt={card.alt}
+          loading="lazy"
+          className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
+        />
+      </div>
+      <div className="pt-3 pb-1 px-2 text-center">
+        <span className="text-[11px] uppercase tracking-[0.22em] text-[#1F5F4A] font-semibold">
+          {card.label}
+        </span>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function AboutSection() {
+  const sectionRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  });
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+
   return (
     <section
       id="about"
+      ref={sectionRef}
       className="relative overflow-hidden bg-[#F6EFE4] text-[#1E1510] py-12 md:py-16 border-b border-[#E3D5C3]"
     >
       <RestaurantVibeBackground variant="heritage" />
@@ -68,31 +125,16 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Clean Framed 4-Column Architectural Strip */}
+        {/* Clean Framed 4-Column Architectural Strip (Overlap -> Spread on Scroll) */}
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {STORY_CARDS.map((card, idx) => (
-            <motion.div
+            <StoryCard
               key={card.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.65, delay: idx * 0.08 }}
-              className="group relative bg-[#FFFDF9] p-2 rounded-2xl shadow-sm border border-[#DFD1BE]"
-            >
-              <div className="aspect-[3/4] overflow-hidden rounded-xl">
-                <img
-                  src={card.src}
-                  alt={card.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="pt-3 pb-1 px-2 text-center">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#1F5F4A] font-semibold">
-                  {card.label}
-                </span>
-              </div>
-            </motion.div>
+              card={card}
+              idx={idx}
+              scrollProgress={smoothScroll}
+              reducedMotion={prefersReducedMotion}
+            />
           ))}
         </div>
 

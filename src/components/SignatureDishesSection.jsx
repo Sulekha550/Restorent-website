@@ -5,6 +5,7 @@ import { BookOpen, ChevronLeft, ChevronRight, Download, Minus, Plus, ShoppingBag
 import { SIGNATURE_DISHES, MARQUEE_DISHES, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
 import SequentialText from './motion/SequentialText';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
+import OverlapSpreadGroup from './motion/OverlapSpreadGroup';
 
 const CATEGORIES = ['All', 'Biryani', 'Tandoor', 'Mains', 'Desserts'];
 
@@ -249,13 +250,16 @@ export default function SignatureDishesSection() {
           </div>
         </div>
 
-        {/* Bottom World-Kitchen Architectural Strip */}
+        {/* Bottom World-Kitchen Architectural Strip (3D Overlap -> Spread) */}
         <div className="mt-12 pt-8 border-t border-[#DFD1BE]">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <OverlapSpreadGroup
+            variant="food-converge"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
+          >
             {MARQUEE_DISHES.map((dish, idx) => (
               <div
                 key={dish.id}
-                className="group relative overflow-hidden rounded-xl bg-[#FFFDF9] p-1.5 border border-[#DFD1BE] shadow-xs"
+                className="overlap-card group relative overflow-hidden rounded-xl bg-[#FFFDF9] p-1.5 border border-[#DFD1BE] shadow-md will-change-transform"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                   <img
@@ -271,7 +275,7 @@ export default function SignatureDishesSection() {
                 </div>
               </div>
             ))}
-          </div>
+          </OverlapSpreadGroup>
         </div>
       </div>
 

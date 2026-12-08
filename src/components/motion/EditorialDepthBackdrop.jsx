@@ -14,6 +14,7 @@ export default function EditorialDepthBackdrop() {
   const layerTwoY = useTransform(smoothScroll, [0, 1], [0, 120]);
   const cardRotate = useTransform(smoothScroll, [0, 1], [-8, 14]);
   const cardTwoRotate = useTransform(smoothScroll, [0, 1], [10, -12]);
+  const domeRotateY = useTransform(smoothScroll, [0, 1], [-18, 22]);
 
   if (prefersReducedMotion) return null;
 
@@ -39,6 +40,27 @@ export default function EditorialDepthBackdrop() {
         transition={{ duration: 21, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute bottom-[6%] left-[22%] w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(217,107,67,0.22)_0%,rgba(245,196,94,0.12)_48%,transparent_72%)] blur-2xl"
       />
+
+      {/* Perspective-Curved 3D Dome Photo-Tile Arc (Scroll-Linked) */}
+      <motion.div
+        style={{ rotateY: domeRotateY, y: layerOneY }}
+        className="hidden lg:flex items-center justify-between absolute top-[22%] inset-x-[3%] pointer-events-none"
+      >
+        {[
+          { src: '/images/dish-biryani.jpg', rotY: 28, rotZ: -6 },
+          { src: '/images/ambience-rooftop.jpg', rotY: -28, rotZ: 6 },
+        ].map((tile, i) => (
+          <motion.div
+            key={i}
+            animate={{ y: i === 0 ? [-10, 12, -10] : [12, -10, 12] }}
+            transition={{ duration: 9 + i * 2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transform: `rotateY(${tile.rotY}deg) rotateZ(${tile.rotZ}deg)` }}
+            className="w-28 h-36 rounded-2xl overflow-hidden border border-[#D4AF37]/30 shadow-[0_18px_40px_rgba(35,24,18,0.12)] opacity-25"
+          >
+            <img src={tile.src} alt="" className="w-full h-full object-cover" />
+          </motion.div>
+        ))}
+      </motion.div>
 
       {/* Counter-Rotating Hairline Orbital Rings */}
       <motion.div

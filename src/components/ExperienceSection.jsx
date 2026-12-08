@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../data/restaurantData';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
+import OverlapSpreadGroup from './motion/OverlapSpreadGroup';
 
 export default function ExperienceSection({ onOpenReservation }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -83,8 +84,11 @@ export default function ExperienceSection({ onOpenReservation }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 relative group bg-[#FFFDF9] p-2.5 rounded-2xl shadow-lg border border-[#DFD1BE]">
+        <OverlapSpreadGroup
+          variant="spaces-orbit"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+        >
+          <div className="overlap-card lg:col-span-8 relative group bg-[#FFFDF9] p-2.5 rounded-2xl shadow-lg border border-[#DFD1BE] will-change-transform">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#1E1510]">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -189,7 +193,7 @@ export default function ExperienceSection({ onOpenReservation }) {
               <ArrowRight className="w-5 h-5 text-[#1F5F4A] shrink-0 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
-        </div>
+        </OverlapSpreadGroup>
       </div>
     </section>
   );

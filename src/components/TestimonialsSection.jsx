@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../data/restaurantData';
+import OverlapSpreadGroup from './motion/OverlapSpreadGroup';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 
 export default function TestimonialsSection() {
@@ -39,13 +40,16 @@ export default function TestimonialsSection() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <OverlapSpreadGroup
+          variant="editorial-fan"
+          className="mt-8 flex flex-wrap items-center justify-center gap-4"
+        >
           {TESTIMONIALS.map((item, idx) => (
             <button
               key={item.author}
               type="button"
               onClick={() => setIndex(idx)}
-              className={`relative w-full max-w-[300px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-2xl overflow-hidden p-1.5 transition-all cursor-pointer border ${idx === index
+              className={`overlap-card relative w-full max-w-[300px] aspect-[4/3] sm:w-64 sm:h-48 sm:aspect-auto rounded-2xl overflow-hidden p-1.5 transition-all cursor-pointer border will-change-transform ${idx === index
                 ? 'bg-[#FFFDF9] border-[#B84A24] shadow-lg'
                 : 'bg-[#FFFDF9] border-[#DFD1BE] opacity-70 hover:opacity-100'
                 }`}
@@ -58,7 +62,7 @@ export default function TestimonialsSection() {
               />
             </button>
           ))}
-        </div>
+        </OverlapSpreadGroup>
 
         <AnimatePresence mode="wait">
           <motion.div
