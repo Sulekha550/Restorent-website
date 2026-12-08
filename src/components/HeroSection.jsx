@@ -84,7 +84,9 @@ export default function HeroSection({ onOpenReservation }) {
     offset: ['start start', 'end start'],
   });
   const bgScrollY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const deckScrollY = useTransform(scrollYProgress, [0, 1], [0, -45]);
+  const deckScrollY = useTransform(scrollYProgress, [0, 1], [0, -55]);
+  const deckScrollScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const deckScrollRotateX = useTransform(scrollYProgress, [0, 1], [0, 8]);
 
   const activeScene = HERO_SCENES[activeIdx];
   const prevIdx = (activeIdx - 1 + HERO_SCENES.length) % HERO_SCENES.length;
@@ -142,6 +144,35 @@ export default function HeroSection({ onOpenReservation }) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#FFF8EE]/95 via-[#FFF8EE]/72 to-[#FFF8EE]/10 lg:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FFF8EE]/90 via-[#FFF8EE]/35 to-transparent" />
       </motion.div>
+
+      {/* Subtle Floating Particle Passage (Capped at 14 motes, honors reduced-motion) */}
+      {!prefersReducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+          {Array.from({ length: 14 }, (_, i) => (
+            <motion.span
+              key={i}
+              style={{
+                left: `${8 + ((i * 7) % 86)}%`,
+                top: `${12 + ((i * 11) % 76)}%`,
+                width: i % 3 === 0 ? 5 : 3,
+                height: i % 3 === 0 ? 5 : 3,
+              }}
+              animate={{
+                y: [-14, 14, -14],
+                x: [-8, 8, -8],
+                opacity: [0.2, 0.65, 0.2],
+              }}
+              transition={{
+                duration: 5 + (i % 4) * 1.4,
+                delay: (i % 5) * 0.4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="absolute rounded-full bg-[#E5A93B]/70"
+            />
+          ))}
+        </div>
+      )}
 
       {/* Main Content Stage */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-14 my-auto py-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -252,9 +283,18 @@ export default function HeroSection({ onOpenReservation }) {
           </motion.div>
         </div>
 
-        {/* Right: Interactive Floating 3D Fanned Wing Deck (Scroll & Cursor Reactive) */}
+        {/* Right: Curved 3D Orbiting Gallery Arc (Scroll & Cursor Reactive) */}
         <motion.div
-          style={prefersReducedMotion ? { perspective: 1600 } : { y: deckScrollY, perspective: 1600 }}
+          style={
+            prefersReducedMotion
+              ? { perspective: 1800 }
+              : {
+                  y: deckScrollY,
+                  scale: deckScrollScale,
+                  rotateX: deckScrollRotateX,
+                  perspective: 1800,
+                }
+          }
           className="lg:col-span-6 relative h-[390px] sm:h-[450px] flex items-center justify-center"
         >
           {/* Peeking Left 3D Wing Card */}
