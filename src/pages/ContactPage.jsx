@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { ArrowDown, MapPin, Phone } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
 import KineticPageHero from '../components/motion/KineticPageHero';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
 import ReservationSection from '../components/ReservationSection';
 import { BRAND_INFO } from '../data/restaurantData';
@@ -12,6 +13,7 @@ export default function ContactPage() {
 
   return (
     <div ref={pageRef} className="relative overflow-x-clip">
+      <EditorialDepthBackdrop />
       <KineticPageHero
         layout="concierge-split"
         variant="concierge"

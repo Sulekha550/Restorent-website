@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, BadgeCheck, Briefcase, Flame, History, Instagram, MapPin, Sparkles, Utensils } from 'lucide-react';
 import KineticPageHero from '../components/motion/KineticPageHero';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import SequentialText from '../components/motion/SequentialText';
 import RestaurantVibeBackground from '../components/RestaurantVibeBackground';
 import { BRAND_INFO } from '../data/restaurantData';
@@ -242,7 +243,8 @@ export default function AboutPage() {
   const chapter = TIMELINE_CHAPTERS[activeChapter];
 
   return (
-    <div className="bg-[#FFFDF9] text-[#231812] overflow-x-clip">
+    <div className="relative bg-[#FFFDF9] text-[#231812] overflow-x-clip">
+      <EditorialDepthBackdrop />
       {/* 1. HERITAGE CHRONICLE HERO (Split Stage + Compass Architecture + Moving Archival Reel) */}
       <KineticPageHero
         layout="chronicle-stage"

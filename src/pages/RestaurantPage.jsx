@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowDown, Download, Search, UtensilsCrossed } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
 import KineticPageHero from '../components/motion/KineticPageHero';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ChefSpecialSection from '../components/ChefSpecialSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
@@ -30,6 +31,7 @@ export default function RestaurantPage() {
 
   return (
     <div ref={pageRef} className="relative overflow-x-clip">
+      <EditorialDepthBackdrop />
       <KineticPageHero
         layout="floating-triptych"
         variant="culinary"

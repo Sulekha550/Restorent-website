@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowDown, Calendar, Sparkles } from 'lucide-react';
 import KineticPageHero from '../components/motion/KineticPageHero';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import BanquetAndRooftopSection from '../components/BanquetAndRooftopSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import { BRAND_INFO } from '../data/restaurantData';
@@ -10,7 +11,8 @@ export default function RuhaniRooftopPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+    <div className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <EditorialDepthBackdrop />
       <KineticPageHero
         layout="rooftop-vista"
         variant="twilight"

@@ -40,7 +40,7 @@ const WHAT_IS_TABS = [
     title: 'Fresh Vegetarian Kitchen Dishes',
     summary:
       'Hygienically prepared vegetarian starters and warm dishes from Rangrezza’s kitchen — cooked fresh with the exact same quality we serve our dining guests.',
-    image: '/images/i14.jpg',
+    image: '/images/i17.jpg',
     points: ['100% Vegetarian kitchen', 'Freshly prepared daily', 'Served with care'],
     icon: Utensils,
   },
@@ -60,7 +60,7 @@ const WHAT_IS_TABS = [
     title: 'Sharing Festive Sweets & Celebrations',
     summary:
       'During festivals and special occasions, Ashwani and the Rangrezza family share traditional Indian sweets, festive plates, and warmth across the community.',
-    image: '/images/i16.jpeg',
+    image: '/images/i18.jpg',
     points: ['Festive sweets & treats', 'Led by our founders', 'Community celebration'],
     icon: Leaf,
   },

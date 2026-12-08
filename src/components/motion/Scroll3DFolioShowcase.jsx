@@ -33,7 +33,7 @@ const FOLIO_CHAPTERS = [
     title: 'Copper-Handi Awadhi Craft',
     excerpt:
       'Slow-sealed saffron dum biryani, clay-oven charcoal kebabs, and velvet gravies plated with heritage recipes from our Civil Lines & Arbit 30 kitchens.',
-    image: '/images/dish-biryani.jpg',
+    image: '/images/dish-butter-chicken.jpg',
     route: '/menu',
     cta: 'Browse Full Menu',
     spineColor: '#1F5F4A',
@@ -47,7 +47,7 @@ const FOLIO_CHAPTERS = [
     title: 'Ruhani Terrace & Grand Banquet',
     excerpt:
       'Open-air twilight dining beneath brass lanterns on Park Road, paired with a 500-guest banquet hall for weddings, anniversaries, and milestones.',
-    image: '/images/ambience-rooftop.jpg',
+    image: '/images/bright-rooftop.jpg',
     route: '/rooftop',
     cta: 'Explore Rooftop',
     spineColor: '#8E2944',

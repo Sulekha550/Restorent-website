@@ -4,6 +4,7 @@ import { ArrowDown, X } from 'lucide-react';
 import AmbienceSection from '../components/AmbienceSection';
 import NeuronNetworkCanvas from '../components/motion/NeuronNetworkCanvas';
 import SequentialText from '../components/motion/SequentialText';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 
 const ROW_ONE = [
   { src: '/images/rangrezza-pods-real.jpg', title: 'Curved Bamboo Pods', tag: 'Rangrezza 3.0' },
@@ -37,7 +38,8 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+    <div className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <EditorialDepthBackdrop />
       {/* FULL-PAGE 100vh GALLERY HERO WITH FULL-WIDTH ANIMATED PHOTO WALL & ARCHITECTURAL MOTION */}
       <section className="relative h-screen min-h-[680px] w-full flex items-center justify-center overflow-hidden bg-[#1B120E] text-[#FFF8EE] pt-20">
         {/* Background Layer 1: Full-Bleed 3-Row Counter-Gliding Photography Wall */}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowDown, Calendar, Crown, Sparkles, Users } from 'lucide-react';
 import NeuronNetworkCanvas from '../motion/NeuronNetworkCanvas';
 import MagneticButton from '../motion/MagneticButton';
@@ -28,6 +28,7 @@ const HERO_GALLERY = [
 ];
 
 export function BanquetHero({ onPlanClick }) {
+  const prefersReducedMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -170,21 +171,52 @@ export function BanquetHero({ onPlanClick }) {
           </button>
         </motion.div>
 
-        {/* Bottom Scene Dot Switcher */}
-        <div className="mt-10 flex items-center justify-center gap-2.5">
-          {HERO_GALLERY.map((item, idx) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => setSlideIdx(idx)}
-              aria-label={`View ${item.label}`}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                slideIdx === idx ? 'w-10 bg-[#E5A93B]' : 'w-2.5 bg-white/35 hover:bg-white/60'
-              }`}
-            />
-          ))}
+        {/* Bottom Cream 4-Stage Timeline Capsule */}
+        <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-1.5 bg-[#FAF6EE]/95 backdrop-blur-md text-[#1E1510] px-3 py-2 rounded-full border border-[#E5A93B]/60 shadow-2xl">
+          {HERO_GALLERY.map((item, idx) => {
+            const active = slideIdx === idx;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => setSlideIdx(idx)}
+                aria-label={`View ${item.label}`}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#190A0E] text-[#E5A93B] shadow'
+                    : 'text-[#4E3D31] hover:text-[#190A0E]'
+                }`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    active ? 'bg-[#E5A93B]' : 'bg-[#C95B2B]/40'
+                  }`}
+                />
+                <span className="hidden sm:inline">{item.label}</span>
+                <span className="sm:hidden">0{idx + 1}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
+
+      {/* Subtle 3D Orbital Gold Rings & Sparse Confetti (Right-of-Center Accent) */}
+      {!prefersReducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 z-[2] w-64 h-64 opacity-45">
+          <motion.div
+            animate={{ rotateZ: [0, 360], rotateY: [-18, 18, -18] }}
+            transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+            style={{ transformStyle: 'preserve-3d' }}
+            className="absolute inset-0 rounded-full border-2 border-[#E5A93B]/70 shadow-[0_0_25px_rgba(229,169,59,0.25)]"
+          />
+          <motion.div
+            animate={{ rotateZ: [360, 0], rotateX: [16, -16, 16] }}
+            transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+            style={{ transformStyle: 'preserve-3d' }}
+            className="absolute inset-5 rounded-full border border-dashed border-[#FAF6EE]/65"
+          />
+        </div>
+      )}
 
       {/* Subtle Scroll Indicator */}
       <div className="relative z-10 flex justify-center">

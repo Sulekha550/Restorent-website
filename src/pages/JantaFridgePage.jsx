@@ -7,6 +7,8 @@ import {
   WhyWeStartedSection,
 } from '../components/janta/JantaStorySections';
 import JantaRealImpactGallery from '../components/janta/JantaRealImpactGallery';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
+import SectionBackdrop from '../components/motion/SectionBackdrop';
 
 export default function JantaFridgePage() {
   const [selectedInterest, setSelectedInterest] = useState('Contribute Vegetarian Food Items');
@@ -19,16 +21,32 @@ export default function JantaFridgePage() {
   };
 
   return (
-    <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+    <div className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <EditorialDepthBackdrop />
       <JantaIntroHero onJumpParticipate={() => scrollToParticipate('General Janta Fridge Enquiry')} />
-      <WhatIsJantaFridgeSection />
-      <FoundersVisionSection />
-      <WhyWeStartedSection />
-      <JantaRealImpactGallery />
-      <ImpactAndCommunitySection
-        selectedInterest={selectedInterest}
-        onSelectInterest={setSelectedInterest}
-      />
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="heritage" />
+        <WhatIsJantaFridgeSection />
+      </div>
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="founder" />
+        <FoundersVisionSection />
+      </div>
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="spices" />
+        <WhyWeStartedSection />
+      </div>
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="ambience" />
+        <JantaRealImpactGallery />
+      </div>
+      <div className="relative overflow-hidden">
+        <SectionBackdrop variant="testimonials" />
+        <ImpactAndCommunitySection
+          selectedInterest={selectedInterest}
+          onSelectInterest={setSelectedInterest}
+        />
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import DiningPodsShowcase from '../components/DiningPodsShowcase';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ReservationSection from '../components/ReservationSection';
 import MagneticButton from '../components/motion/MagneticButton';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import { BRAND_INFO } from '../data/restaurantData';
 
 const POD_HERO_FRAMES = [
@@ -65,7 +66,8 @@ export default function Rangrezza3Page() {
   };
 
   return (
-    <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+    <div className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <EditorialDepthBackdrop />
       {/* 1. Full-Bleed Bright Widescreen HD Dining Pods Hero */}
       <section
         onMouseEnter={() => setIsPaused(true)}

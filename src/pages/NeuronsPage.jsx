@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
 import {
   NeuronsHero,
   WhatCanYouDoSection,
@@ -28,7 +29,8 @@ export default function NeuronsPage() {
   };
 
   return (
-    <div className="bg-[#120508] text-[#FAF5EB] overflow-x-clip">
+    <div className="relative bg-[#120508] text-[#FAF5EB] overflow-x-clip">
+      <EditorialDepthBackdrop />
       <NeuronsHero />
       <WhatIsNeuronsSection />
       <WhatCanYouDoSection />
